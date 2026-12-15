@@ -170,6 +170,11 @@ footer .wm{color:#fff;font-size:40px}
 .snd{position:absolute;right:28px;bottom:22px;z-index:6;background:#fff;color:var(--red);border:0;border-radius:999px;padding:8px 14px;font-size:11px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.12)}
 .snd[aria-pressed=true]{background:var(--red);color:#fff}
 .prize .print-tag{display:block!important;font-family:'Gochi Hand';font-size:14px;color:var(--red)}
+
+.swap .steps,.quick,#coin,#note{display:none!important}
+.swap{min-height:0}
+.cta{position:relative!important;width:min(470px,100%)!important;top:0!important;opacity:1!important;transform:rotate(-1deg)!important;pointer-events:auto!important;margin-top:8px}
+.cta .won{display:none}.cta.got .won{display:block}
 </style></head>
 <body>
 <div class="grain"></div>
@@ -184,16 +189,15 @@ footer .wm{color:#fff;font-size:40px}
     <div class="left">
       <span class="live mono"><i></i>ECHT · OP DE KERSTMARKT</span>
       <h1 class="serif">Small prints.<br>Big surprises.</h1>
-      <p class="sub"><b>Wij plaatsen de machine. Jouw bezoekers draaien. Jij krijgt de buzz.</b><br>Een mini print vending machine voor je markt, festival of winkel. Probeer maar hoe het voelt:</p>
-      <label class="evt"><span class="mono">JOUW EVENT</span><input id="evt" maxlength="28" placeholder="bv. Kerstmarkt Gent" autocomplete="off"></label>
+      <p class="sub"><b>Wij plaatsen de machine. Jouw bezoekers draaien. Jij krijgt de buzz.</b><br>Een mini print vending machine voor je markt, festival of winkel. Draai maar eens aan de knop van de machine →</p>
       <div class="swap">
         <ul class="steps" id="steps"><li class="on"><b>1</b>Sleep de €2 in de gleuf</li><li><b>2</b>Draai de knop een volle toer</li><li><b>3</b>Ontdek je mystery print</li></ul>
         <a class="quick" href="#offerte">Geen tijd om te spelen? Meteen een offerte →</a>
-        <div class="cta" id="cta">
-        <p class="hand" style="font-size:24px;color:var(--red);margin:0 0 6px">Jij kreeg: <span id="won"></span>!</p>
+        <div class="cta show" id="cta">
+        <p class="hand won" style="font-size:24px;color:var(--red);margin:0 0 6px">Jij kreeg: <span id="won"></span>!</p>
         <h2 class="serif">Dat gevoel. Op <span id="evtname">jouw event</span>.</h2>
         <p>We plaatsen een machine op je markt, festival of in je winkel. Met onze edities of jouw eigen ontwerp.</p>
-        <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="pill" style="background:var(--red);color:#fff" href="#offerte">Offerte aanvragen</a><button class="pill" id="again" style="background:var(--blue);color:var(--red);border:0;cursor:pointer;font:inherit;font-weight:700">Nog eens ↻</button></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="pill" style="background:var(--red);color:#fff" href="#offerte">Offerte aanvragen</a><a class="pill" href="#offerte" style="background:var(--blue);color:var(--red)">Contacteer ons</a></div>
       </div>
       </div>
     </div>
@@ -264,8 +268,8 @@ const coin=$('coin'),slot=$('slot'),knob=$('knob'),steps=[...$('steps').children
 function home(){const r=$('steps').getBoundingClientRect(),m=innerWidth<1100;
  const x=m?innerWidth/2-42:r.left+250,y=m?r.bottom+scrollY+16:r.top+scrollY-20;coin.style.left=x+'px';coin.style.top=y+'px';
  $('note').style.left=(m?x+92:x-6)+'px';$('note').style.top=(m?y+20:y+96)+'px'}
-addEventListener('load',home);addEventListener('resize',()=>{if(!paid)home()});home();
-let paid=false,angle=0,turned=0,dragging=false,last=0;
+
+let paid=true,angle=0,turned=0,dragging=false,last=0;
 
 // ── Geluid (standaard uit, pas na een klik aan) ──
 const sfx=(()=>{let ctx=null,on=false;const b=$('snd');
@@ -290,14 +294,16 @@ knob.addEventListener('pointermove',e=>{if(!dragging)return;const[cx,cy]=center(
 knob.addEventListener('pointerup',()=>dragging=false);
 knob.addEventListener('click',()=>{if(!knob.disabled&&turned<20){angle+=360;knob.style.transition='transform 1s cubic-bezier(.5,0,.2,1)';knob.style.transform=`rotate(${angle}deg)`;for(let c=0;c<8;c++)setTimeout(sfx.click,c*115);setTimeout(()=>{knob.style.transition='';dispense()},1000)}});
 function dispense(){if(knob.disabled)return;dragging=false;knob.disabled=true;knob.classList.remove('ready');step(2);scene(6.3,2);setTimeout(()=>{scene(11.1,3);0},1700);
- const i=Math.floor(Math.random()*8),p=PRINTS[i];$('prize').innerHTML=printCard(p,i,{back:true});$('won').textContent=p.name;const ev=$('evt').value.trim();$('evtname').textContent=ev||'jouw event';if(ev)$('prize').querySelectorAll('.print-tag').forEach(t=>t.textContent='✳ '+ev);sfx.print();
+ const i=Math.floor(Math.random()*8),p=PRINTS[i];$('prize').innerHTML=printCard(p,i,{back:true});$('won').textContent=p.name;const ev='';$('evtname').textContent=ev||'jouw event';if(ev)$('prize').querySelectorAll('.print-tag').forEach(t=>t.textContent='✳ '+ev);sfx.print();
  $('machine').animate([{transform:'rotate(0)'},{transform:'rotate(-1.4deg)'},{transform:'rotate(1.2deg)'},{transform:'rotate(0)'}],{duration:420,iterations:2});
  setTimeout(()=>$('prize').classList.add('out'),700);
  setTimeout(()=>{$('prize').classList.add('flip');burst();steps[2].classList.add('done')},1700);
- setTimeout(()=>$('cta').classList.add('show'),2200)}
+ setTimeout(()=>0,2200)}
 function burst(){const r=$('prize').getBoundingClientRect();for(let k=0;k<18;k++){const s=document.createElement('span');s.className='star burst';s.style.cssText=`left:${r.left+r.width/2}px;top:${r.top+60}px;font-size:${12+Math.random()*18}px;color:${['#B10439','#2E6FD8','#F7C948'][k%3]}`;document.body.appendChild(s);
  const a=Math.random()*6.283,d=120+Math.random()*160;s.animate([{transform:'translate(0,0)',opacity:1},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d}px) rotate(${Math.random()*360}deg)`,opacity:0}],{duration:1300,easing:'cubic-bezier(.2,.8,.3,1)'}).onfinish=()=>s.remove()}}
-$('again').addEventListener('click',()=>{paid=false;chap(0);turned=0;$('prize').className='prize';$('cta').classList.remove('show');hero.classList.remove('played');coin.classList.remove('gone');$('note').style.display='';home();step(0)});
+
+knob.disabled=false;knob.classList.add('ready');
+const _d=dispense;dispense=function(){if(knob.disabled)return;$('prize').className='prize';_d();setTimeout(()=>{$('cta').classList.add('got');turned=0;knob.disabled=false;knob.classList.add('ready')},2600)};
 function scene(){}function chap(){}
 // story
 const fill=()=>$('skinG').innerHTML=[6,7,0,3].map(i=>printCard(PRINTS[i],i)).join('');fill();
