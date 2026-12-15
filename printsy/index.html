@@ -7,10 +7,16 @@
 body{background:var(--paper);overflow-x:hidden}
 /* ---------- HERO ---------- */
 .hero{position:relative;min-height:100vh;overflow:hidden;isolation:isolate}
-.bgvid{position:absolute;inset:-30px;width:calc(100% + 60px);height:calc(100% + 60px);object-fit:cover;filter:blur(3px) saturate(1.1);z-index:-2;transition:opacity 1s,filter 1s}
-.wash{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(255,253,248,.97) 0%,rgba(255,253,248,.9) 30%,rgba(255,253,248,.35) 58%,rgba(122,3,40,.35) 100%);transition:background 1s}
-.hero.played .bgvid{opacity:.25;filter:blur(10px)}
-.hero.played .wash{background:linear-gradient(90deg,rgba(255,253,248,.97),rgba(255,253,248,.85) 50%,rgba(172,203,249,.7))}
+.duo{position:absolute;inset:-20px;z-index:-3;background:#B10439;overflow:hidden}
+.duo video,.spot video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.duo video{filter:grayscale(1) contrast(1.25) brightness(1.1) blur(1px);mix-blend-mode:screen;transition:filter 1.2s}
+.duo::after{content:'';position:absolute;inset:0;background:#ACCBF9;mix-blend-mode:multiply;transition:opacity 1.2s}
+.spot{position:absolute;inset:-20px;z-index:-2;pointer-events:none;-webkit-mask:radial-gradient(circle 190px at var(--mx,70%) var(--my,50%),#000 55%,transparent 100%);mask:radial-gradient(circle 190px at var(--mx,70%) var(--my,50%),#000 55%,transparent 100%);opacity:0;transition:opacity .4s}
+.hero:hover .spot{opacity:1}
+.wash{position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(255,253,248,.97) 0%,rgba(255,253,248,.92) 28%,rgba(255,253,248,.2) 52%,transparent 70%)}
+.hero.reveal .duo video{filter:none}.hero.reveal .duo::after{opacity:0}
+.chapter{position:absolute;right:48px;bottom:26px;z-index:3;display:flex;gap:6px;align-items:center;background:rgba(255,253,248,.92);padding:8px 14px;border-radius:999px;color:var(--red);font-size:11px}
+.chapter span{opacity:.35;transition:opacity .3s}.chapter span.on{opacity:1}
 header{display:flex;justify-content:space-between;align-items:center;padding:22px 48px;position:relative;z-index:5}
 header .wm{font-size:42px}
 header nav{display:flex;gap:26px;align-items:center;font-size:15px}header nav a{text-decoration:none}
@@ -134,7 +140,9 @@ footer .wm{color:#fff;font-size:40px}
 <div class="grain"></div>
 
 <section class="hero" id="hero">
-  <video class="bgvid" src="media/printsy-loop.mp4" poster="media/poster.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
+  <div class="duo" aria-hidden="true"><video class="sync" src="media/printsy-loop.mp4" poster="media/poster.jpg" autoplay muted loop playsinline></video></div>
+  <div class="spot" aria-hidden="true"><video class="sync" src="media/printsy-loop.mp4" autoplay muted loop playsinline></video></div>
+  <div class="chapter mono" id="chapter" aria-hidden="true"><span class="on">● ECHTE BEELDEN</span><span>MUNT</span>→<span>DRAAI</span>→<span>PRINT</span></div>
   <div class="wash"></div>
   <header><a class="wm" href="#">printsy.</a><nav><a href="#verhaal">Hoe het werkt</a><a href="#voor-wie">Voor wie</a><a href="#editie">Eigen editie</a><span class="mono" style="font-size:13px"><b style="color:var(--red)">NL</b> / EN</span><a class="pill" style="background:var(--red);color:#fff;padding:12px 20px" href="#offerte">Offerte aanvragen</a></nav></header>
   <div class="stage">
@@ -156,7 +164,7 @@ footer .wm{color:#fff;font-size:40px}
       <div class="outbox"><div class="pole"></div><div class="prize" id="prize"></div></div>
     </div>
     <div class="right">
-      <figure class="polaroid" style="margin:0"><span class="live mono"><i></i>LIVE</span><video src="media/printsy-loop.mp4" poster="media/poster.jpg" autoplay muted loop playsinline></video><figcaption class="hand">zo ziet het eruit in het echt ✳</figcaption></figure>
+      <figure class="polaroid" style="margin:0"><span class="live mono"><i></i>LIVE</span><video class="sync" src="media/printsy-loop.mp4" poster="media/poster.jpg" autoplay muted loop playsinline></video><figcaption class="hand">zo ziet het eruit in het echt ✳</figcaption></figure>
       <div class="cta" id="cta">
         <p class="hand" style="font-size:24px;color:var(--red);margin:0 0 6px">Jij kreeg: <span id="won"></span>!</p>
         <h2 class="serif">Dat gevoel. Op jouw event.</h2>
@@ -226,13 +234,13 @@ coin.addEventListener('pointerdown',e=>{if(paid)return;coin.setPointerCapture(e.
  coin.addEventListener('pointermove',mv);coin.addEventListener('pointerup',up)});
 coin.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')insert()});coin.tabIndex=0;coin.setAttribute('role','button');coin.setAttribute('aria-label','Steek de munt in de gleuf');
 function insert(){const b=slot.getBoundingClientRect();coin.style.left=(b.left+b.width/2-42)+'px';coin.style.top=(b.top+scrollY+b.height/2-42)+'px';coin.classList.add('gone');slot.classList.remove('glow');
- paid=true;knob.disabled=false;knob.classList.add('ready');$('note').style.display='none';hero.classList.add('played');step(1);knob.focus({preventScroll:true})}
+ paid=true;scene(0,1);knob.disabled=false;knob.classList.add('ready');$('note').style.display='none';hero.classList.add('played');step(1);knob.focus({preventScroll:true})}
 const center=()=>{const r=knob.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]};
 knob.addEventListener('pointerdown',e=>{if(knob.disabled)return;dragging=true;knob.setPointerCapture(e.pointerId);const[cx,cy]=center();last=Math.atan2(e.clientY-cy,e.clientX-cx)});
 knob.addEventListener('pointermove',e=>{if(!dragging)return;const[cx,cy]=center();const a=Math.atan2(e.clientY-cy,e.clientX-cx);let d=a-last;if(d>Math.PI)d-=2*Math.PI;if(d<-Math.PI)d+=2*Math.PI;last=a;if(d>0){angle+=d*57.3;turned+=d*57.3;knob.style.transform=`rotate(${angle}deg)`;if(turned>=340)dispense()}});
 knob.addEventListener('pointerup',()=>dragging=false);
 knob.addEventListener('click',()=>{if(!knob.disabled&&turned<20){angle+=360;knob.style.transition='transform 1s cubic-bezier(.5,0,.2,1)';knob.style.transform=`rotate(${angle}deg)`;setTimeout(()=>{knob.style.transition='';dispense()},1000)}});
-function dispense(){if(knob.disabled)return;dragging=false;knob.disabled=true;knob.classList.remove('ready');step(2);
+function dispense(){if(knob.disabled)return;dragging=false;knob.disabled=true;knob.classList.remove('ready');step(2);scene(6.3,2);setTimeout(()=>{scene(11.1,3);hero.classList.add('reveal')},1700);
  const i=Math.floor(Math.random()*8),p=PRINTS[i];$('prize').innerHTML=printCard(p,i,{back:true});$('won').textContent=p.name;
  $('machine').animate([{transform:'rotate(0)'},{transform:'rotate(-1.4deg)'},{transform:'rotate(1.2deg)'},{transform:'rotate(0)'}],{duration:420,iterations:2});
  setTimeout(()=>$('prize').classList.add('out'),700);
@@ -240,7 +248,13 @@ function dispense(){if(knob.disabled)return;dragging=false;knob.disabled=true;kn
  setTimeout(()=>$('cta').classList.add('show'),2200)}
 function burst(){const r=$('prize').getBoundingClientRect();for(let k=0;k<18;k++){const s=document.createElement('span');s.className='star burst';s.style.cssText=`left:${r.left+r.width/2}px;top:${r.top+60}px;font-size:${12+Math.random()*18}px;color:${['#B10439','#2E6FD8','#F7C948'][k%3]}`;document.body.appendChild(s);
  const a=Math.random()*6.283,d=120+Math.random()*160;s.animate([{transform:'translate(0,0)',opacity:1},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d}px) rotate(${Math.random()*360}deg)`,opacity:0}],{duration:1300,easing:'cubic-bezier(.2,.8,.3,1)'}).onfinish=()=>s.remove()}}
-$('again').addEventListener('click',()=>{paid=false;turned=0;$('prize').className='prize';$('cta').classList.remove('show');hero.classList.remove('played');coin.classList.remove('gone');$('note').style.display='';home();step(0)});
+$('again').addEventListener('click',()=>{paid=false;hero.classList.remove('reveal');chap(0);turned=0;$('prize').className='prize';$('cta').classList.remove('show');hero.classList.remove('played');coin.classList.remove('gone');$('note').style.display='';home();step(0)});
+// synced real footage
+const vids=[...document.querySelectorAll('video.sync')],chs=[...$('chapter').querySelectorAll('span')];
+function chap(n){chs.forEach((c,i)=>c.classList.toggle('on',i===n))}
+function scene(t,n){vids.forEach(v=>{try{v.currentTime=t;v.play()}catch(e){}});chap(n)}
+setInterval(()=>{const a=vids[0];vids.slice(1).forEach(v=>{if(Math.abs(v.currentTime-a.currentTime)>.25)v.currentTime=a.currentTime})},1000);
+hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();hero.style.setProperty('--mx',(e.clientX-r.left+20)+'px');hero.style.setProperty('--my',(e.clientY-r.top+20)+'px')});
 // story
 const fill=()=>$('skinG').innerHTML=[6,7,0,3].map(i=>printCard(PRINTS[i],i)).join('');fill();
 $('opts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;[...$('opts').children].forEach(x=>x.classList.toggle('on',x===b));
