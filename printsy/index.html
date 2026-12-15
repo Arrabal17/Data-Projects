@@ -147,6 +147,18 @@ footer .wm{color:#fff;font-size:40px}
 /* location label for the background clips */
 .loc{position:absolute;left:28px;bottom:22px;z-index:3;background:#fff;color:var(--red);padding:6px 12px;border-radius:999px;font:700 11px 'Space Mono',monospace;letter-spacing:.06em;box-shadow:0 4px 14px rgba(0,0,0,.12);transition:opacity .4s}
 .bgvid{transition:opacity .6s}.bgvid.fade{opacity:0}
+
+.mapsheet{background:var(--blue)!important}
+.mapgrid{display:grid;grid-template-columns:1fr 1.3fr;gap:30px;align-items:center}
+.mapbox{position:relative}.map{width:100%;display:block;overflow:visible}
+.map .be{fill:#fff;stroke:var(--red);stroke-width:3;stroke-dasharray:2 7;stroke-linecap:round}
+.pin{cursor:pointer;animation:bob 3s ease-in-out infinite;transform-box:fill-box;transform-origin:bottom}.pin rect{fill:var(--red)}.pin .g{fill:var(--blue)}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.map .lbl{font:26px 'Gochi Hand';fill:var(--red)}
+.cnt{display:flex;gap:28px;margin:20px 0 24px}.cnt b{display:block;font-size:40px;color:var(--red)}
+.mcard{position:absolute;z-index:4;background:#fff;padding:9px 9px 11px;width:180px;box-shadow:0 18px 30px rgba(0,0,0,.18);transform:rotate(-3deg) scale(.6);opacity:0;transition:.25s;pointer-events:none}
+.mcard.on{opacity:1;transform:rotate(-3deg) scale(1)}.mcard img{width:100%;height:160px;object-fit:cover;display:block}.mcard p{margin:6px 2px 0;font-size:19px;color:var(--red)}
+@media(max-width:800px){.mapgrid{grid-template-columns:1fr}}
 </style></head>
 <body>
 <div class="grain"></div>
@@ -191,7 +203,7 @@ footer .wm{color:#fff;font-size:40px}
 <section class="story" id="verhaal">
   <div class="story-intro"><p class="hand" style="font-size:26px;margin:0">↓ de machine print verder</p><h2 class="serif">Het verhaal, één print per keer.</h2></div>
   <main class="strip">
-    <section class="sheet"><span class="no mono">PRINT 1/5</span>
+    <section class="sheet"><span class="no mono">PRINT 1/6</span>
       <h2 class="serif">Echt gebeurd.</h2><p class="lead">Geen render, geen stockfoto. Zo draait PRINTSY op markten en in winkels: mensen in de rij, een munt, een knop, en een print om te houden.</p>
       <div class="polas">
         <figure class="pola" style="transform:rotate(-6deg);margin-top:20px"><img src="media/still-machine.jpg" alt="PRINTSY machine in kerstthema op een markt"><span class="hand">kerstmarkt ✳</span></figure>
@@ -201,18 +213,23 @@ footer .wm{color:#fff;font-size:40px}
       </div>
       <div class="stats"><div><b>[X]</b><span>prints gedraaid</span></div><div><b>[X]</b><span>events &amp; locaties</span></div><div><b>€2</b><span>per mystery print</span></div></div>
       <span class="tag hand">@printsy.club</span></section>
-    <section class="sheet" id="voor-wie"><span class="no mono">PRINT 2/5</span>
+    <section class="sheet" id="voor-wie"><span class="no mono">PRINT 2/6</span>
       <div class="two"><div><h2 class="serif">Markten &amp; festivals.</h2><p class="lead">Een publiekstrekker zonder standbemanning. Bezoekers vormen een rij, draaien, verzamelen en komen terug voor de rest van de reeks.</p><div class="chips"><span>Kerstmarkten</span><span>Food festivals</span><span>Braderieën</span><span>Pop-ups</span></div></div>
       <figure class="photo" style="margin:0"><img src="media/still-nacht.jpg" alt="De machine op een avondmarkt"><span class="hand">de rij begint hier ↑</span></figure></div><span class="tag hand">@printsy.club</span></section>
-    <section class="sheet"><span class="no mono">PRINT 3/5</span>
+    <section class="sheet"><span class="no mono">PRINT 3/6</span>
       <div class="two"><figure class="photo" style="margin:0;transform:rotate(2deg)"><img src="media/still-dag.jpg" alt="De machine overdag in een winkelstraat"><span class="hand">vaste plek, vaste fans</span></figure>
       <div><h2 class="serif">Winkels &amp; vaste plekken.</h2><p class="lead">Een machine die blijft. Klanten komen binnen voor een print en gaan buiten met meer. Wij vullen bij en brengen nieuwe edities door het jaar heen.</p><div class="chips"><span>Conceptstores</span><span>Boekhandels</span><span>Cafés</span><span>Musea</span></div></div></div><span class="tag hand">@printsy.club</span></section>
-    <section class="sheet edition" id="editie"><span class="no mono">PRINT 4/5</span>
+    <section class="sheet mapsheet" id="waar"><span class="no mono">PRINT 4/6</span>
+      <div class="mapgrid"><div><p class="mono" style="color:var(--red);font-size:12px;margin:0 0 8px">✳ PRINTSY ON TOUR</p><h2 class="serif">Waar staan we volgende keer?</h2><p class="lead">Markten, festivals en winkels door heel België. Beweeg over een machine en kijk binnen.</p>
+      <div class="cnt"><div><b class="serif">[X]</b>locaties</div><div><b class="serif">[X]</b>prints</div><div><b class="serif">1</b>volgende: jij?</div></div><a class="pill" style="background:var(--red);color:#fff" href="#offerte">Zet ons op de kaart →</a></div>
+      <div class="mapbox"><svg class="map" viewBox="0 0 900 700"><path class="be" d="M120 250 L230 170 L330 190 L420 120 L520 140 L600 110 L690 170 L760 160 L820 230 L800 320 L850 400 L790 470 L760 560 L700 620 L640 560 L560 520 L470 470 L380 430 L300 380 L210 350 L150 320 Z"/><g id="pins"></g><text class="lbl" x="560" y="672">↖ hier nog niet… jouw event?</text></svg>
+      <div class="mcard" id="mcard"><img id="mci" alt=""><p id="mct" class="hand"></p></div></div></div><span class="tag hand">@printsy.club</span></section>
+    <section class="sheet edition" id="editie"><span class="no mono">PRINT 5/6</span>
       <h2 class="serif">Jouw editie.</h2><p class="lead">Kies een thema en zie hoe de machine verandert. Wij tekenen een reeks van 8 prints in jouw stijl, met jouw logo.</p>
       <div class="opts" id="opts"><button class="on" data-s="#ACCBF9" data-i="#B10439" data-t="printsy.">Klassiek</button><button data-s="#1F4D3A" data-i="#F7E3A1" data-t="Kerst editie">Kerst</button><button data-s="#F7C948" data-i="#B10439" data-t="Zomer editie">Zomer</button><button data-s="#1C1C1C" data-i="#fff" data-t="JOUW LOGO">Jouw merk</button></div>
       <div class="show"><div class="skin" id="skin"><p class="wm" id="skinT">printsy.</p><div class="g" id="skinG"></div></div>
       <div><p class="hand" style="font-size:30px;color:var(--red);margin:0">"Onze bezoekers bleven terugkomen om de hele reeks te verzamelen."</p><p class="mono" style="font-size:12px;color:#8A7A80">[ECHTE KLANTQUOTE]</p></div></div><span class="tag hand">@printsy.club</span></section>
-    <section class="sheet ticket" id="offerte"><div class="main"><span class="no mono">PRINT 5/5</span>
+    <section class="sheet ticket" id="offerte"><div class="main"><span class="no mono">PRINT 6/6</span>
       <h2 class="serif">Jouw ticket naar een machine.</h2><p class="lead" style="margin:0 0 30px">Vul in en scheur af. We sturen binnen [X] werkdagen een offerte.</p>
       <form onsubmit="event.preventDefault();this.innerHTML='<p class=&quot;hand full&quot; style=&quot;font-size:34px;color:#B10439&quot;>Ticket verstuurd! We draaien zo snel mogelijk terug ✳</p>'">
         <label>Naam<input required></label><label>Bedrijf<input></label><label>E-mail<input type="email" required></label><label>Telefoon<input type="tel"></label>
@@ -283,5 +300,16 @@ const CLIPS=[
 (()=>{const m=$('machine');let near=false;
  addEventListener('pointermove',e=>{const r=m.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),n=Math.hypot(dx,dy)<r.width*.95;
   if(n!==near){near=n;m.classList.toggle('near',n)}},{passive:true})})();
+
+// ── Kaart: voeg hier nieuwe locaties toe (x/y op de kaart, label, foto) ──
+const LOCATIONS=[
+  {x:300,y:265,label:'Brugge · markt',img:'media/still-dag.jpg'},
+  {x:470,y:215,label:'Antwerpen · kerstmarkt',img:'media/still-nacht.jpg'},
+  {x:420,y:330,label:'Gent · winkel',img:'media/still-machine.jpg'},
+  {x:560,y:345,label:'Leuven · festival',img:'media/still-prints.jpg'},
+];
+(()=>{const g=$('pins'),box=document.querySelector('.mapbox');
+ LOCATIONS.forEach((l,i)=>g.insertAdjacentHTML('beforeend',`<g transform="translate(${l.x-18} ${l.y-56})"><g class="pin" data-i="${i}" style="animation-delay:-${i*.7}s"><rect width="36" height="44" rx="5"/><rect class="g" x="6" y="6" width="24" height="16" rx="2"/><rect x="16" y="44" width="4" height="12"/></g></g>`));
+ g.querySelectorAll('.pin').forEach(p=>{p.onmouseenter=()=>{const l=LOCATIONS[p.dataset.i],r=p.getBoundingClientRect(),b=box.getBoundingClientRect();$('mci').src=l.img;$('mct').textContent=l.label;$('mcard').style.left=(r.left-b.left-72)+'px';$('mcard').style.top=(r.top-b.top-230)+'px';$('mcard').classList.add('on')};p.onmouseleave=()=>$('mcard').classList.remove('on')})})();
 </script>
 </body></html>
