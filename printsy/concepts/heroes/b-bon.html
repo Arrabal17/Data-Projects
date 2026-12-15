@@ -1,0 +1,36 @@
+<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hero B · De kassabon</title><link rel="stylesheet" href="base.css">
+<style>
+body{background:#EDE8DF}
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 440px 1fr;align-items:start;grid-template-rows:auto 1fr;position:relative;overflow:hidden}
+.slot{grid-column:2;grid-row:1;margin-top:110px;height:22px;background:#1d1d1f;border-radius:12px;box-shadow:inset 0 4px 6px #000,0 2px 0 #fff;position:relative;z-index:2}
+.paper{grid-column:2;grid-row:2;margin:-11px 18px 0;background:#fff;padding:30px 32px 40px;font-family:'Space Mono',monospace;font-size:14px;box-shadow:0 20px 40px rgba(0,0,0,.12);
+clip-path:inset(0 0 100% 0);animation:print 3.2s steps(28) .4s forwards;
+-webkit-mask:linear-gradient(#000 calc(100% - 12px),transparent 0),conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/16px 12px repeat-x}
+@keyframes print{to{clip-path:inset(0 0 0 0)}}
+.paper .wm{display:block;text-align:center;font-size:40px}
+.c{text-align:center}.hr{border:0;border-top:2px dashed #bbb;margin:16px 0}
+.ln{display:flex;justify-content:space-between;margin:6px 0}
+.big{font-family:'DM Serif Display';font-style:italic;font-size:44px;line-height:1;color:var(--red);text-align:center;margin:18px 0;letter-spacing:0}
+.bar{height:46px;background:repeating-linear-gradient(90deg,#000 0 2px,#fff 2px 4px,#000 4px 7px,#fff 7px 9px,#000 9px 10px,#fff 10px 13px);margin:16px 0 6px}
+.paper .pill{display:block;text-align:center;margin-top:12px;font-family:'DM Sans'}
+.side{padding:150px 40px 0;grid-row:1/3}.side.r{text-align:left}
+.side h3{font-size:46px;margin:0;color:var(--red);line-height:1}
+.side p{font-size:17px;max-width:260px}
+.stamp{display:inline-block;border:3px solid var(--red);color:var(--red);padding:6px 12px;transform:rotate(-8deg);font:700 15px 'Space Mono';margin-top:20px}
+</style></head><body>
+<header><a class="wm" href="#">printsy.</a><nav><a href="#">Voor wie</a><a href="#">Eigen editie</a><a class="pill" href="#" style="padding:10px 18px">Offerte</a></nav></header>
+<section class="hero">
+ <div class="side" style="text-align:right;grid-column:1"><h3 class="serif">Small prints.</h3><p style="margin-left:auto">Een mini print vending machine voor je markt, festival of winkel.</p></div>
+ <div class="slot"></div>
+ <div class="side r" style="grid-column:3"><h3 class="serif">Big surprises.</h3><p>Jouw bezoekers betalen €2, draaien en krijgen een mystery print mee naar huis.</p><span class="stamp">GELDIG OP JOUW EVENT</span></div>
+ <div class="paper">
+  <span class="wm">printsy.</span><p class="c">MINI PRINT VENDING MACHINE<br>BELGIË ✳ @PRINTSY.CLUB</p><hr class="hr">
+  <div class="ln"><span>1x DRAAI</span><span>€2,00</span></div><div class="ln"><span>1x MYSTERY PRINT</span><span>✳</span></div><div class="ln"><span>1x GLIMLACH</span><span>GRATIS</span></div><div class="ln"><span>1x HERINNERING</span><span>∞</span></div><hr class="hr">
+  <p class="big">Jouw event<br>verdient er één.</p>
+  <div class="ln"><span>MARKT</span><span>☐</span></div><div class="ln"><span>FESTIVAL</span><span>☐</span></div><div class="ln"><span>WINKEL</span><span>☐</span></div>
+  <div class="bar"></div><p class="c">BEDANKT & TOT SNEL</p>
+  <a class="pill" href="#">Offerte aanvragen →</a>
+ </div>
+</section>
+<span class="tag">B · DE KASSABON — de hero print zichzelf uit</span>
+</body></html>

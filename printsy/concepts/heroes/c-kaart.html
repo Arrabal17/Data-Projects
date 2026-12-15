@@ -1,0 +1,39 @@
+<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hero C · De kaart</title><link rel="stylesheet" href="base.css">
+<style>
+body{background:var(--blue)}
+.hero{height:100vh;min-height:700px;position:relative;overflow:hidden}
+.map{position:absolute;right:-4vw;top:50%;transform:translateY(-46%);width:min(64vw,940px)}
+.map path.be{fill:#fff;stroke:var(--red);stroke-width:3;stroke-dasharray:2 7;stroke-linecap:round}
+.pin{cursor:pointer}.pin rect{fill:var(--red)}.pin .g{fill:var(--blue)}
+.pin{animation:bob 3s ease-in-out infinite;transform-box:fill-box;transform-origin:bottom}
+.pin.d2{animation-delay:-1s}.pin.d3{animation-delay:-2s}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.lbl{font:24px 'Gochi Hand';fill:var(--red)}
+.copy{position:absolute;left:6vw;top:50%;transform:translateY(-50%);max-width:520px;z-index:3}
+.copy h1{font-size:clamp(56px,7vw,104px);line-height:.92;margin:0 0 18px;color:var(--red)}
+.copy p{font-size:19px;line-height:1.5}
+.card{position:absolute;z-index:4;background:#fff;padding:10px 10px 12px;width:200px;box-shadow:0 18px 30px rgba(0,0,0,.18);transform:rotate(-3deg) scale(.6);opacity:0;transition:.3s;pointer-events:none}
+.card.on{opacity:1;transform:rotate(-3deg) scale(1)}
+.card img{width:100%;height:190px;object-fit:cover;display:block}.card p{margin:8px 2px 0;font:20px 'Gochi Hand';color:var(--red)}
+.cnt{display:flex;gap:30px;margin:26px 0}.cnt b{display:block;font:44px 'DM Serif Display';font-style:italic;color:var(--red)}
+</style></head><body>
+<header><a class="wm" href="#">printsy.</a><nav><a href="#">Voor wie</a><a href="#">Eigen editie</a><a class="pill" href="#" style="padding:10px 18px">Offerte</a></nav></header>
+<section class="hero">
+ <div class="copy"><p class="mono" style="color:var(--red)">✳ PRINTSY ON TOUR</p><h1 class="serif">Waar staan we volgende keer?</h1><p>Onze mini print machines duiken op op markten, festivals en in winkels door heel België. Beweeg over een machine en kijk binnen.</p>
+ <div class="cnt"><div><b>[X]</b>locaties</div><div><b>[X]</b>prints</div><div><b>1</b>volgende: jij?</div></div>
+ <a class="pill" href="#">Zet ons op de kaart →</a></div>
+ <svg class="map" viewBox="0 0 900 700" id="map">
+  <path class="be" d="M120 250 L230 170 L330 190 L420 120 L520 140 L600 110 L690 170 L760 160 L820 230 L800 320 L850 400 L790 470 L760 560 L700 620 L640 560 L560 520 L470 470 L380 430 L300 380 L210 350 L150 320 Z"/>
+  <g id="pins"></g>
+  <text class="lbl" x="600" y="660">↖ hier nog niet… jouw event?</text>
+ </svg>
+ <div class="card" id="card"><img id="ci" alt=""><p id="ct"></p></div>
+</section>
+<span class="tag">C · DE KAART — waar staan de machines (groeit mee met elke nieuwe locatie)</span>
+<script>
+const L=[[300,265,'Brugge · markt','still-dag.jpg'],[470,215,'Antwerpen · kerstmarkt','still-nacht.jpg'],[420,330,'Gent · winkel','still-machine.jpg'],[560,345,'Leuven · festival','still-prints.jpg'],[640,450,'Namen · ?','still-kaart.jpg']];
+const g=document.getElementById('pins');
+L.forEach((l,i)=>{g.insertAdjacentHTML('beforeend',`<g transform="translate(${l[0]-18} ${l[1]-56})"><g class="pin" data-i="${i}"><rect width="36" height="44" rx="5"/><rect class="g" x="6" y="6" width="24" height="16" rx="2"/><rect x="16" y="44" width="4" height="12"/></g></g>`)});
+g.querySelectorAll('.pin').forEach(p=>{p.onmouseenter=e=>{const l=L[p.dataset.i],r=p.getBoundingClientRect();ci.src='../../media/'+l[3];ct.textContent=l[2];card.style.left=(r.left-82)+'px';card.style.top=(r.top-250)+'px';card.classList.add('on')};p.onmouseleave=()=>card.classList.remove('on')});
+</script>
+</body></html>

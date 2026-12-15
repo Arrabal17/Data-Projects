@@ -1,0 +1,34 @@
+<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hero A · De munt</title><link rel="stylesheet" href="base.css">
+<style>
+body{background:var(--red);color:#fff}
+.hero{height:100vh;min-height:680px;position:relative;display:grid;place-items:center;overflow:hidden}
+.ring{position:absolute;width:min(78vh,680px);aspect-ratio:1;animation:spin 30s linear infinite}
+.ring text{font:700 25px 'Space Mono';letter-spacing:.32em;fill:#fff}
+@keyframes spin{to{transform:rotate(360deg)}}
+.coin{width:min(46vh,400px);aspect-ratio:1;border-radius:50%;cursor:pointer;position:relative;z-index:2;
+background:radial-gradient(circle at 32% 28%,#FFF3B8,#F2C94C 35%,#C9961E 72%,#8F6510);box-shadow:inset 0 0 0 14px rgba(255,255,255,.25),inset 0 0 0 22px rgba(120,80,0,.25),0 40px 80px rgba(60,0,15,.45);
+display:grid;place-items:center;transition:transform .9s cubic-bezier(.5,-.3,.3,1.4)}
+.coin b{font-family:'Bagel Fat One';font-size:min(17vh,150px);color:#9A6B0E;text-shadow:0 2px 0 #FFE89A}
+.coin:hover{transform:rotateY(25deg) rotateX(-8deg)}
+.coin.drop{transform:translateY(120vh) rotate(260deg)}
+.t1,.t2{position:absolute;z-index:3;font-size:clamp(60px,10vw,150px);line-height:.9;margin:0}
+.t1{left:4vw;top:13vh}.t2{right:4vw;bottom:9vh;text-align:right}
+.hint{position:absolute;z-index:3;right:9vw;top:44vh;font-size:30px;transform:rotate(8deg)}
+.reveal{position:absolute;inset:0;display:grid;place-items:center;text-align:center;opacity:0;pointer-events:none;transition:opacity .6s .5s;z-index:4}
+.drop~.reveal,.done .reveal{opacity:1;pointer-events:auto}
+.reveal h2{font-size:clamp(48px,7vw,104px);margin:0 0 10px}
+.reveal .pill{background:#fff;color:var(--red);margin:6px}
+.done .t1,.done .t2,.done .ring,.done .hint{opacity:0;transition:opacity .5s}
+header .wm,header a{color:#fff}
+</style></head><body>
+<header><a class="wm" href="#">printsy.</a><nav><a href="#">Voor wie</a><a href="#">Eigen editie</a><a href="#">Contact</a></nav></header>
+<section class="hero" id="h">
+ <svg class="ring" viewBox="0 0 600 600"><defs><path id="c" d="M300 300m-262 0a262 262 0 1 1 524 0a262 262 0 1 1-524 0"/></defs><text><textPath href="#c">ONE TURN ✳ ONE SURPRISE ✳ SOMETHING TO KEEP ✳ €2 = 1 MYSTERY PRINT ✳</textPath></text></svg>
+ <h1 class="t1 serif">Small prints.</h1><h1 class="t2 serif">Big surprises.</h1>
+ <span class="hint hand">klik op de munt ↓</span>
+ <div class="coin" id="coin"><b>€2</b></div>
+ <div class="reveal"><div><p class="mono">✳ DE MUNT IS GEVALLEN ✳</p><h2 class="serif">Wat voor event<br>heb jij?</h2><a class="pill" href="#">Markt of festival</a><a class="pill" href="#">Winkel</a><a class="pill" href="#">Iets anders</a></div></div>
+</section>
+<span class="tag">A · DE MUNT — alles draait om één object</span>
+<script>coin.onclick=()=>{coin.classList.add('drop');h.classList.add('done')}</script>
+</body></html>
