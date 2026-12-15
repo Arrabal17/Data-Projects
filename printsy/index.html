@@ -9,7 +9,7 @@ body{background:var(--paper);overflow-x:hidden}
 .hero{position:relative;min-height:100vh;overflow:hidden;isolation:isolate}
 .bgvid{position:absolute;inset:-30px;width:calc(100% + 60px);height:calc(100% + 60px);object-fit:cover;filter:blur(3px) saturate(1.1);z-index:-2}
 .wash{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(255,253,248,.97) 0%,rgba(255,253,248,.9) 34%,rgba(255,253,248,.35) 62%,rgba(122,3,40,.3) 100%)}
-.herogrid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:10px 48px 60px;min-height:calc(100vh - 96px);max-width:1400px;margin:0 auto}
+.herogrid{display:grid;grid-template-columns:1fr 460px;gap:40px;align-items:center;padding:10px 48px 60px;min-height:calc(100vh - 96px);max-width:1400px;margin:0 auto}
 .herogrid h1{font-size:clamp(64px,8vw,128px);line-height:.9;color:var(--red);margin:22px 0 0}
 .herogrid .sub{font-size:20px;line-height:1.55;max-width:470px;color:#3A2A30;margin:26px 0 34px}
 .film{position:relative;justify-self:center;width:min(430px,100%)}
@@ -74,9 +74,10 @@ header nav{display:flex;gap:26px;align-items:center;font-size:15px}header nav a{
 .polaroid video{width:100%;aspect-ratio:9/14;object-fit:cover;display:block;background:#222}
 .polaroid figcaption{font-size:22px;color:var(--red);text-align:center;padding:10px 0 12px}
 .polaroid .live{position:absolute;top:24px;left:24px}
-.cta{position:relative;width:340px;background:#fff;padding:30px;box-shadow:0 24px 50px rgba(60,10,25,.2);transform:rotate(1.5deg) translateY(30px);opacity:0;pointer-events:none;transition:all .6s cubic-bezier(.2,.8,.2,1)}
+.swap{position:relative;min-height:230px}.swap .steps{margin:0;transition:opacity .4s}.hero.played .swap .steps{opacity:.35}
+.cta{position:absolute;left:0;top:-30px;width:min(420px,100%);padding:24px 26px!important;background:#fff;padding:30px;box-shadow:0 24px 50px rgba(60,10,25,.2);transform:rotate(1.5deg) translateY(30px);opacity:0;pointer-events:none;transition:all .6s cubic-bezier(.2,.8,.2,1)}
 .cta.show{opacity:1;transform:rotate(1.5deg);pointer-events:auto}
-.cta h2{font-size:40px;color:var(--red);margin:0 0 10px;line-height:1}
+.cta h2{font-size:32px;color:var(--red);margin:0 0 10px;line-height:1}
 .cta p{color:#4A3A40;line-height:1.55;margin:0 0 20px}
 .burst{position:fixed;pointer-events:none;z-index:40}
 /* ---------- STICKY MACHINE BAR ---------- */
@@ -144,28 +145,20 @@ footer .wm{color:#fff;font-size:40px}
   <video class="bgvid" src="media/printsy-loop.mp4" poster="media/poster.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
   <div class="wash"></div>
   <header><a class="wm" href="#">printsy.</a><nav><a href="#verhaal">Hoe het werkt</a><a href="#voor-wie">Voor wie</a><a href="#editie">Eigen editie</a><span class="mono" style="font-size:13px"><b style="color:var(--red)">NL</b> / EN</span><a class="pill" style="background:var(--red);color:#fff;padding:12px 20px" href="#offerte">Offerte aanvragen</a></nav></header>
-  <div class="herogrid">
-    <div>
-      <span class="live mono"><i></i>MINI PRINT VENDING MACHINES</span>
-      <h1 class="serif">Small prints.<br>Big surprises.</h1>
-      <p class="sub">PRINTSY plaatst een mini print vending machine op je markt, festival of in je winkel. Bezoekers draaien, krijgen een mystery print en nemen iets mee om te houden.</p>
-      <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="pill" style="background:var(--red);color:#fff" href="#offerte">Offerte aanvragen</a><a class="pill" style="background:#fff;color:var(--red)" href="#probeer">Probeer het zelf ↓</a></div>
-    </div>
-    <figure class="film" style="margin:0">
-      <video src="media/printsy-loop.mp4" poster="media/poster.jpg" autoplay muted loop playsinline></video>
-      <span class="live mono"><i></i>ECHTE BEELDEN</span>
-      <span class="ann hand" style="left:10px;top:-44px;transform:rotate(-4deg)">op de kerstmarkt ↓</span>
-      <span class="ann hand" style="right:-40px;bottom:-34px;transform:rotate(-3deg)">€2 = 1 surprise ✳</span>
-    </figure>
-  </div>
-</section>
-<section class="play" id="probeer">
-  <span class="eyebrow mono">PROBEER HET ZELF</span>
-  <div class="stage">
+  <div class="herogrid" id="probeer">
     <div class="left">
-      <h2 class="serif" style="font-size:clamp(48px,5vw,80px);line-height:.92;color:var(--red);margin:0">Eén munt.<br>Eén draai.</h2>
-      <p>Zo voelt het voor je bezoekers. Probeer maar.</p>
-      <ul class="steps" id="steps"><li class="on"><b>1</b>Sleep de €2 in de gleuf</li><li><b>2</b>Draai de knop een volle toer</li><li><b>3</b>Ontdek je mystery print</li></ul>
+      <span class="live mono"><i></i>ECHT · OP DE KERSTMARKT</span>
+      <h1 class="serif">Small prints.<br>Big surprises.</h1>
+      <p class="sub">PRINTSY plaatst een mini print vending machine op je markt, festival of in je winkel. Probeer maar hoe het voelt:</p>
+      <div class="swap">
+        <ul class="steps" id="steps"><li class="on"><b>1</b>Sleep de €2 in de gleuf</li><li><b>2</b>Draai de knop een volle toer</li><li><b>3</b>Ontdek je mystery print</li></ul>
+        <div class="cta" id="cta">
+        <p class="hand" style="font-size:24px;color:var(--red);margin:0 0 6px">Jij kreeg: <span id="won"></span>!</p>
+        <h2 class="serif">Dat gevoel. Op jouw event.</h2>
+        <p>We plaatsen een machine op je markt, festival of in je winkel. Met onze edities of jouw eigen ontwerp.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="pill" style="background:var(--red);color:#fff" href="#offerte">Offerte aanvragen</a><button class="pill" id="again" style="background:var(--blue);color:var(--red);border:0;cursor:pointer;font:inherit;font-weight:700">Nog eens ↻</button></div>
+      </div>
+      </div>
     </div>
     <div>
       <div class="machine" id="machine">
@@ -178,15 +171,7 @@ footer .wm{color:#fff;font-size:40px}
       </div>
       <div class="outbox"><div class="pole"></div><div class="prize" id="prize"></div></div>
     </div>
-    <div class="right">
-      <div class="cta" id="cta">
-        <p class="hand" style="font-size:24px;color:var(--red);margin:0 0 6px">Jij kreeg: <span id="won"></span>!</p>
-        <h2 class="serif">Dat gevoel. Op jouw event.</h2>
-        <p>We plaatsen een machine op je markt, festival of in je winkel. Met onze edities of jouw eigen ontwerp.</p>
-        <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="pill" style="background:var(--red);color:#fff" href="#offerte">Offerte aanvragen</a><button class="pill" id="again" style="background:var(--blue);color:var(--red);border:0;cursor:pointer;font:inherit;font-weight:700">Nog eens ↻</button></div>
-      </div>
     </div>
-  </div>
 </section>
 <div class="coin" id="coin">€2</div><span class="note hand" id="note">↑ sleep mij<br>naar de gleuf</span>
 
@@ -233,7 +218,7 @@ footer .wm{color:#fff;font-size:40px}
 <script>
 const $=id=>document.getElementById(id);
 $('grid').innerHTML=PRINTS.map((p,i)=>printCard(p,i)).join('');
-const coin=$('coin'),slot=$('slot'),knob=$('knob'),steps=[...$('steps').children],hero=$('probeer');
+const coin=$('coin'),slot=$('slot'),knob=$('knob'),steps=[...$('steps').children],hero=$('hero');
 function home(){const r=$('steps').getBoundingClientRect(),m=innerWidth<1100;
  const x=m?innerWidth/2-42:r.left+250,y=m?r.bottom+scrollY+16:r.top+scrollY-20;coin.style.left=x+'px';coin.style.top=y+'px';
  $('note').style.left=(m?x+92:x-6)+'px';$('note').style.top=(m?y+20:y+96)+'px'}
