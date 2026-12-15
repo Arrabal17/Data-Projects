@@ -1,0 +1,23 @@
+@import url('https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@400;500;700&family=Space+Mono:wght@400;700&family=Gochi+Hand&display=swap');
+:root{--red:#B10439;--red2:#C8102E;--deep:#7A0328;--blue:#ACCBF9;--ink:#1C1C1C;--paper:#FFFDF8}
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:'DM Sans',sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wm{font-family:'Bagel Fat One',sans-serif;color:var(--red);text-decoration:none}
+.serif{font-family:'DM Serif Display',serif;font-style:italic;font-weight:400}
+.mono{font-family:'Space Mono',monospace;font-weight:700;letter-spacing:.04em}
+.hand{font-family:'Gochi Hand',cursive}
+.grain{position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.22;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.print{position:relative;width:150px;aspect-ratio:2/3;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.print-face{position:absolute;inset:0;background:#fff;padding:9px 9px 0;box-shadow:0 1px 1px rgba(0,0,0,.06),0 12px 28px rgba(60,10,25,.16);backface-visibility:hidden;display:flex;flex-direction:column}
+.print-front svg{width:100%;flex:1;background:var(--bg)}
+.print-cap{font-family:'DM Serif Display',serif;font-style:italic;color:var(--red);font-size:15px;text-align:center;padding:6px 0 0}
+.print-tag{font-family:'Gochi Hand',cursive;font-size:10px;color:#A99;text-align:center;padding-bottom:6px}
+.print-back{transform:rotateY(180deg);background:var(--blue);align-items:center;justify-content:center;gap:4px;color:var(--red);padding:0;background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.18) 0 8px,transparent 8px 16px)}
+.print-back b{font-family:'Bagel Fat One',sans-serif;font-weight:400;font-size:30px}
+.print-back span{font-family:'Space Mono',monospace;font-size:12px}
+.print-back em{font-family:'Gochi Hand',cursive;font-style:normal;font-size:16px}
+.star{display:inline-block;width:1em;height:1em;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2v20M2 12h20M5 5l14 14M19 5 5 19' stroke='black' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2v20M2 12h20M5 5l14 14M19 5 5 19' stroke='black' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:16px 26px;border-radius:999px;font-weight:700;text-decoration:none;font-size:16px;transition:transform .2s}
+.pill:hover{transform:translateY(-2px) rotate(-1deg)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

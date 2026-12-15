@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>printsy. concept 1: de prentenmuur</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+body{background:var(--blue);overflow-x:hidden}
+header{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:22px 40px}
+header .wm{font-size:42px}
+header nav{display:flex;gap:10px}
+header nav a{background:#fff;color:var(--red);padding:10px 16px;border-radius:999px;text-decoration:none;font-weight:700;font-size:14px}
+header nav a.cta{background:var(--red);color:#fff}
+.wall{position:relative;height:100vh;min-height:760px;overflow:hidden;perspective:1200px}
+.wall .print{position:absolute;width:var(--w);transform:translate3d(var(--px,0),var(--py,0),0) rotate(var(--r));animation:float 7s ease-in-out infinite;animation-delay:var(--d);cursor:pointer}
+.wall .print:hover{transform:translate3d(var(--px,0),var(--py,0),40px) rotate(var(--r)) rotateY(180deg);z-index:5}
+.wall .print::after{content:'';position:absolute;top:-10px;left:50%;width:46px;height:18px;margin-left:-23px;background:rgba(255,255,255,.55);transform:rotate(-4deg);box-shadow:0 1px 2px rgba(0,0,0,.05)}
+@keyframes float{0%,100%{margin-top:0}50%{margin-top:-10px}}
+.center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none;z-index:6}
+.label{background:var(--paper);padding:34px 56px 30px;transform:rotate(-1.5deg);box-shadow:0 30px 60px rgba(60,10,25,.22);pointer-events:auto;clip-path:polygon(0 3%,4% 0,12% 2%,22% 0,35% 3%,48% 0,60% 2%,73% 0,86% 3%,96% 0,100% 4%,99% 50%,100% 96%,92% 100%,80% 97%,66% 100%,52% 97%,38% 100%,24% 97%,10% 100%,0 97%,1% 50%)}
+.label h1{margin:0;font-size:clamp(56px,7.5vw,112px);line-height:.95;color:var(--red)}
+.label p{margin:18px 0 0;font-size:19px;color:#3A1020}
+.ctas{display:flex;gap:12px;justify-content:center;margin-top:28px;flex-wrap:wrap}
+.badge{position:absolute;right:9%;bottom:12%;width:150px;height:150px;z-index:7;pointer-events:none}
+.badge svg{animation:spin 14s linear infinite}
+.badge .coin{position:absolute;inset:34px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFF4C9,#E9C766 50%,#B8922E);display:flex;align-items:center;justify-content:center;font-family:'Bagel Fat One';font-size:30px;color:#7A5A12;box-shadow:inset 0 -4px 8px rgba(0,0,0,.2)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.scribble{position:absolute;z-index:7;color:var(--red);font-size:28px;pointer-events:none}
+.belt{background:var(--red);padding:34px 0;overflow:hidden;position:relative}
+.belt-track{display:flex;gap:28px;width:max-content;animation:belt 40s linear infinite}
+.belt .print{width:120px;flex:none}
+.belt .print:nth-child(odd){transform:rotate(-3deg)}.belt .print:nth-child(even){transform:rotate(2deg)}
+@keyframes belt{to{transform:translateX(-50%)}}
+.belt-label{position:absolute;left:40px;top:-22px;background:#fff;color:var(--red);padding:8px 14px;font-size:13px;transform:rotate(-2deg);z-index:2}
+.how{padding:120px 40px;max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.how h2{grid-column:1/-1;font-size:72px;color:var(--red);margin:0 0 10px;line-height:1}
+.step{background:#fff;padding:30px;transform:rotate(var(--r));box-shadow:0 18px 40px rgba(60,10,25,.12)}
+.step .n{font-family:'Bagel Fat One';font-size:64px;color:var(--blue);-webkit-text-stroke:2px var(--red);line-height:1}
+.step h3{font-size:30px;margin:10px 0 8px;color:var(--red)}
+.step p{margin:0;line-height:1.55;color:#4A3A40}
+@media(max-width:800px){.how{grid-template-columns:1fr}.badge{display:none}.label{padding:24px}}
+</style></head>
+<body>
+<div class="grain"></div>
+<header><a class="wm" href="#">printsy.</a><nav><a href="#">Voor events</a><a href="#">Eigen ontwerp</a><a class="cta" href="#">Offerte →</a></nav></header>
+<section class="wall" id="wall">
+  <div class="center">
+    <div class="label">
+      <h1 class="serif">Small prints.<br>Big surprises.</h1>
+      <p>Mini print vending machines voor markten, festivals &amp; winkels.</p>
+      <div class="ctas"><a class="pill" style="background:var(--red);color:#fff" href="#">Breng PRINTSY naar je event</a><a class="pill" style="background:var(--blue);color:var(--red)" href="#">Plan een call</a></div>
+    </div>
+  </div>
+  <div class="badge"><svg viewBox="0 0 150 150" width="150" height="150"><defs><path id="c" d="M75 75m-62 0a62 62 0 1 1 124 0a62 62 0 1 1-124 0"/></defs><text font-family="Space Mono" font-weight="700" font-size="13" fill="#B10439" letter-spacing="3"><textPath href="#c">ONE TURN ✳ ONE SURPRISE ✳ SOMETHING TO KEEP ✳ </textPath></text></svg><div class="coin">€2</div></div>
+  <span class="scribble hand" style="left:7%;top:62%;transform:rotate(-8deg)">hover = omdraaien ↗</span>
+</section>
+<section class="belt"><span class="belt-label mono">COLLECT ALL 8 ✳ €2 PER DRAAI</span><div class="belt-track" id="belt"></div></section>
+<section class="how">
+  <h2 class="serif">Zo werkt het.</h2>
+  <div class="step" style="--r:-1.5deg"><div class="n">1</div><h3 class="serif">Jij kiest een thema</h3><p>Een bestaande editie of jouw eigen reeks van 8 prints, met logo of eventthema.</p></div>
+  <div class="step" style="--r:1deg"><div class="n">2</div><h3 class="serif">Wij plaatsen de machine</h3><p>Gevuld, gebrand en klaar. Geen personeel nodig.</p></div>
+  <div class="step" style="--r:-.5deg"><div class="n">3</div><h3 class="serif">Bezoekers draaien</h3><p>Munt erin, knop rond, verrassing eruit. En ze taggen @printsy.club.</p></div>
+</section>
+<script src="prints.js"></script>
+<script>
+const wall=document.getElementById('wall');
+const spots=[[4,14,150,-8],[18,8,120,6],[30,70,140,-4],[8,40,110,10],[76,10,140,7],[88,36,120,-9],[66,66,150,5],[84,68,110,-5],[44,4,100,-3],[52,80,120,8],[2,74,130,4],[92,4,100,12],[22,38,90,-12],[72,38,96,10],[36,30,80,14],[60,24,84,-10]];
+spots.forEach(([x,y,w,r],i)=>{const d=document.createElement('div');d.innerHTML=printCard(PRINTS[i%8],i%8,{back:true});const p=d.firstElementChild;
+ p.style.cssText+=`left:${x}%;top:${y}%;--w:${w}px;--r:${r}deg;--d:${-i*.7}s`;p.dataset.depth=(w/150).toFixed(2);wall.appendChild(p)});
+const bt=document.getElementById('belt');bt.innerHTML=[...PRINTS,...PRINTS,...PRINTS,...PRINTS].map((p,i)=>printCard(p,i%8)).join('');
+wall.addEventListener('pointermove',e=>{const cx=e.clientX/innerWidth-.5,cy=e.clientY/innerHeight-.5;
+ wall.querySelectorAll('.print').forEach(p=>{const k=p.dataset.depth*40;p.style.setProperty('--px',(-cx*k)+'px');p.style.setProperty('--py',(-cy*k)+'px')})});
+</script>
+</body></html>

@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>printsy. concept 2: draai zelf</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+body{background:var(--paper);overflow-x:hidden}
+header{display:flex;justify-content:space-between;align-items:center;padding:22px 48px;position:relative;z-index:5}
+header .wm{font-size:42px}
+header nav{display:flex;gap:28px;align-items:center;font-size:15px}header nav a{text-decoration:none}
+.stage{display:grid;grid-template-columns:1fr 560px 1fr;align-items:center;min-height:calc(100vh - 90px);padding:0 48px 40px;position:relative}
+.spot{position:absolute;left:50%;top:48%;width:760px;height:760px;margin:-380px 0 0 -380px;border-radius:50%;background:var(--blue);z-index:0}
+.spot::after{content:'';position:absolute;inset:-28px;border-radius:50%;border:2px dashed rgba(177,4,57,.35);animation:spin 60s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.left,.right{position:relative;z-index:2}
+.left h1{font-size:88px;line-height:.92;color:var(--red);margin:0}
+.left p{font-size:18px;line-height:1.55;max-width:330px;color:#4A3A40}
+.steps{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:18px}
+.steps li{display:flex;gap:14px;align-items:center;font-size:17px;color:#8A7A80;transition:color .3s}
+.steps li b{width:42px;height:42px;border-radius:50%;border:2px solid currentColor;display:flex;align-items:center;justify-content:center;font-family:'Space Mono';flex:none}
+.steps li.on{color:var(--red)}.steps li.done b{background:var(--red);color:#fff;border-color:var(--red)}
+.machine{position:relative;z-index:2;width:400px;margin:0 auto}
+.lid{height:46px;background:linear-gradient(180deg,#E0213F,#A80C28);border-radius:14px 14px 4px 4px;margin:0 -12px;box-shadow:inset 0 2px 0 rgba(255,255,255,.35)}
+.lid::after{content:'printsy.';display:block;text-align:center;font-family:'Bagel Fat One';color:rgba(255,255,255,.9);font-size:22px;line-height:46px}
+.glass{background:linear-gradient(90deg,#B7BEC8,#EEF1F5 20%,#C8CED6 50%,#EEF1F5 80%,#AEB6C0);padding:12px;position:relative}
+.panel{background:var(--blue);padding:16px;position:relative;overflow:hidden;border:2px solid #fff}
+.panel::after{content:'';position:absolute;inset:-40% auto -40% -30%;width:40%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);transform:rotate(18deg);animation:sheen 6s ease-in-out infinite}
+@keyframes sheen{0%,60%{left:-40%}100%{left:130%}}
+.panel .title{text-align:center;color:var(--red);font-size:13px;margin:0 0 10px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.grid .print{width:100%}
+.grid .print-face{padding:4px 4px 0}.grid .print-cap{font-size:9px;padding:3px 0}.grid .print-tag{display:none}
+.price{margin:12px 0 0;background:#fff;color:var(--red);border-radius:999px;text-align:center;padding:6px;font-size:13px;font-weight:700}
+.body{background:linear-gradient(90deg,#9E0A26,#D4142F 18%,#C8102E 50%,#D4142F 82%,#9E0A26);padding:22px 34px 26px;position:relative;border-radius:0 0 10px 10px}
+.row{display:flex;justify-content:space-between;align-items:center}
+.coinslot{width:84px;height:70px;border-radius:12px;background:linear-gradient(180deg,#F2F4F7,#9AA3AD);display:flex;align-items:center;justify-content:center;box-shadow:inset 0 -3px 6px rgba(0,0,0,.25)}
+.coinslot i{width:10px;height:44px;border-radius:5px;background:#2A2F36;box-shadow:inset 0 2px 3px #000}
+.coinslot.glow{box-shadow:0 0 0 4px #F7C948,0 0 30px #F7C948}
+.knob{width:150px;height:150px;border-radius:50%;border:0;padding:0;background:radial-gradient(circle at 35% 30%,#fff,#CDD2D9 45%,#7E8691);box-shadow:inset 0 -8px 14px rgba(0,0,0,.28),0 6px 0 #6B0718;cursor:grab;touch-action:none;position:relative}
+.knob:disabled{cursor:not-allowed;filter:grayscale(.3) brightness(.92)}
+.knob .handle{position:absolute;left:50%;top:10px;bottom:10px;width:30px;margin-left:-15px;border-radius:15px;background:linear-gradient(90deg,#9AA3AD,#FAFBFC,#9AA3AD);box-shadow:0 3px 6px rgba(0,0,0,.35)}
+.knob .arrow{position:absolute;inset:-30px;pointer-events:none;opacity:0;transition:opacity .3s}
+.knob.ready .arrow{opacity:1;animation:spin 3s linear infinite}
+.chute{margin:20px auto 0;width:180px;height:16px;border-radius:8px;background:#4A0412;box-shadow:inset 0 4px 5px rgba(0,0,0,.6)}
+.outbox{position:relative;height:330px;margin-top:-8px;overflow:hidden;z-index:1}
+.outbox .pole{position:absolute;left:50%;width:22px;margin-left:-11px;top:0;bottom:0;background:linear-gradient(90deg,#9AA3AD,#F2F4F7,#9AA3AD)}
+.prize{position:absolute;left:50%;top:0;width:190px;margin-left:-95px;transform:translateY(-110%);transition:transform .9s cubic-bezier(.2,.9,.3,1.2)}
+.prize.out{transform:translateY(18px) rotate(-3deg)}
+.prize .print{width:190px;transform:rotateY(180deg)}
+.prize.flip .print{transform:rotateY(0) scale(1.04)}
+.prize .print-cap{font-size:20px}
+.coin{position:absolute;width:86px;height:86px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFF4C9,#E9C766 50%,#B8922E);box-shadow:inset 0 -5px 10px rgba(0,0,0,.2),0 10px 22px rgba(90,60,0,.3);display:flex;align-items:center;justify-content:center;font-family:'Bagel Fat One';font-size:32px;color:#7A5A12;cursor:grab;touch-action:none;z-index:30;user-select:none}
+.coin::before{content:'';position:absolute;inset:7px;border-radius:50%;border:2px dashed rgba(122,90,18,.4)}
+.coin.drag{cursor:grabbing;transform:scale(1.08) rotate(-12deg)}
+.coin.gone{transition:all .35s ease-in;transform:scale(.2) rotateY(80deg);opacity:0}
+.note{position:absolute;color:var(--red);font-size:26px;z-index:31;pointer-events:none}
+.right .card{background:#fff;padding:30px;box-shadow:0 24px 50px rgba(60,10,25,.16);transform:rotate(1.5deg) translateY(30px);opacity:0;transition:all .6s cubic-bezier(.2,.8,.2,1)}
+.right .card.show{opacity:1;transform:rotate(1.5deg)}
+.right .card h2{font-size:40px;color:var(--red);margin:0 0 10px;line-height:1}
+.right .card p{color:#4A3A40;line-height:1.55;margin:0 0 20px}
+.burst{position:fixed;pointer-events:none;z-index:40;color:var(--red)}
+@media(max-width:1100px){.stage{grid-template-columns:1fr}.spot{display:none}.left h1{font-size:60px}}
+</style></head>
+<body>
+<div class="grain"></div>
+<header><a class="wm" href="#">printsy.</a><nav><a href="#">Hoe het werkt</a><a href="#">Voor wie</a><a href="#">Eigen ontwerp</a><a class="pill" style="background:var(--red);color:#fff;padding:12px 20px" href="#">Offerte aanvragen</a></nav></header>
+<section class="stage">
+  <div class="spot"></div>
+  <div class="left">
+    <h1 class="serif">Probeer<br>het zelf.</h1>
+    <p>Zo voelt een PRINTSY machine voor je bezoekers. Eén munt, één draai, één verrassing.</p>
+    <ul class="steps" id="steps">
+      <li class="on"><b>1</b>Sleep de €2 in de gleuf</li>
+      <li><b>2</b>Draai de knop een volle toer</li>
+      <li><b>3</b>Ontdek je mystery print</li>
+    </ul>
+  </div>
+  <div>
+    <div class="machine" id="machine">
+      <div class="lid"></div>
+      <div class="glass"><div class="panel"><p class="title mono">MINI PRINT VENDING MACHINE</p><div class="grid" id="grid"></div><p class="price">€2 = 1 surprise mystery print</p></div></div>
+      <div class="body">
+        <div class="row">
+          <div class="coinslot" id="slot"><i></i></div>
+          <button class="knob" id="knob" disabled aria-label="Draai de knop"><span class="handle"></span>
+            <svg class="arrow" viewBox="0 0 210 210"><path d="M105 12a93 93 0 1 1-80 46" fill="none" stroke="#F7C948" stroke-width="5" stroke-dasharray="10 12" stroke-linecap="round"/><path d="M14 46l11 14 15-9" fill="none" stroke="#F7C948" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+        <div class="chute"></div>
+      </div>
+    </div>
+    <div class="outbox" style="width:400px;margin-left:auto;margin-right:auto"><div class="pole"></div><div class="prize" id="prize"></div></div>
+  </div>
+  <div class="right">
+    <div class="card" id="cta">
+      <p class="hand" style="font-size:24px;color:var(--red);margin:0 0 6px">Jij kreeg: <span id="won"></span>!</p>
+      <h2 class="serif">Dat gevoel. Op jouw event.</h2>
+      <p>We plaatsen een machine op je markt, festival of in je winkel. Met onze edities of jouw eigen ontwerp.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="pill" style="background:var(--red);color:#fff" href="#">Offerte aanvragen</a><button class="pill" id="again" style="background:var(--blue);color:var(--red);border:0;cursor:pointer;font:inherit;font-weight:700">Nog eens ↻</button></div>
+    </div>
+  </div>
+</section>
+<div class="coin" id="coin">€2</div>
+<span class="note hand" id="note">sleep mij! ↘</span>
+<script src="prints.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+$('grid').innerHTML=PRINTS.map((p,i)=>printCard(p,i)).join('');
+const coin=$('coin'),slot=$('slot'),knob=$('knob'),steps=[...$('steps').children];
+function home(){const r=document.querySelector('.left').getBoundingClientRect();coin.style.left=(r.left+20)+'px';coin.style.top=(r.bottom+scrollY+30)+'px';
+ $('note').style.left=(r.left+110)+'px';$('note').style.top=(r.bottom+scrollY+20)+'px';}
+home();addEventListener('resize',home);
+let paid=false,angle=0,turned=0,dragging=false,last=null;
+function step(n){steps.forEach((s,i)=>{s.classList.toggle('on',i===n);s.classList.toggle('done',i<n)})}
+coin.addEventListener('pointerdown',e=>{if(paid)return;coin.setPointerCapture(e.pointerId);coin.classList.add('drag');const ox=e.clientX-coin.offsetLeft,oy=e.pageY-coin.offsetTop;
+ const mv=ev=>{coin.style.left=(ev.clientX-ox)+'px';coin.style.top=(ev.pageY-oy)+'px';const a=coin.getBoundingClientRect(),b=slot.getBoundingClientRect();slot.classList.toggle('glow',!(a.right<b.left||a.left>b.right||a.bottom<b.top||a.top>b.bottom))};
+ const up=()=>{coin.classList.remove('drag');coin.removeEventListener('pointermove',mv);coin.removeEventListener('pointerup',up);
+  if(slot.classList.contains('glow')){const b=slot.getBoundingClientRect();coin.style.left=(b.left+b.width/2-43)+'px';coin.style.top=(b.top+scrollY+b.height/2-43)+'px';coin.classList.add('gone');slot.classList.remove('glow');paid=true;knob.disabled=false;knob.classList.add('ready');$('note').style.display='none';step(1)} else home()};
+ coin.addEventListener('pointermove',mv);coin.addEventListener('pointerup',up)});
+const center=()=>{const r=knob.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]};
+knob.addEventListener('pointerdown',e=>{if(knob.disabled)return;dragging=true;knob.setPointerCapture(e.pointerId);const[cx,cy]=center();last=Math.atan2(e.clientY-cy,e.clientX-cx)});
+knob.addEventListener('pointermove',e=>{if(!dragging)return;const[cx,cy]=center();const a=Math.atan2(e.clientY-cy,e.clientX-cx);let d=a-last;if(d>Math.PI)d-=2*Math.PI;if(d<-Math.PI)d+=2*Math.PI;last=a;if(d>0){angle+=d*180/Math.PI;turned+=d*180/Math.PI;knob.style.transform=`rotate(${angle}deg)`;if(turned>=340)dispense()}});
+knob.addEventListener('pointerup',()=>dragging=false);
+knob.addEventListener('click',()=>{if(!knob.disabled&&turned<20){angle+=360;knob.style.transition='transform 1s cubic-bezier(.5,0,.2,1)';knob.style.transform=`rotate(${angle}deg)`;setTimeout(()=>{knob.style.transition='';dispense()},1000)}});
+function dispense(){if(knob.disabled)return;dragging=false;knob.disabled=true;knob.classList.remove('ready');step(2);
+ const i=Math.floor(Math.random()*8),p=PRINTS[i];$('prize').innerHTML=printCard(p,i,{back:true});$('won').textContent=p.name;
+ $('machine').animate([{transform:'rotate(0)'},{transform:'rotate(-1.4deg)'},{transform:'rotate(1.2deg)'},{transform:'rotate(0)'}],{duration:420,iterations:2});
+ setTimeout(()=>$('prize').classList.add('out'),700);
+ setTimeout(()=>{$('prize').classList.add('flip');burst();steps[2].classList.add('done')},1700);
+ setTimeout(()=>$('cta').classList.add('show'),2200)}
+function burst(){const r=$('prize').getBoundingClientRect();for(let k=0;k<18;k++){const s=document.createElement('span');s.className='star burst';const c=['#B10439','#2E6FD8','#F7C948'][k%3];s.style.cssText=`left:${r.left+r.width/2}px;top:${r.top+60}px;font-size:${12+Math.random()*18}px;color:${c}`;document.body.appendChild(s);
+ const a=Math.random()*Math.PI*2,d=120+Math.random()*160;s.animate([{transform:'translate(0,0) rotate(0)',opacity:1},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d}px) rotate(${Math.random()*360}deg)`,opacity:0}],{duration:1200+Math.random()*600,easing:'cubic-bezier(.2,.8,.3,1)'}).onfinish=()=>s.remove()}}
+$('again').addEventListener('click',()=>{paid=false;turned=0;$('prize').className='prize';$('cta').classList.remove('show');coin.classList.remove('gone');$('note').style.display='';home();step(0)});
+</script>
+</body></html>
