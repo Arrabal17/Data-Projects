@@ -75,7 +75,7 @@ header nav{display:flex;gap:26px;align-items:center;font-size:15px}header nav a{
 .polaroid figcaption{font-size:22px;color:var(--red);text-align:center;padding:10px 0 12px}
 .polaroid .live{position:absolute;top:24px;left:24px}
 .swap{position:relative;min-height:230px}.swap .steps{margin:0;transition:opacity .4s}.hero.played .swap .steps{opacity:.35}
-.cta{position:absolute;left:0;top:-30px;width:min(420px,100%);padding:24px 26px!important;background:#fff;padding:30px;box-shadow:0 24px 50px rgba(60,10,25,.2);transform:rotate(1.5deg) translateY(30px);opacity:0;pointer-events:none;transition:all .6s cubic-bezier(.2,.8,.2,1)}
+.cta{position:absolute;left:0;top:4px;width:min(420px,100%);padding:24px 26px!important;background:#fff;padding:30px;box-shadow:0 24px 50px rgba(60,10,25,.2);transform:rotate(1.5deg) translateY(30px);opacity:0;pointer-events:none;transition:all .6s cubic-bezier(.2,.8,.2,1)}
 .cta.show{opacity:1;transform:rotate(1.5deg);pointer-events:auto}
 .cta h2{font-size:32px;color:var(--red);margin:0 0 10px;line-height:1}
 .cta p{color:#4A3A40;line-height:1.55;margin:0 0 20px}
@@ -159,12 +159,23 @@ footer .wm{color:#fff;font-size:40px}
 .mcard{position:absolute;z-index:4;background:#fff;padding:9px 9px 11px;width:180px;box-shadow:0 18px 30px rgba(0,0,0,.18);transform:rotate(-3deg) scale(.6);opacity:0;transition:.25s;pointer-events:none}
 .mcard.on{opacity:1;transform:rotate(-3deg) scale(1)}.mcard img{width:100%;height:160px;object-fit:cover;display:block}.mcard p{margin:6px 2px 0;font-size:19px;color:var(--red)}
 @media(max-width:800px){.mapgrid{grid-template-columns:1fr}}
+
+.evt{display:flex;flex-direction:row;align-items:center;font-weight:400;gap:10px;margin:0 0 18px;background:#fff;border-radius:999px;padding:6px 6px 6px 16px;width:min(380px,100%);box-shadow:0 4px 14px rgba(177,4,57,.08),inset 0 0 0 2px rgba(177,4,57,.15)}
+.evt span{font-size:11px;color:var(--red);white-space:nowrap}
+.evt input{flex:1;border:0!important;outline:0;font:500 16px 'DM Sans';background:transparent;padding:8px 6px;color:var(--ink);min-width:0}
+.evt:focus-within{box-shadow:0 0 0 3px var(--blue),inset 0 0 0 2px var(--red)}
+.quick{display:inline-block;margin-top:6px;font-size:14px;color:var(--red);font-weight:700;text-decoration:none;border-bottom:2px solid rgba(177,4,57,.25);transition:opacity .3s}
+.hero.played .quick{opacity:0;pointer-events:none}
+.snd{position:absolute;right:28px;bottom:22px;z-index:6;background:#fff;color:var(--red);border:0;border-radius:999px;padding:8px 14px;font-size:11px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.snd[aria-pressed=true]{background:var(--red);color:#fff}
+.prize .print-tag{display:block!important;font-family:'Gochi Hand';font-size:14px;color:var(--red)}
 </style></head>
 <body>
 <div class="grain"></div>
 
 <section class="hero" id="hero">
   <video class="bgvid" id="bgvid" src="media/printsy-loop.mp4" poster="media/poster.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
+  <button class="snd mono" id="snd" aria-pressed="false">🔇 GELUID UIT</button>
   <span class="loc" id="loc">✳ NU: KERSTMARKT</span>
   <div class="wash"></div>
   <header><a class="wm" href="#">printsy.</a><nav><a href="#verhaal">Hoe het werkt</a><a href="#voor-wie">Voor wie</a><a href="#editie">Eigen editie</a><span class="mono" style="font-size:13px"><b style="color:var(--red)">NL</b> / EN</span><a class="pill" style="background:var(--red);color:#fff;padding:12px 20px" href="#offerte">Offerte aanvragen</a></nav></header>
@@ -172,12 +183,14 @@ footer .wm{color:#fff;font-size:40px}
     <div class="left">
       <span class="live mono"><i></i>ECHT · OP DE KERSTMARKT</span>
       <h1 class="serif">Small prints.<br>Big surprises.</h1>
-      <p class="sub">PRINTSY plaatst een mini print vending machine op je markt, festival of in je winkel. Probeer maar hoe het voelt:</p>
+      <p class="sub"><b>Wij plaatsen de machine. Jouw bezoekers draaien. Jij krijgt de buzz.</b><br>Een mini print vending machine voor je markt, festival of winkel. Probeer maar hoe het voelt:</p>
+      <label class="evt"><span class="mono">JOUW EVENT</span><input id="evt" maxlength="28" placeholder="bv. Kerstmarkt Gent" autocomplete="off"></label>
       <div class="swap">
         <ul class="steps" id="steps"><li class="on"><b>1</b>Sleep de €2 in de gleuf</li><li><b>2</b>Draai de knop een volle toer</li><li><b>3</b>Ontdek je mystery print</li></ul>
+        <a class="quick" href="#offerte">Geen tijd om te spelen? Meteen een offerte →</a>
         <div class="cta" id="cta">
         <p class="hand" style="font-size:24px;color:var(--red);margin:0 0 6px">Jij kreeg: <span id="won"></span>!</p>
-        <h2 class="serif">Dat gevoel. Op jouw event.</h2>
+        <h2 class="serif">Dat gevoel. Op <span id="evtname">jouw event</span>.</h2>
         <p>We plaatsen een machine op je markt, festival of in je winkel. Met onze edities of jouw eigen ontwerp.</p>
         <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="pill" style="background:var(--red);color:#fff" href="#offerte">Offerte aanvragen</a><button class="pill" id="again" style="background:var(--blue);color:var(--red);border:0;cursor:pointer;font:inherit;font-weight:700">Nog eens ↻</button></div>
       </div>
@@ -252,6 +265,14 @@ function home(){const r=$('steps').getBoundingClientRect(),m=innerWidth<1100;
  $('note').style.left=(m?x+92:x-6)+'px';$('note').style.top=(m?y+20:y+96)+'px'}
 addEventListener('load',home);addEventListener('resize',()=>{if(!paid)home()});home();
 let paid=false,angle=0,turned=0,dragging=false,last=0;
+
+// ── Geluid (standaard uit, pas na een klik aan) ──
+const sfx=(()=>{let ctx=null,on=false;const b=$('snd');
+ b.onclick=()=>{on=!on;if(on&&!ctx)ctx=new (window.AudioContext||window.webkitAudioContext)();b.setAttribute('aria-pressed',on);b.textContent=on?'🔊 GELUID AAN':'🔇 GELUID UIT';if(on)tone(880,.08,'sine',.15)};
+ function tone(f,d,type='square',v=.06,t0=0,f2){if(!on||!ctx)return;const t=ctx.currentTime+t0,o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+d)}
+ return{coin(){tone(1900,.25,'sine',.12);tone(2500,.35,'sine',.08,.07);tone(1200,.1,'triangle',.1,.32,600)},
+  click(){tone(180,.03,'square',.08)},
+  print(){for(let k=0;k<14;k++)tone(90+(k%2)*30,.05,'sawtooth',.035,.7+k*.06);tone(1300,.4,'sine',.1,1.75,1900)}}})();
 function step(n){steps.forEach((s,i)=>{s.classList.toggle('on',i===n);s.classList.toggle('done',i<n)})}
 coin.addEventListener('pointerdown',e=>{if(paid)return;coin.setPointerCapture(e.pointerId);coin.classList.add('drag');const ox=e.pageX-coin.offsetLeft,oy=e.pageY-coin.offsetTop;
  const hit=()=>{const a=coin.getBoundingClientRect(),b=slot.getBoundingClientRect();return!(a.right<b.left||a.left>b.right||a.bottom<b.top||a.top>b.bottom)};
@@ -261,14 +282,14 @@ coin.addEventListener('pointerdown',e=>{if(paid)return;coin.setPointerCapture(e.
  coin.addEventListener('pointermove',mv);coin.addEventListener('pointerup',up)});
 coin.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')insert()});coin.tabIndex=0;coin.setAttribute('role','button');coin.setAttribute('aria-label','Steek de munt in de gleuf');
 function insert(){const b=slot.getBoundingClientRect();coin.style.left=(b.left+b.width/2-42)+'px';coin.style.top=(b.top+scrollY+b.height/2-42)+'px';coin.classList.add('gone');slot.classList.remove('glow');
- paid=true;scene(0,1);knob.disabled=false;knob.classList.add('ready');$('note').style.display='none';hero.classList.add('played');step(1);knob.focus({preventScroll:true})}
+ paid=true;sfx.coin();scene(0,1);knob.disabled=false;knob.classList.add('ready');$('note').style.display='none';hero.classList.add('played');step(1);knob.focus({preventScroll:true})}
 const center=()=>{const r=knob.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]};
 knob.addEventListener('pointerdown',e=>{if(knob.disabled)return;dragging=true;knob.setPointerCapture(e.pointerId);const[cx,cy]=center();last=Math.atan2(e.clientY-cy,e.clientX-cx)});
-knob.addEventListener('pointermove',e=>{if(!dragging)return;const[cx,cy]=center();const a=Math.atan2(e.clientY-cy,e.clientX-cx);let d=a-last;if(d>Math.PI)d-=2*Math.PI;if(d<-Math.PI)d+=2*Math.PI;last=a;if(d>0){angle+=d*57.3;turned+=d*57.3;knob.style.transform=`rotate(${angle}deg)`;if(turned>=340)dispense()}});
+knob.addEventListener('pointermove',e=>{if(!dragging)return;const[cx,cy]=center();const a=Math.atan2(e.clientY-cy,e.clientX-cx);let d=a-last;if(d>Math.PI)d-=2*Math.PI;if(d<-Math.PI)d+=2*Math.PI;last=a;if(d>0){angle+=d*57.3;turned+=d*57.3;if(Math.floor(turned/30)!==Math.floor((turned-d*57.3)/30))sfx.click();knob.style.transform=`rotate(${angle}deg)`;if(turned>=340)dispense()}});
 knob.addEventListener('pointerup',()=>dragging=false);
-knob.addEventListener('click',()=>{if(!knob.disabled&&turned<20){angle+=360;knob.style.transition='transform 1s cubic-bezier(.5,0,.2,1)';knob.style.transform=`rotate(${angle}deg)`;setTimeout(()=>{knob.style.transition='';dispense()},1000)}});
+knob.addEventListener('click',()=>{if(!knob.disabled&&turned<20){angle+=360;knob.style.transition='transform 1s cubic-bezier(.5,0,.2,1)';knob.style.transform=`rotate(${angle}deg)`;for(let c=0;c<8;c++)setTimeout(sfx.click,c*115);setTimeout(()=>{knob.style.transition='';dispense()},1000)}});
 function dispense(){if(knob.disabled)return;dragging=false;knob.disabled=true;knob.classList.remove('ready');step(2);scene(6.3,2);setTimeout(()=>{scene(11.1,3);0},1700);
- const i=Math.floor(Math.random()*8),p=PRINTS[i];$('prize').innerHTML=printCard(p,i,{back:true});$('won').textContent=p.name;
+ const i=Math.floor(Math.random()*8),p=PRINTS[i];$('prize').innerHTML=printCard(p,i,{back:true});$('won').textContent=p.name;const ev=$('evt').value.trim();$('evtname').textContent=ev||'jouw event';if(ev)$('prize').querySelectorAll('.print-tag').forEach(t=>t.textContent='✳ '+ev);sfx.print();
  $('machine').animate([{transform:'rotate(0)'},{transform:'rotate(-1.4deg)'},{transform:'rotate(1.2deg)'},{transform:'rotate(0)'}],{duration:420,iterations:2});
  setTimeout(()=>$('prize').classList.add('out'),700);
  setTimeout(()=>{$('prize').classList.add('flip');burst();steps[2].classList.add('done')},1700);
