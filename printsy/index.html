@@ -199,6 +199,19 @@ footer .wm{color:#fff;font-size:40px}
 .any{white-space:nowrap;font:400 15px 'Space Mono',monospace;color:#3A2A30;margin:18px 0 0}
 .any b{display:inline-block;min-width:12ch;font-weight:700;color:var(--red);border-bottom:2px solid var(--blue)}
 @media(max-width:1100px){.edlabel{right:0;top:-10px}}
+
+/* ── echte machine als uitgeknipte foto ── */
+.machine.mphoto{position:relative;width:340px;filter:drop-shadow(0 34px 40px rgba(40,25,10,.35))}
+.mphoto .mimg{display:block;width:100%;height:auto}
+.mphoto .front{position:absolute;left:9.2%;top:4.4%;width:81.3%;height:51.8%;overflow:hidden;background:#fff}
+.mphoto .front img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .5s,transform .5s}
+.mphoto .front img.swap{opacity:0;transform:scale(1.04)}
+.mphoto .front::after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.28),transparent 40%);pointer-events:none}
+.mphoto .knob{position:absolute;top:64%;width:38%;height:18.5%;left:12.5%;background:transparent!important;border:0;border-radius:30%;clip-path:none!important;box-shadow:none!important;cursor:grab}
+.mphoto .knob.k2{left:50.5%}
+.mphoto .knob:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.mphoto .knob .arrow{inset:-10px}
+.mphoto .knob.hit{animation:twist .9s cubic-bezier(.5,0,.2,1)}
 </style></head>
 <body>
 <div class="grain"></div>
@@ -227,15 +240,11 @@ footer .wm{color:#fff;font-size:40px}
       </div>
     </div>
     <div>
-      <div class="machine real" id="machine">
-        <div class="cap"></div>
-        <div class="box"><div class="front"><img id="panel" src="media/panels/event.jpg" alt="Voorpaneel van de machine"></div></div>
-        <div class="belt"><i></i><i></i></div>
-        <div class="base">
-          <button class="knob" id="knob" disabled aria-label="Draai de knop"><span class="handle"></span><svg class="arrow" viewBox="0 0 210 210" aria-hidden="true"><path d="M105 12a93 93 0 1 1-80 46" fill="none" stroke="#B10439" stroke-width="6" stroke-dasharray="10 12" stroke-linecap="round"/></svg></button>
-          <button class="knob" id="knob2" aria-label="Draai de tweede knop"><span class="handle"></span></button>
-          <span class="lock"></span>
-        </div>
+      <div class="machine mphoto" id="machine">
+        <img class="mimg" src="media/machine-cutout.png" alt="De Printsy-machine">
+        <div class="front"><img id="panel" src="media/panels/event.jpg" alt="Voorpaneel van de machine"></div>
+        <button class="knob" id="knob" disabled aria-label="Draai de linkerknop"><svg class="arrow" viewBox="0 0 210 210" aria-hidden="true"><path d="M105 12a93 93 0 1 1-80 46" fill="none" stroke="#B10439" stroke-width="7" stroke-dasharray="10 12" stroke-linecap="round"/></svg></button>
+        <button class="knob k2" id="knob2" aria-label="Draai de rechterknop"></button>
         <div id="grid" hidden></div><div id="slot" hidden></div>
       </div>
       <span class="edlabel hand" id="edlabel">jouw event hier ↙</span>
@@ -383,7 +392,7 @@ const OCC=['weddings','brand launches','store openings','corporate events','pop-
  let t=setInterval(nextEdition,3200);
  setInterval(()=>{o=(o+1)%OCC.length;$('occ').textContent=OCC[o];$('occ').style.color=o%2?'#6E93D6':'var(--red)'},1800);
  $('knob2').addEventListener('click',()=>$('knob').click());
- $('knob2').addEventListener('click',()=>{const k=$('knob2');k.animate([{transform:'rotate(0)'},{transform:'rotate(360deg)'}],{duration:1000,easing:'cubic-bezier(.5,0,.2,1)'})});
+ 
  const _d2=dispense;dispense=function(){clearInterval(t);nextEdition();_d2();t=setInterval(nextEdition,3200)}})();
 </script>
 </body></html>
