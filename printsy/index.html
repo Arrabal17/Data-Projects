@@ -175,6 +175,30 @@ footer .wm{color:#fff;font-size:40px}
 .swap{min-height:0}
 .cta{position:relative!important;width:min(470px,100%)!important;top:0!important;opacity:1!important;transform:rotate(-1deg)!important;pointer-events:auto!important;margin-top:8px}
 .cta .won{display:none}.cta.got .won{display:block}
+
+/* ── echte machine: crème, aluminium, voorpaneel per event ── */
+.machine.real{width:340px;filter:drop-shadow(0 34px 40px rgba(60,40,20,.28))}
+.real .cap{height:16px;margin:0 -8px;background:linear-gradient(180deg,#F4EEE2,#D9D2C4);border-radius:6px 6px 2px 2px;box-shadow:inset 0 -2px 0 #BDB6A8,0 2px 0 #fff inset}
+.real .box{background:linear-gradient(90deg,#CFC8BA 0 6px,#F6F1E6 6px calc(100% - 6px),#CFC8BA calc(100% - 6px));padding:14px 16px 16px;border-left:3px solid #B8B9BC;border-right:3px solid #B8B9BC}
+.real .front{position:relative;aspect-ratio:253/354;background:#fff;overflow:hidden;box-shadow:inset 0 0 0 2px #D5D6D9,0 1px 0 #fff}
+.real .front img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .5s,transform .5s}
+.real .front img.swap{opacity:0;transform:scale(1.04)}
+.real .front::after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.35),transparent 35%);pointer-events:none}
+.real .belt{height:30px;background:linear-gradient(180deg,#E9E9EB,#B9BBC0);margin:0 -4px;border-radius:3px;display:flex;justify-content:space-around;align-items:center;padding:0 36px;box-shadow:0 2px 4px rgba(0,0,0,.15)}
+.real .belt i{width:70px;height:6px;border-radius:3px;background:#2B2B2E;box-shadow:inset 0 2px 2px #000}
+.real .base{position:relative;background:linear-gradient(90deg,#CFC8BA 0 6px,#F3EEE3 6px calc(100% - 6px),#CFC8BA calc(100% - 6px));border-left:3px solid #B8B9BC;border-right:3px solid #B8B9BC;border-bottom:8px solid #C9CACD;border-radius:0 0 4px 4px;padding:18px 22px 54px;display:flex;justify-content:space-between}
+.real .knob{width:110px;height:118px;border-radius:26px 26px 30px 30px;clip-path:polygon(22% 0,78% 0,100% 22%,100% 78%,78% 100%,22% 100%,0 78%,0 22%);background:radial-gradient(circle at 40% 30%,#fff,#C9CDD3 40%,#868D96 75%,#5D636B);box-shadow:none;cursor:grab}
+.real .knob .handle{top:50%;bottom:auto;height:30px;left:12px;right:12px;width:auto;margin:-15px 0 0;border-radius:15px;background:linear-gradient(180deg,#FBFCFD,#A7AEB7 60%,#7B828B);box-shadow:0 4px 6px rgba(0,0,0,.35)}
+.real .knob:disabled{filter:none;cursor:wait}
+.real .knob .arrow{inset:-14px}
+.real .lock{position:absolute;left:50%;bottom:18px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:radial-gradient(circle,#333 0 3px,#C7C9CC 4px,#8E9298)}
+.outbox{width:340px}.outbox .pole{width:26px;margin-left:-13px;background:linear-gradient(90deg,#6E7278,#F2F4F7 45%,#8A8F96)}
+.edlabel{position:absolute;right:-80px;top:150px;width:max-content;max-width:170px;line-height:1.05;background:#fff;padding:6px 12px;border-radius:10px;box-shadow:0 6px 16px rgba(0,0,0,.12);font-size:24px;color:var(--red);transform:rotate(8deg);z-index:3;transition:opacity .4s}
+.herogrid>div:last-child{position:relative}
+.herogrid h1{font-family:'Bagel Fat One';font-style:normal;letter-spacing:-.01em;font-size:clamp(58px,7vw,112px);line-height:.95}
+.any{white-space:nowrap;font:400 15px 'Space Mono',monospace;color:#3A2A30;margin:18px 0 0}
+.any b{display:inline-block;min-width:12ch;font-weight:700;color:var(--red);border-bottom:2px solid var(--blue)}
+@media(max-width:1100px){.edlabel{right:0;top:-10px}}
 </style></head>
 <body>
 <div class="grain"></div>
@@ -188,7 +212,8 @@ footer .wm{color:#fff;font-size:40px}
   <div class="herogrid" id="probeer">
     <div class="left">
       <span class="live mono"><i></i>ECHT · OP DE KERSTMARKT</span>
-      <h1 class="serif">Small prints.<br>Big surprises.</h1>
+      <h1>Small prints.<br>Big surprises.</h1>
+      <p class="any">Any excuse for a little surprise: <b id="occ">weddings</b></p>
       <p class="sub"><b>Wij plaatsen de machine. Jouw bezoekers draaien. Jij krijgt de buzz.</b><br>Een mini print vending machine voor je markt, festival of winkel. Draai maar eens aan de knop van de machine →</p>
       <div class="swap">
         <ul class="steps" id="steps"><li class="on"><b>1</b>Sleep de €2 in de gleuf</li><li><b>2</b>Draai de knop een volle toer</li><li><b>3</b>Ontdek je mystery print</li></ul>
@@ -202,14 +227,18 @@ footer .wm{color:#fff;font-size:40px}
       </div>
     </div>
     <div>
-      <div class="machine" id="machine">
-        <div class="lid">printsy.</div>
-        <div class="glass"><div class="panel"><p class="title mono">MINI PRINT VENDING MACHINE</p><div class="grid" id="grid"></div><p class="price">€2 = 1 surprise mystery print</p></div></div>
-        <div class="body"><div class="row">
-          <div class="coinslot" id="slot"><i></i></div>
-          <button class="knob" id="knob" disabled aria-label="Draai de knop"><span class="handle"></span><svg class="arrow" viewBox="0 0 210 210" aria-hidden="true"><path d="M105 12a93 93 0 1 1-80 46" fill="none" stroke="#F7C948" stroke-width="5" stroke-dasharray="10 12" stroke-linecap="round"/><path d="M14 46l11 14 15-9" fill="none" stroke="#F7C948" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        </div><div class="chute"></div></div>
+      <div class="machine real" id="machine">
+        <div class="cap"></div>
+        <div class="box"><div class="front"><img id="panel" src="media/panels/event.jpg" alt="Voorpaneel van de machine"></div></div>
+        <div class="belt"><i></i><i></i></div>
+        <div class="base">
+          <button class="knob" id="knob" disabled aria-label="Draai de knop"><span class="handle"></span><svg class="arrow" viewBox="0 0 210 210" aria-hidden="true"><path d="M105 12a93 93 0 1 1-80 46" fill="none" stroke="#B10439" stroke-width="6" stroke-dasharray="10 12" stroke-linecap="round"/></svg></button>
+          <button class="knob" id="knob2" aria-label="Draai de tweede knop"><span class="handle"></span></button>
+          <span class="lock"></span>
+        </div>
+        <div id="grid" hidden></div><div id="slot" hidden></div>
       </div>
+      <span class="edlabel hand" id="edlabel">jouw event hier ↙</span>
       <div class="outbox"><div class="pole"></div><div class="prize" id="prize"></div></div>
     </div>
     </div>
@@ -339,5 +368,22 @@ const LOCATIONS=[
 (()=>{const g=$('pins'),box=document.querySelector('.mapbox');
  LOCATIONS.forEach((l,i)=>g.insertAdjacentHTML('beforeend',`<g transform="translate(${l.x-18} ${l.y-56})"><g class="pin" data-i="${i}" style="animation-delay:-${i*.7}s"><rect width="36" height="44" rx="5"/><rect class="g" x="6" y="6" width="24" height="16" rx="2"/><rect x="16" y="44" width="4" height="12"/></g></g>`));
  g.querySelectorAll('.pin').forEach(p=>{p.onmouseenter=()=>{const l=LOCATIONS[p.dataset.i],r=p.getBoundingClientRect(),b=box.getBoundingClientRect();$('mci').src=l.img;$('mct').textContent=l.label;$('mcard').style.left=(r.left-b.left-72)+'px';$('mcard').style.top=(r.top-b.top-230)+'px';$('mcard').classList.add('on')};p.onmouseleave=()=>$('mcard').classList.remove('on')})})();
+
+// ── Voorpanelen per event: voeg hier nieuwe edities toe ──
+const EDITIONS=[
+  {img:'media/panels/event.jpg',label:'jouw event hier ↙'},
+  {img:'media/panels/opening.jpg',label:'store openings ↙'},
+  {img:'media/panels/birthday.jpg',label:'birthdays ↙'},
+  {img:'media/panels/brand.jpg',label:'brand activations ↙'},
+  {img:'media/panels/wedding.jpg',label:'weddings ↙'},
+];
+const OCC=['weddings','brand launches','store openings','corporate events','pop-ups','festivals','markets'];
+(()=>{let e=0,o=0;const im=$('panel'),lb=$('edlabel');EDITIONS.forEach(x=>{new Image().src=x.img});
+ window.nextEdition=()=>{e=(e+1)%EDITIONS.length;im.classList.add('swap');lb.style.opacity=0;setTimeout(()=>{im.src=EDITIONS[e].img;lb.textContent=EDITIONS[e].label;im.classList.remove('swap');lb.style.opacity=1},450)};
+ let t=setInterval(nextEdition,3200);
+ setInterval(()=>{o=(o+1)%OCC.length;$('occ').textContent=OCC[o];$('occ').style.color=o%2?'#6E93D6':'var(--red)'},1800);
+ $('knob2').addEventListener('click',()=>$('knob').click());
+ $('knob2').addEventListener('click',()=>{const k=$('knob2');k.animate([{transform:'rotate(0)'},{transform:'rotate(360deg)'}],{duration:1000,easing:'cubic-bezier(.5,0,.2,1)'})});
+ const _d2=dispense;dispense=function(){clearInterval(t);nextEdition();_d2();t=setInterval(nextEdition,3200)}})();
 </script>
 </body></html>
