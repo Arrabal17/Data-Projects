@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kostenanalyse website Printsy</title>
+<meta name="claude:search" content="Kostenoverzicht voor het bouwen en draaien van een kleine merkwebsite: domeinnaam, hosting op Netlify, database op Supabase, een AI-abonnement en optionele extra's. Met een rekenhulp waarin je posten aan- en uitzet en uren met een uurtarief invult, en twee scenario's per maand en per jaar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=DM+Sans:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#FFFDF8,#1A0F13);--ink:light-dark(#2A1A20,#F5ECEE);--mut:light-dark(#6E5C63,#BCA9AF);--red:light-dark(#B10439,#FF5C86);--blue:#ACCBF9;--card:light-dark(#fff,#24161B);--line:light-dark(#EADFE2,#3A262D)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'DM Sans',system-ui,sans-serif;overflow-x:clip}
+main{max-width:1100px;margin:0 auto;padding:28px 20px 60px}
+.wm{font-family:'Bagel Fat One',sans-serif;color:var(--red);font-size:28px}
+h1{font-family:'Bagel Fat One',sans-serif;font-weight:400;color:var(--red);font-size:clamp(34px,6vw,58px);line-height:1.02;margin:18px 0 10px}
+h2{font-family:'Bagel Fat One',sans-serif;font-weight:400;color:var(--red);font-size:28px;margin:44px 0 12px;line-height:1.1}
+.lead{font-size:18px;max-width:68ch}
+.band{background:var(--red);color:#fff;border-radius:22px;padding:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;margin:26px 0}
+.band b{display:block;font-family:'Bagel Fat One';font-weight:400;font-size:40px;line-height:1}
+.band span{opacity:.9;font-size:15px}
+.row{display:grid;grid-template-columns:44px minmax(0,1fr) 150px;gap:14px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:10px 0}
+.row h3{margin:0;font-size:17px}.row p{margin:4px 0 0;color:var(--mut);font-size:15px}
+.amt{text-align:right;font:700 18px 'Space Mono',monospace;color:var(--red)}.amt small{display:block;font:400 13px 'DM Sans';color:var(--mut)}
+input[type=checkbox]{width:26px;height:26px;accent-color:#B10439;margin:2px 0 0}
+.warn{border-left:4px solid var(--red);background:light-dark(#FFF1F4,#2E1820);padding:12px 16px;border-radius:0 12px 12px 0;margin:10px 0;font-size:15px}
+.scen{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.scen div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.scen b{font:700 26px 'Space Mono',monospace;color:var(--red)}
+.calc{display:flex;flex-wrap:wrap;gap:14px;align-items:end;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+label{display:flex;flex-direction:column;font-size:14px;color:var(--mut);gap:4px}
+input[type=number]{font:16px 'Space Mono',monospace;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:140px}
+input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.note{font-size:13px;color:var(--mut)}
+a{color:var(--red)}
+ul.src{font-size:14px;color:var(--mut);padding-left:18px}
+@media(max-width:600px){.row{grid-template-columns:36px minmax(0,1fr)}.amt{grid-column:2;text-align:left}}
+</style></head><body><main>
+<span class="wm">printsy.</span>
+<h1>Wat kost de website per maand?</h1>
+<p class="lead">Met gratis plannen voor hosting en database kost de website zelf zo goed als enkel de domeinnaam: ongeveer <strong>€10 per jaar</strong>. De grote posten zijn het werk om hem te bouwen en eventueel het Claude-abonnement. Hieronder staat elke post, met een rekenhulp om samen keuzes te maken.</p>
+
+<div class="band">
+  <div><b id="tm">€0</b><span>per maand, lopende kosten (aangevinkt)</span></div>
+  <div><b id="ty">€0</b><span>per jaar, lopende kosten</span></div>
+  <div><b id="to">€0</b><span>eenmalig, bouw en materiaal</span></div>
+</div>
+
+<h2>Lopende kosten</h2>
+<p class="note">Vink aan wat jullie nemen. Bedragen in dollar zijn omgerekend aan 1 USD = €0,92 (koers varieert). Prijzen excl. btw tenzij anders vermeld.</p>
+<div id="rec"></div>
+
+<div class="warn"><strong>Let op bij Supabase gratis:</strong> een gratis project wordt gepauzeerd na een week zonder activiteit en blijft offline tot iemand het handmatig heropstart. Als het offerteformulier daar zijn aanvragen opslaat, kan een aanvraag dan verloren gaan. Oplossing: een gratis wekelijkse "ping" (bijvoorbeeld via een geplande GitHub Action), het formulier via Netlify Forms laten lopen, of Supabase Pro nemen.</div>
+<div class="warn"><strong>Let op bij Netlify gratis:</strong> het gratis plan geeft 300 credits per maand; elke productie-deploy kost 15 credits (dus ongeveer 20 updates per maand). Ook dataverkeer telt mee in credits, en de achtergrondvideo's in de hero kosten bandbreedte. Houd video's klein, of kijk na lancering hoeveel credits er gebruikt worden.</div>
+
+<h2>Eenmalige kosten</h2>
+<div class="calc">
+  <label>Uren bouw en ontwerp<input type="number" id="hrs" min="0" step="1" value="0" inputmode="numeric"></label>
+  <label>Uurtarief (€)<input type="number" id="rate" min="0" step="5" value="0" inputmode="numeric"></label>
+  <label>Foto/video van de machine (€)<input type="number" id="media" min="0" step="50" value="0" inputmode="numeric"></label>
+</div>
+<p class="note">Vul zelf in: uren, tarief en eventuele fotograaf. Ik heb hier bewust geen bedragen voor geschat.</p>
+
+<h2>Twee scenario's</h2>
+<div class="scen">
+  <div><h3 style="margin:0">Minimaal</h3><b>± €10 / jaar</b><p>Domeinnaam, Netlify gratis, Supabase gratis met ping, mail doorsturen via de registrar, Calendly gratis. Prima voor de lancering.</p></div>
+  <div><h3 style="margin:0">Zorgeloos</h3><b>± €40 / maand</b><p>Domeinnaam, Netlify Personal ($9), Supabase Pro ($25, geen pauze, back-ups) en een zakelijke mailbox. Pas nodig bij veel verkeer of veel aanvragen.</p></div>
+</div>
+
+<h2>Claude Max: hoe verrekenen?</h2>
+<p>Het abonnement ($100 of $200 per maand) is van jou en dient ook voor ander werk. Drie opties om te bespreken:</p>
+<ul>
+<li><strong>Niet doorrekenen:</strong> het zit in je uurtarief.</li>
+<li><strong>Deel doorrekenen:</strong> bijvoorbeeld de maanden waarin je aan de site werkt, of een percentage.</li>
+<li><strong>Apart doorrekenen:</strong> alleen als Printsy er ook zelf toegang toe krijgt.</li>
+</ul>
+
+<h2>Bronnen</h2>
+<ul class="src">
+<li><a href="https://www.ovhcloud.com/nl/domains/tld/be/">OVHcloud: .be-domein</a> (€6,99 eerste jaar, €7,89 verlenging excl. btw)</li>
+<li><a href="https://www.netlify.com/pricing/">Netlify pricing</a> en <a href="https://docs.netlify.com/manage/accounts-and-billing/billing/billing-for-credit-based-plans/how-credits-work/">hoe credits werken</a></li>
+<li><a href="https://supabase.com/pricing">Supabase pricing</a> en <a href="https://supabase.com/docs/guides/platform/billing-on-supabase">billing</a></li>
+<li><a href="https://support.claude.com/en/articles/11049744-how-much-does-the-max-plan-cost">Claude: prijs van het Max-plan</a></li>
+</ul>
+<p class="note">Prijzen opgezocht op 17 december 2026. Zakelijke mailbox en analytics zijn richtprijzen die ik niet heb nagekeken: controleer ze bij de aanbieder.</p>
+</main>
+<script>{
+const USD=.92;
+const R=[
+ {id:'dom',on:1,t:'Domeinnaam printsy.be',d:'Registratie en verlenging bij bv. OVHcloud. Vergelijk ook de verlengprijs, niet alleen het eerste jaar.',y:7.89,lbl:'€7,89 / jaar'},
+ {id:'nf',on:1,t:'Netlify Free (hosting)',d:'Statische site, HTTPS, deploys vanuit GitHub. 300 credits per maand.',m:0,lbl:'€0'},
+ {id:'np',on:0,t:'Netlify Personal',d:'Alleen nodig als de gratis credits niet volstaan: 1.000 credits per maand.',m:9*USD,lbl:'$9 / maand'},
+ {id:'sf',on:1,t:'Supabase Free (database)',d:'Voor offerte-aanvragen en later eventueel locaties. 500 MB database, 1 GB opslag. Pauzeert na een week inactiviteit.',m:0,lbl:'€0'},
+ {id:'sp',on:0,t:'Supabase Pro',d:'Geen pauze, meer opslag. Basisprijs, compute wordt apart aangerekend (met tegoed inbegrepen).',m:25*USD,lbl:'$25 / maand'},
+ {id:'mail',on:0,t:'Zakelijke mailbox (optioneel)',d:'Bv. info@printsy.be als echte mailbox. Doorsturen naar een bestaand adres kan vaak gratis via de registrar.',m:7,lbl:'± €7 / maand'},
+ {id:'cal',on:1,t:'Afsprakenplanner (Calendly of Cal.com)',d:'Voor de knop "Plan een call". Het gratis plan volstaat voor één type gesprek.',m:0,lbl:'€0'},
+ {id:'cm',on:0,t:'Claude Max 5x (jouw abonnement)',d:'Gebruikt om de site te ontwerpen en te bouwen. Zie onderaan hoe je dit kunt verrekenen. 20x kost $200.',m:100*USD,lbl:'$100 / maand'},
+];
+const eur=v=>'€'+(Math.round(v*100)/100).toLocaleString('nl-BE',{minimumFractionDigits:v%1?2:0,maximumFractionDigits:2});
+const rec=document.getElementById('rec');
+rec.innerHTML=R.map(r=>`<div class="row"><input type="checkbox" id="c-${r.id}" ${r.on?'checked':''} aria-label="${r.t}"><div><h3>${r.t}</h3><p>${r.d}</p></div><div class="amt">${r.lbl}<small>${r.y?eur(r.y/12)+' / maand':eur((r.m||0)*12)+' / jaar'}</small></div></div>`).join('');
+const num=id=>+document.getElementById(id).value||0;
+function calc(){let m=0;R.forEach(r=>{if(document.getElementById('c-'+r.id).checked)m+=(r.m||0)+(r.y||0)/12});
+ document.getElementById('tm').textContent=eur(m);document.getElementById('ty').textContent=eur(m*12);document.getElementById('to').textContent=eur(num('hrs')*num('rate')+num('media'))}
+document.addEventListener('input',calc);document.addEventListener('change',calc);calc();
+}</script>
+</body></html>
