@@ -203,7 +203,7 @@ footer .wm{color:#fff;font-size:40px}
 /* ── echte machine als uitgeknipte foto ── */
 .machine.mphoto{position:relative;width:340px;filter:drop-shadow(0 34px 40px rgba(40,25,10,.35))}
 .mphoto .mimg{display:block;width:100%;height:auto}
-.mphoto .front{position:absolute;left:9.2%;top:4.4%;width:81.3%;height:51.8%;overflow:hidden;background:#fff}
+.mphoto .front{position:absolute;left:7.8%;top:3.8%;width:84.2%;height:52.5%;overflow:hidden;background:#fff}
 .mphoto .front img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .5s,transform .5s}
 .mphoto .front img.swap{opacity:0;transform:scale(1.04)}
 .mphoto .front::after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.28),transparent 40%);pointer-events:none}
@@ -212,6 +212,22 @@ footer .wm{color:#fff;font-size:40px}
 .mphoto .knob:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .mphoto .knob .arrow{inset:-10px}
 .mphoto .knob.hit{animation:twist .9s cubic-bezier(.5,0,.2,1)}
+
+/* custom typbaar paneel */
+.mphoto .custom{position:absolute;inset:0;background:#FBFAF7;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px;text-align:center;opacity:0;pointer-events:none;transition:opacity .45s}
+.mphoto .custom.on{opacity:1;pointer-events:auto}
+.cwm{font-family:'Bagel Fat One';color:var(--red);font-size:34px;line-height:1}
+.cname{font-family:'DM Serif Display',serif;font-size:30px;line-height:1.1;color:#3B1A24;text-transform:uppercase;outline:0;max-width:100%;overflow-wrap:anywhere;cursor:text;border-bottom:2px dashed transparent;padding:2px 6px}
+.cname:hover,.cname:focus{border-bottom-color:var(--red)}
+.custom small{position:absolute;bottom:12px;left:0;right:0;font-size:17px;color:var(--red);animation:nudge 2.4s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateY(-3px)}}
+.ktag{position:absolute;top:61.2%;width:28%;text-align:center;font-size:10px;letter-spacing:.12em;color:#fff;background:var(--red);border-radius:999px;padding:3px 0;box-shadow:0 2px 6px rgba(0,0,0,.2);z-index:3;pointer-events:none}
+/* diepte: warm licht, kanteling */
+.herogrid>div:last-child{perspective:1200px}
+.glowbg{position:absolute;left:50%;top:44%;width:560px;height:560px;margin:-280px 0 0 -280px;border-radius:50%;background:radial-gradient(circle,rgba(255,205,130,.95),rgba(255,214,150,.45) 42%,transparent 70%);pointer-events:none;z-index:0}
+.mphoto{transform-style:preserve-3d;transition:transform .25s ease-out}
+.prize.sticker .print{border-radius:26px;box-shadow:0 0 0 7px #fff,0 0 0 8px #E6E1DA,0 14px 24px rgba(0,0,0,.25)}
+.prize.sticker::after{content:'STICKER';position:absolute;top:-10px;right:-14px;background:var(--red);color:#fff;font:700 10px 'Space Mono';letter-spacing:.1em;padding:5px 8px;border-radius:999px;transform:rotate(8deg)}
 </style></head>
 <body>
 <div class="grain"></div>
@@ -240,9 +256,11 @@ footer .wm{color:#fff;font-size:40px}
       </div>
     </div>
     <div>
-      <div class="machine mphoto" id="machine">
+      <div class="glowbg"></div><div class="machine mphoto" id="machine">
         <img class="mimg" src="media/machine-cutout.png" alt="De Printsy-machine">
-        <div class="front"><img id="panel" src="media/panels/event.jpg" alt="Voorpaneel van de machine"></div>
+        <div class="front"><img id="panel" src="media/panels/opening.jpg" alt="Voorpaneel van de machine" class="swap">
+          <div class="custom on" id="custom"><span class="cwm">printsy.</span><span class="cname" id="evname" contenteditable="true" spellcheck="false" role="textbox" aria-label="Typ de naam van jouw event">YOUR EVENT HERE</span><small class="hand">✎ klik &amp; typ jouw event</small></div></div>
+        <span class="ktag mono" style="left:17%">PRINTS</span><span class="ktag mono" style="left:55%">STICKERS</span>
         <button class="knob" id="knob" disabled aria-label="Draai de linkerknop"><svg class="arrow" viewBox="0 0 210 210" aria-hidden="true"><path d="M105 12a93 93 0 1 1-80 46" fill="none" stroke="#B10439" stroke-width="7" stroke-dasharray="10 12" stroke-linecap="round"/></svg></button>
         <button class="knob k2" id="knob2" aria-label="Draai de rechterknop"></button>
         <div id="grid" hidden></div><div id="slot" hidden></div>
@@ -380,7 +398,7 @@ const LOCATIONS=[
 
 // ── Voorpanelen per event: voeg hier nieuwe edities toe ──
 const EDITIONS=[
-  {img:'media/panels/event.jpg',label:'jouw event hier ↙'},
+  {custom:true,label:'typ jouw event ↙'},
   {img:'media/panels/opening.jpg',label:'store openings ↙'},
   {img:'media/panels/birthday.jpg',label:'birthdays ↙'},
   {img:'media/panels/brand.jpg',label:'brand activations ↙'},
@@ -388,11 +406,18 @@ const EDITIONS=[
 ];
 const OCC=['weddings','brand launches','store openings','corporate events','pop-ups','festivals','markets'];
 (()=>{let e=0,o=0;const im=$('panel'),lb=$('edlabel');EDITIONS.forEach(x=>{new Image().src=x.img});
- window.nextEdition=()=>{e=(e+1)%EDITIONS.length;im.classList.add('swap');lb.style.opacity=0;setTimeout(()=>{im.src=EDITIONS[e].img;lb.textContent=EDITIONS[e].label;im.classList.remove('swap');lb.style.opacity=1},450)};
+ const cu=$('custom'),nm=$('evname');let hold=false;window.nextEdition=()=>{if(hold)return;e=(e+1)%EDITIONS.length;const x=EDITIONS[e];im.classList.add('swap');cu.classList.remove('on');lb.style.opacity=0;setTimeout(()=>{if(x.custom)cu.classList.add('on');else{im.src=x.img;im.classList.remove('swap')}lb.textContent=x.label;lb.style.opacity=1},450)};
+ nm.addEventListener('focus',()=>{hold=true;if(nm.textContent==='YOUR EVENT HERE'){nm.textContent='';}});nm.addEventListener('blur',()=>{if(!nm.textContent.trim())nm.textContent='YOUR EVENT HERE';setTimeout(()=>hold=false,4000)});nm.addEventListener('keydown',ev=>{if(ev.key==='Enter'){ev.preventDefault();nm.blur()}});nm.addEventListener('input',()=>{if(nm.textContent.length>34)nm.textContent=nm.textContent.slice(0,34)});
+ $('edlabel').textContent=EDITIONS[0].label;
  let t=setInterval(nextEdition,3200);
  setInterval(()=>{o=(o+1)%OCC.length;$('occ').textContent=OCC[o];$('occ').style.color=o%2?'#6E93D6':'var(--red)'},1800);
- $('knob2').addEventListener('click',()=>$('knob').click());
+ $('knob').addEventListener('pointerdown',()=>window.kind='print',true);$('knob').addEventListener('keydown',()=>window.kind='print',true);$('knob2').addEventListener('click',()=>{window.kind='sticker';const k=$('knob');k.click();window.kind='sticker'});
  
- const _d2=dispense;dispense=function(){clearInterval(t);nextEdition();_d2();t=setInterval(nextEdition,3200)}})();
+ const _d2=dispense;dispense=function(){if(knob.disabled)return;const k=window.kind||'print';clearInterval(t);if(!hold)nextEdition();_d2();if(k==='sticker'){$('prize').classList.add('sticker');$('won').textContent='een '+$('won').textContent+'-sticker'}const n=nm.textContent.trim();if(n&&n!=='YOUR EVENT HERE'){$('prize').querySelectorAll('.print-tag').forEach(x=>x.textContent='✳ '+n);$('evtname').textContent=n}window.kind='print';t=setInterval(nextEdition,3200)}})();
+
+// ── Machine kantelt licht mee met de muis ──
+(()=>{const m=$('machine'),h=$('hero');if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ h.addEventListener('pointermove',e=>{const r=m.getBoundingClientRect(),x=(e.clientX-(r.left+r.width/2))/innerWidth,y=(e.clientY-(r.top+r.height/2))/innerHeight;m.style.transform=`rotateY(${x*14}deg) rotateX(${-y*8}deg)`},{passive:true});
+ h.addEventListener('pointerleave',()=>m.style.transform='')})();
 </script>
 </body></html>
