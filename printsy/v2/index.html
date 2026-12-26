@@ -212,6 +212,30 @@ section{padding:120px 24px}
 .plan:hover .pop .star{animation-duration:1.4s}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.tabs button.turn,.pop .star{animation:none}}
+
+/* 1 · muntje rolt in de knop */
+.btn.coinbtn{position:relative;overflow:hidden}
+.btn.coinbtn .arr{display:inline-block;transition:transform .15s}
+.btn.coinbtn .coin{position:absolute;top:50%;left:-22px;width:16px;height:16px;margin-top:-8px;border-radius:50%;
+ background:radial-gradient(circle at 35% 35%,#fff7d6,#e3b54a 45%,#a8781e 100%);box-shadow:inset 0 0 0 2px rgba(120,80,10,.35);opacity:0;pointer-events:none}
+.btn.coinbtn .coin::after{content:'2';position:absolute;inset:0;display:grid;place-items:center;font:700 9px 'DM Sans';color:#7a520c}
+.btn.coinbtn:hover .coin{animation:roll .7s cubic-bezier(.3,.7,.4,1) forwards}
+.btn.coinbtn:hover .arr{animation:tick .7s forwards}
+@keyframes roll{0%{opacity:1;left:-22px;transform:rotate(0)}80%{opacity:1;left:calc(100% - 34px);transform:rotate(540deg) scale(1)}100%{opacity:0;left:calc(100% - 34px);transform:rotate(600deg) scale(.4) translateY(10px)}}
+@keyframes tick{0%,78%{transform:none}86%{transform:translateX(4px)}100%{transform:none}}
+/* 2 · draaiknop als scrollvoortgang */
+.knobdial{position:fixed;right:22px;bottom:22px;z-index:40;width:46px;height:46px;border-radius:50%;
+ background:radial-gradient(circle at 35% 30%,#fff,#cfd3d8 45%,#8e949b);box-shadow:0 6px 18px rgba(0,0,0,.35),inset 0 0 0 1px rgba(255,255,255,.6);display:grid;place-items:center;opacity:0;transition:opacity .4s}
+.knobdial.on{opacity:1}
+.knobdial i{width:30px;height:30px;clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%);background:linear-gradient(140deg,#f4f6f8,#aab0b7);position:relative}
+.knobdial i::after{content:'';position:absolute;left:50%;top:3px;width:3px;height:10px;margin-left:-1.5px;border-radius:2px;background:var(--red)}
+.knobdial.bump{animation:bump .25s}
+@keyframes bump{50%{transform:scale(1.08)}}
+@media(max-width:760px){.knobdial{display:none}}
+/* 9 · papierkrul op de foto's */
+.tile .curl{position:absolute;left:auto;top:auto;right:0;bottom:0;width:var(--c,0px);height:var(--c,0px);z-index:3;pointer-events:none;
+ background:linear-gradient(315deg,transparent 50%,#efe7dc 50%,#fffaf3 70%,#d9cfc2 100%);box-shadow:-3px -3px 8px rgba(0,0,0,.25);border-top-left-radius:6px;transition:width .25s ease,height .25s ease}
+@media (prefers-reduced-motion:reduce){.btn.coinbtn:hover .coin,.btn.coinbtn:hover .arr{animation:none}.tile .curl{display:none}}
 </style></head><body>
 
 <header id="hd"><a class="wm" href="#">printsy.</a><nav><a href="#voorwie">Voor wie</a><a href="#ervaring">De ervaring</a><a href="#yours">Eigen editie</a><a href="#formules">Formules</a><a href="#praktisch">Praktisch</a><span class="mono" style="opacity:.8"><b>NL</b> / EN</span><a class="btn" href="#offerte">Offerte aanvragen</a></nav></header>
@@ -338,6 +362,7 @@ section{padding:120px 24px}
 </div></section>
 
 <a class="btn red mcta" href="#offerte">Offerte aanvragen →</a>
+<div class="knobdial" id="knobdial" aria-hidden="true"><i></i></div>
 <footer><span class="wm">printsy.</span><span style="opacity:.7">One turn. One surprise. Something to keep.</span><a href="https://www.instagram.com/printsy.club/">@printsy.club</a></footer>
 
 <script>{
@@ -390,5 +415,20 @@ addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onS
  const wrap=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w)){f.append(w);return}const wd=document.createElement('span');wd.style.whiteSpace='nowrap';[...w].forEach(ch=>{const s=document.createElement('span');s.className='ch';s.textContent=ch;wd.append(s)});f.append(wd)});c.replaceWith(f)}else if(c.nodeType===1&&c.tagName!=='BR')wrap(c)})};
  h.setAttribute('aria-label',h.textContent.replace(/\s+/g,' ').trim());wrap(h);
  h.querySelectorAll('.ch').forEach(s=>{s.setAttribute('aria-hidden','true');s.addEventListener('pointerenter',()=>{s.classList.add('hot');clearTimeout(s._t);s._t=setTimeout(()=>s.classList.remove('hot'),350)})});})();
+
+// ── 1 · muntje rolt in de offerteknop ──
+document.querySelectorAll('a.btn[href="#offerte"]').forEach(a=>{if(!a.textContent.includes('→')||a.classList.contains('mcta'))return;a.classList.add('coinbtn');
+ a.innerHTML=a.innerHTML.replace('→','<span class="arr">→</span>')+'<span class="coin" aria-hidden="true"></span>'});
+// ── 2 · draaiknop draait mee met scrollen, met een tik per sectie ──
+(()=>{const k=$('knobdial'),i=k.querySelector('i'),secs=[...document.querySelectorAll('section')];let last=-1;
+ const f=()=>{const max=document.documentElement.scrollHeight-innerHeight,p=max>0?scrollY/max:0;
+  const n=secs.filter(x=>x.getBoundingClientRect().top<innerHeight*.5).length;
+  i.style.transform='rotate('+(n*45+p*30)+'deg)';k.classList.toggle('on',scrollY>innerHeight*.6);
+  if(n!==last&&last>=0){k.classList.remove('bump');void k.offsetWidth;k.classList.add('bump')}last=n};
+ addEventListener('scroll',f,{passive:true});f()})();
+// ── 9 · papierkrul volgt de muis op de foto's ──
+document.querySelectorAll('.tile').forEach(t=>{t.insertAdjacentHTML('beforeend','<span class="curl" aria-hidden="true"></span>');t.addEventListener('pointermove',e=>{const r=t.getBoundingClientRect(),dx=(r.right-e.clientX)/r.width,dy=(r.bottom-e.clientY)/r.height,d=Math.min(1,Math.hypot(dx,dy));t.style.setProperty('--c',Math.round(14+(1-d)*34)+'px')});
+ t.addEventListener('pointerleave',()=>t.style.setProperty('--c','0px'))});
+document.querySelectorAll('.tile .curl').forEach(c=>c.style.cssText='');
 }</script>
 </body></html>
