@@ -198,6 +198,10 @@ section{padding:120px 24px}
 .tline{margin:0 0 6px;font-size:15px;opacity:.85}
 .tlink{color:#fff;font-weight:700;font-size:15px;text-decoration:underline;text-underline-offset:4px}
 .tq{margin:30px 0 10px;font-size:14px;opacity:.75}.tq+.tabs{margin-top:0}
+
+.hero h1 .ch{display:inline-block;transition:color 1.6s ease,transform .5s ease}
+.hero h1 .ch.hot{color:var(--red);transform:translateY(-3px);transition:color .08s,transform .15s}
+@media (prefers-reduced-motion:reduce){.hero h1 .ch,.hero h1 .ch.hot{transform:none}}
 </style></head><body>
 
 <header id="hd"><a class="wm" href="#">printsy.</a><nav><a href="#voorwie">Voor wie</a><a href="#ervaring">De ervaring</a><a href="#yours">Eigen editie</a><a href="#formules">Formules</a><a href="#praktisch">Praktisch</a><span class="mono" style="opacity:.8"><b>NL</b> / EN</span><a class="btn" href="#offerte">Offerte aanvragen</a></nav></header>
@@ -370,5 +374,11 @@ addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onS
   vs.forEach((w,k)=>{if(k===i){w.classList.add('on');w.currentTime=0;w.play().catch(()=>{})}else{w.classList.remove('on');w.pause()}});
   clearTimeout(t);t=setTimeout(next,(d+1.5)*1000)}
  st.forEach(x=>x.onclick=()=>go(+x.dataset.i));go(0)})();
+
+// ── titel: letters worden rood bij hover en vervagen terug ──
+(()=>{const h=document.querySelector('.hero h1');if(!h)return;
+ const wrap=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w)){f.append(w);return}const wd=document.createElement('span');wd.style.whiteSpace='nowrap';[...w].forEach(ch=>{const s=document.createElement('span');s.className='ch';s.textContent=ch;wd.append(s)});f.append(wd)});c.replaceWith(f)}else if(c.nodeType===1&&c.tagName!=='BR')wrap(c)})};
+ h.setAttribute('aria-label',h.textContent.replace(/\s+/g,' ').trim());wrap(h);
+ h.querySelectorAll('.ch').forEach(s=>{s.setAttribute('aria-hidden','true');s.addEventListener('pointerenter',()=>{s.classList.add('hot');clearTimeout(s._t);s._t=setTimeout(()=>s.classList.remove('hot'),350)})});})();
 }</script>
 </body></html>

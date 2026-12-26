@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Printsy · demo animaties</title>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--red:#B10439;--wine:#2B0F16;--cream:#F7F1E8;--ink:#2A1A20}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 'DM Sans',sans-serif;color:#fff;background:var(--wine)}
+section{padding:70px 24px;display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center}
+h1{font-family:'Bagel Fat One';font-weight:400;font-size:34px;margin:0}.n{opacity:.75;max-width:560px;margin:0}
+.tabs{position:relative;display:flex;gap:4px;padding:6px;border-radius:999px;background:rgba(255,255,255,.14);backdrop-filter:blur(8px)}
+.tabs button{position:relative;z-index:1;border:0;background:none;color:#fff;font:500 15px 'DM Sans';padding:10px 16px;border-radius:999px;cursor:pointer;transition:color .3s}
+.tabs button[aria-selected=true]{color:var(--ink)}
+.pill{position:absolute;top:6px;bottom:6px;left:0;border-radius:999px;background:#fff;opacity:0;transition:left .45s cubic-bezier(.5,1.6,.4,1),width .45s cubic-bezier(.5,1.6,.4,1),opacity .2s}
+.pill.on{opacity:1}
+.pill i{position:absolute;inset:0;border-radius:inherit;overflow:hidden}
+.pill i::before{content:'';position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px;border:2px solid rgba(177,4,57,.0);border-radius:3px;transform:rotate(0)}
+.pill.spin i::before{animation:knob .5s ease}
+@keyframes knob{0%{border-color:rgba(177,4,57,.35);transform:rotate(0) scale(.6)}100%{border-color:rgba(177,4,57,0);transform:rotate(90deg) scale(5)}}
+.alt .tabs button{transition:transform .5s cubic-bezier(.5,1.6,.4,1),background .25s,color .25s}
+.alt .tabs button[aria-selected=true]{background:#fff;color:var(--ink);transform:rotate(-4deg)}
+.alt .tabs button.turn{animation:turn .5s cubic-bezier(.5,1.6,.4,1)}
+@keyframes turn{0%{transform:rotate(0)}50%{transform:rotate(-14deg) scale(1.06)}100%{transform:rotate(-4deg)}}
+.cream{background:var(--cream);color:var(--ink)}
+.plan{position:relative;width:300px;background:#fff;border-radius:20px;padding:28px;text-align:left;box-shadow:0 0 0 2px var(--red)}
+.plan h3{margin:0;font-size:20px}.plan .amt{font-family:'Bagel Fat One';font-size:30px;color:var(--red);margin:4px 0 0}
+.pop{position:absolute;top:-13px;left:24px;display:inline-flex;align-items:center;gap:6px;background:var(--red);color:#fff;font-size:12px;font-weight:700;padding:4px 11px 4px 8px;border-radius:999px}
+.star{width:13px;height:13px;animation:spin 6s linear infinite}
+.plan:hover .star{animation-duration:1.4s}
+@keyframes spin{to{transform:rotate(360deg)}}
+.row{display:flex;gap:40px;flex-wrap:wrap;justify-content:center;margin-top:10px}
+.lbl{font-size:13px;opacity:.6;margin-top:6px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<section><h1>4 · Knoppen die draaien</h1><p class="n">Variant A: het witte bolletje glijdt naar de gekozen knop en "veert" een beetje na, met een klein draai-effect in het midden, zoals de knop van de machine.</p>
+<div class="tabs" id="t1"><span class="pill" id="pill"><i></i></span><button>Markten</button><button>Festivals</button><button>Winkels</button><button>Events</button><button>Bruiloften</button></div></section>
+<section class="alt" style="padding-top:20px"><p class="n">Variant B: de gekozen knop zelf draait even, zoals je een draaiknop omdraait, en blijft licht scheef staan.</p>
+<div class="tabs" id="t2"><button>Markten</button><button>Festivals</button><button>Winkels</button><button>Events</button><button>Bruiloften</button></div></section>
+<section class="cream"><h1 style="color:var(--red)">9 · Sterretje bij "Meest gekozen"</h1><p class="n">Een klein sterretje dat traag ronddraait. Ga je over de kaart, dan draait het sneller.</p>
+<div class="row"><div class="plan"><span class="pop"><svg class="star" viewBox="0 0 24 24" fill="#fff"><path d="M12 0l2.6 8.4L24 12l-9.4 3.6L12 24l-2.6-8.4L0 12l9.4-3.6z"/></svg>Meest gekozen</span><h3>Weekend</h3><p class="amt">vanaf €600</p></div></div></section>
+<script>
+const t1=document.getElementById('t1'),pill=document.getElementById('pill');
+t1.onclick=e=>{const b=e.target.closest('button');if(!b)return;const on=b.getAttribute('aria-selected')==='true';t1.querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected','false'));
+ if(on){pill.classList.remove('on');return}b.setAttribute('aria-selected','true');pill.style.left=b.offsetLeft+'px';pill.style.width=b.offsetWidth+'px';pill.classList.add('on');pill.classList.remove('spin');void pill.offsetWidth;pill.classList.add('spin')};
+const t2=document.getElementById('t2');
+t2.onclick=e=>{const b=e.target.closest('button');if(!b)return;const on=b.getAttribute('aria-selected')==='true';t2.querySelectorAll('button').forEach(x=>{x.setAttribute('aria-selected','false');x.classList.remove('turn')});
+ if(on)return;b.setAttribute('aria-selected','true');void b.offsetWidth;b.classList.add('turn')};
+</script></body></html>
