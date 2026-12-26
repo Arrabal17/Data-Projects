@@ -1,0 +1,100 @@
+<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Make it yours: zonder vakken</title>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=DM+Sans:wght@400;500;700&family=Space+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--red:#B10439;--ink:#2A1A20;--cream:#F7F1E8;--wine:#2B0F16}
+*{box-sizing:border-box}body{margin:0;font-family:'DM Sans';background:#e9e1d6;color:var(--ink)}
+.lab{font:12px 'Space Mono';letter-spacing:.1em;padding:28px 40px 10px;opacity:.6}
+.sec{background:var(--cream);padding:64px 40px;overflow:hidden;position:relative}.w{max-width:1100px;margin:0 auto;position:relative}
+h2{font:400 52px/1 'Bagel Fat One';color:var(--red);margin:0}.lead{color:#5E4C53;margin:12px 0 0;max-width:480px}
+.btn{display:inline-block;margin-top:24px;background:var(--red);color:#fff;border-radius:999px;padding:12px 22px;font:700 14px 'DM Sans';text-decoration:none}
+img{display:block}
+.sk{border:2.5px dashed #c9b4ad;border-radius:12px;display:grid;place-items:center;font:13px/1.4 'Space Mono';color:#a08d93;text-align:center;background:rgba(255,255,255,.5)}
+
+/* E: één podium dat verandert */
+.e{display:grid;grid-template-columns:1fr 1.1fr;gap:40px;align-items:center}
+.stage{position:relative;height:420px}
+.stage .pn{position:absolute;left:50%;top:20px;width:240px;height:320px;margin-left:-120px;border-radius:14px;overflow:hidden;box-shadow:0 24px 44px rgba(43,15,22,.22)}
+.stage .pn .sk{position:absolute;inset:0;border-radius:14px;transition:opacity .6s}
+.stage .pn img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:inset(0 0 100% 0);transition:clip-path 1.1s cubic-bezier(.6,0,.2,1)}
+.stage .pr{position:absolute;top:150px;width:92px;border-radius:6px;box-shadow:0 10px 20px rgba(0,0,0,.2);opacity:0;transition:all .7s cubic-bezier(.3,1.4,.5,1)}
+.stage .pr1{left:50%;margin-left:-46px}.stage .pr2{left:50%;margin-left:-46px}.stage .pr3{left:50%;margin-left:-46px}
+.stage[data-s="1"] .pn img,.stage[data-s="2"] .pn img{clip-path:inset(0 0 0 0)}
+.stage[data-s="1"] .sk,.stage[data-s="2"] .sk{opacity:0}
+.stage[data-s="2"] .pn{transform:scale(.82) translateY(-20px);transition:transform .7s}
+.stage[data-s="2"] .pr{opacity:1}
+.stage[data-s="2"] .pr1{transform:translate(-190px,120px) rotate(-14deg)}.stage[data-s="2"] .pr2{transform:translate(0,190px) rotate(4deg)}.stage[data-s="2"] .pr3{transform:translate(190px,110px) rotate(12deg)}
+.tl{display:flex;gap:0;margin-top:30px;position:relative}
+.tl::before{content:'';position:absolute;left:12px;right:12px;top:11px;height:2px;background:#E3CFD4}
+.tl .bar{position:absolute;left:12px;top:11px;height:2px;background:var(--red);transition:width .6s;width:0}
+.tl button{flex:1;position:relative;background:none;border:0;padding:32px 6px 0 0;text-align:left;font:500 15px 'DM Sans';color:#9b8a90;cursor:pointer}
+.tl button::before{content:'';position:absolute;left:4px;top:3px;width:18px;height:18px;border-radius:50%;background:var(--cream);border:2px solid #E3CFD4;transition:all .3s}
+.tl button.on{color:var(--ink)}.tl button.on::before{background:var(--red);border-color:var(--red)}
+.tl small{display:block;font-size:13px;font-weight:400;color:#8a7880;margin-top:2px}
+
+/* G: vrij pad, geen kaders */
+.g{height:520px}
+.g h2,.g .lead{position:relative;z-index:2}
+.g svg.path{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.g svg.path path{fill:none;stroke:var(--red);stroke-width:2.5;stroke-dasharray:2 10;stroke-linecap:round}
+.g .it{position:absolute;text-align:center}
+.g .it b{display:block;font:400 22px 'Bagel Fat One';color:var(--red);margin-top:14px}
+.g .it span{font-size:14px;color:#5E4C53}
+.g .num{position:absolute;top:-14px;left:-14px;width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;font:700 13px 'DM Sans';display:grid;place-items:center;z-index:2}
+.g .i1{left:0;top:200px}.g .i1 .sk{width:150px;height:200px;transform:rotate(-6deg)}
+.g .i2{left:390px;top:120px}.g .i2 img{width:200px;border-radius:12px;box-shadow:0 20px 36px rgba(43,15,22,.22);transform:rotate(3deg)}
+.g .i3{right:0;top:230px}.g .i3 .ps{display:flex;gap:8px}.g .i3 img{width:96px;border-radius:6px;box-shadow:0 10px 20px rgba(0,0,0,.2)}
+.g .i3 img:nth-child(1){transform:rotate(-10deg)}.g .i3 img:nth-child(2){transform:rotate(6deg) translateY(14px)}
+.g .doodle{position:absolute;font:400 40px 'Bagel Fat One';color:#E0164F}
+
+/* H: erin, machine, eruit (donker) */
+.hdark{background:var(--wine);color:#fff}.hdark h2{color:#fff}.hdark .lead{color:rgba(255,255,255,.75)}
+.h{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:30px;margin-top:44px}
+.in{justify-self:end;text-align:right}.out{justify-self:start}
+.in .tile{display:inline-flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;max-width:260px}
+.in .tile span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:8px 14px;font-size:14px;animation:drift 3s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes drift{0%,100%{transform:translateX(0)}50%{transform:translateX(8px)}}
+.h small{display:block;font:12px 'Space Mono';opacity:.6;margin-top:14px;letter-spacing:.08em}
+.mc{width:220px;position:relative}
+.mc .box{background:var(--red);border-radius:16px 16px 10px 10px;padding:14px 14px 56px;position:relative;box-shadow:0 30px 50px rgba(0,0,0,.4)}
+.mc .box img{width:100%;border-radius:8px;aspect-ratio:3/4;object-fit:cover}
+.mc .kn{position:absolute;bottom:14px;width:28px;height:28px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#ccd1d6 60%,#a3aab2);animation:turn 2.4s cubic-bezier(.4,1.6,.5,1) infinite}
+.mc .kn::after{content:'';position:absolute;left:50%;top:5px;bottom:5px;width:5px;margin-left:-2.5px;border-radius:3px;background:#9aa2aa}
+.mc .k1{left:44px}.mc .k2{right:44px;animation-delay:.2s}
+@keyframes turn{0%,60%{transform:none}80%,100%{transform:rotate(180deg)}}
+.mc .slot{position:absolute;left:50%;bottom:-6px;width:90px;height:8px;margin-left:-45px;background:#1a070c;border-radius:4px}
+.mc .pole{width:18px;height:60px;margin:0 auto;background:linear-gradient(90deg,#b9bec4,#eef0f2,#b9bec4)}
+.out .ps{position:relative;width:240px;height:200px}
+.out .ps img{position:absolute;width:100px;border-radius:6px;box-shadow:0 10px 22px rgba(0,0,0,.4);animation:pop 2.4s cubic-bezier(.3,1.4,.5,1) infinite}
+.out .ps img:nth-child(1){left:0;top:30px;--r:-12deg}.out .ps img:nth-child(2){left:70px;top:0;--r:4deg;animation-delay:.15s}.out .ps img:nth-child(3){left:140px;top:40px;--r:14deg;animation-delay:.3s}
+@keyframes pop{0%,55%{transform:translateX(-60px) scale(.6) rotate(0);opacity:0}80%,100%{transform:rotate(var(--r));opacity:1}}
+.cta{text-align:center}
+</style></head><body>
+
+<div class="lab">E · ÉÉN BEELD DAT VERANDERT (speelt vanzelf, of klik op een stap)</div>
+<div class="sec"><div class="w e"><div><h2>Make it yours.</h2><p class="lead">Van jouw logo of thema tot een machine vol eigen prints.</p>
+<div class="tl" id="tl"><span class="bar" id="bar"></span><button class="on" data-s="0">Jouw idee<small>Logo, thema of datum</small></button><button data-s="1">Ons ontwerp<small>Paneel en prints</small></button><button data-s="2">Hun souvenir<small>Om mee te nemen</small></button></div>
+<a class="btn" href="#">Vraag een eigen editie aan →</a></div>
+<div class="stage" id="stage" data-s="0"><div class="pn"><div class="sk">jouw logo,<br>thema of<br>datum</div><img src="../media/panels/wedding.jpg" alt=""></div>
+<img class="pr pr1" src="../media/panels/wedding.jpg" alt=""><img class="pr pr2" src="../media/panels/wedding.jpg" alt=""><img class="pr pr3" src="../media/panels/wedding.jpg" alt=""></div></div></div>
+
+<div class="lab">G · EEN STIPPELPAD DOOR DE SECTIE, BEELDEN ZWEVEN VRIJ</div>
+<div class="sec"><div class="w g"><h2>Make it yours.</h2><p class="lead">Van jouw logo of thema tot een machine vol eigen prints.</p>
+<svg class="path" viewBox="0 0 1100 520" preserveAspectRatio="none"><path d="M200 430 C 260 480, 300 470, 400 300 S 560 120, 640 260 S 820 470, 930 330"/></svg>
+<div class="it i1"><span class="num">1</span><div class="sk">jouw logo,<br>thema of<br>datum</div><b>Jouw idee</b><span>Logo, thema of datum</span></div>
+<div class="it i2"><span class="num">2</span><img src="../media/panels/opening.jpg" alt=""><b>Ons ontwerp</b><span>Het paneel en wat eruit komt</span></div>
+<div class="it i3"><span class="num">3</span><div class="ps"><img src="../media/panels/opening.jpg" alt=""><img src="../media/panels/opening.jpg" alt=""></div><b>Hun souvenir</b><span>Je gasten nemen het mee</span></div>
+<span class="doodle" style="left:300px;top:430px">✳</span><span class="doodle" style="right:40px;top:130px;font-size:28px">✳</span></div></div>
+
+<div class="lab">H · JOUW IDEE GAAT ERIN, JOUW PRINTS KOMEN ERUIT (donker)</div>
+<div class="sec hdark"><div class="w"><div class="cta"><h2>Make it yours.</h2><p class="lead" style="margin:12px auto 0">Jouw logo of thema gaat erin. Prints in jouw stijl komen eruit.</p></div>
+<div class="h"><div class="in"><div class="tile"><span style="--d:0s">jouw logo</span><span style="--d:.4s">een datum</span><span style="--d:.8s">een thema</span><span style="--d:1.2s">namen</span><span style="--d:.6s">een sfeer</span></div><small>WAT JIJ AANLEVERT</small></div>
+<div class="mc"><div class="box"><img src="../media/panels/brand.jpg" alt=""><span class="kn k1"></span><span class="kn k2"></span><span class="slot"></span></div><div class="pole"></div></div>
+<div class="out"><div class="ps"><img src="../media/panels/brand.jpg" alt=""><img src="../media/panels/brand.jpg" alt=""><img src="../media/panels/brand.jpg" alt=""></div><small>WAT JE GASTEN MEENEMEN</small></div></div>
+<div class="cta"><a class="btn" href="#">Vraag een eigen editie aan →</a></div></div></div>
+
+<script>
+const st=document.getElementById('stage'),bs=[...document.querySelectorAll('#tl button')],bar=document.getElementById('bar');let s=0,t;
+const go=n=>{s=n;st.dataset.s=n;bs.forEach((b,i)=>b.classList.toggle('on',i<=n));bar.style.width=(n/2*(100-6))+'%'};
+const loop=()=>{t=setInterval(()=>go((s+1)%3),2600)};bs.forEach(b=>b.onclick=()=>{clearInterval(t);go(+b.dataset.s)});go(0);loop();
+</script>
+</body></html>
