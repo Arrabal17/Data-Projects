@@ -1,0 +1,81 @@
+<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Make it yours: varianten</title>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=DM+Sans:wght@400;500;700&family=Space+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--red:#B10439;--ink:#2A1A20;--cream:#F7F1E8}
+*{box-sizing:border-box}body{margin:0;font-family:'DM Sans';background:#e9e1d6;color:var(--ink)}
+.lab{font:12px 'Space Mono';letter-spacing:.1em;padding:28px 40px 10px;opacity:.6}
+.sec{background:var(--cream);padding:60px 40px;overflow:hidden}.w{max-width:1100px;margin:0 auto}
+h2{font:400 52px/1 'Bagel Fat One';color:var(--red);margin:0}.lead{color:#5E4C53;margin:12px 0 0;max-width:520px}
+img{display:block}
+/* A: machine met wisselend paneel */
+.a{display:grid;grid-template-columns:1fr 360px;gap:50px;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0}
+.chips button{border:1.5px solid #E3D6CF;background:#fff;border-radius:999px;padding:9px 16px;font:500 14px 'DM Sans';cursor:pointer}
+.chips button.on{background:var(--red);border-color:var(--red);color:#fff}
+.inc{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:#5E4C53}.inc span::before{content:'✓ ';color:var(--red)}
+.mach{position:relative;width:300px;margin:0 auto}
+.mach .box{position:relative;background:#B10439;border-radius:16px 16px 10px 10px;padding:18px 18px 70px;box-shadow:0 30px 50px rgba(43,15,22,.25)}
+.mach .pan{aspect-ratio:3/4;border-radius:8px;overflow:hidden;background:#fff;position:relative}
+.mach .pan img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.6,0,.2,1)}
+.mach .pan img.next{transform:translateY(-100%)}.mach.sw .pan img.cur{transform:translateY(100%)}.mach.sw .pan img.next{transform:none}
+.mach .kn{position:absolute;bottom:20px;width:36px;height:36px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#ccd1d6 60%,#a3aab2)}
+.mach .kn::after{content:'';position:absolute;left:50%;top:6px;bottom:6px;width:6px;margin-left:-3px;border-radius:3px;background:#9aa2aa}
+.mach .k1{left:70px}.mach .k2{right:70px}.mach.sw .kn{transition:transform .6s cubic-bezier(.4,1.6,.5,1);transform:rotate(180deg)}
+.mach .pole{width:22px;height:70px;margin:0 auto;background:linear-gradient(90deg,#b9bec4,#eef0f2,#b9bec4)}
+/* B: van idee tot editie */
+.b{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px}
+.bs{background:#fff;border-radius:20px;padding:18px;position:relative}
+.bs .n{font:700 12px 'Space Mono';color:var(--red)}.bs h3{margin:4px 0 12px;font-size:18px}
+.bs .v{height:200px;border-radius:12px;background:#F2E9E1;display:grid;place-items:center;overflow:hidden;position:relative}
+.sk{width:120px;height:160px;border:2px dashed #c9b4ad;border-radius:10px;display:grid;place-items:center;font:12px 'Space Mono';color:#a08d93;transform:rotate(-3deg)}
+.bs .v img{height:180px;border-radius:8px;box-shadow:0 8px 18px rgba(0,0,0,.18)}
+.mini{display:flex;gap:6px}.mini img{height:120px!important;transform:rotate(var(--r))}
+.b .bs:not(:last-child)::after{content:'→';position:absolute;right:-14px;top:50%;font-size:20px;color:var(--red);z-index:2}
+/* C: waaier van edities */
+.c{position:relative;height:380px;margin-top:20px}
+.c img{position:absolute;left:50%;bottom:0;width:190px;border-radius:12px;box-shadow:0 18px 30px rgba(43,15,22,.25);transform-origin:50% 140%;transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
+.c:hover img{transform:translateX(-50%) rotate(var(--r)) translateY(-10px)}
+.c img{transform:translateX(-50%) rotate(calc(var(--r)*.4))}
+.ctext{text-align:center}.ctext .lead{margin:12px auto 0}
+.tags{display:flex;justify-content:center;gap:10px;margin-top:20px;flex-wrap:wrap}.tags span{font:12px 'Space Mono';background:#fff;padding:6px 12px;border-radius:999px}
+/* D: voor/na schuif */
+.d{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.ba{position:relative;aspect-ratio:3/4;width:100%;max-width:340px;margin:0 auto;border-radius:16px;overflow:hidden;box-shadow:0 20px 40px rgba(43,15,22,.2)}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ba .top{clip-path:inset(0 50% 0 0)}
+.ba .h{position:absolute;top:0;bottom:0;left:50%;width:3px;background:#fff;margin-left:-1.5px}
+.ba .h::after{content:'⇆';position:absolute;top:50%;left:50%;width:40px;height:40px;margin:-20px;border-radius:50%;background:#fff;color:var(--red);display:grid;place-items:center;font-size:18px;box-shadow:0 4px 10px rgba(0,0,0,.2)}
+.ba .l{position:absolute;bottom:12px;font:11px 'Space Mono';background:rgba(0,0,0,.55);color:#fff;padding:4px 8px;border-radius:999px}
+.ba .l1{left:12px}.ba .l2{right:12px}
+.btn{display:inline-block;margin-top:24px;background:var(--red);color:#fff;border-radius:999px;padding:12px 22px;font:700 14px 'DM Sans';text-decoration:none}
+</style></head><body>
+
+<div class="lab">A · DE MACHINE WISSELT VAN PANEEL (kies een thema, de knoppen draaien)</div>
+<div class="sec"><div class="w a"><div><h2>Make it yours.</h2><p class="lead">Jouw thema op de machine én in elke print. Kies een voorbeeld.</p>
+<div class="chips" id="ach"><button class="on" data-i="opening">Openings</button><button data-i="birthday">Birthdays</button><button data-i="brand">Brands</button><button data-i="wedding">Weddings</button></div>
+<div class="inc"><span>Eigen voorpaneel</span><span>Prints in jouw stijl</span><span>Stickers met je logo</span><span>Tattoos</span></div><a class="btn" href="#">Vraag een eigen editie aan →</a></div>
+<div class="mach" id="mach"><div class="box"><div class="pan"><img class="cur" src="../media/panels/opening.jpg" alt=""><img class="next" src="../media/panels/opening.jpg" alt=""></div><span class="kn k1"></span><span class="kn k2"></span></div><div class="pole"></div></div></div></div>
+
+<div class="lab">B · VAN IDEE TOT EDITIE IN DRIE BEELDEN</div>
+<div class="sec"><div class="w"><h2>Make it yours.</h2><p class="lead">Van jouw logo of thema tot een machine vol eigen prints.</p>
+<div class="b"><div class="bs"><span class="n">01</span><h3>Jij geeft je idee</h3><div class="v"><div class="sk">jouw logo,<br>thema of<br>datum</div></div></div>
+<div class="bs"><span class="n">02</span><h3>Wij ontwerpen het paneel</h3><div class="v"><img src="../media/panels/wedding.jpg" alt=""></div></div>
+<div class="bs"><span class="n">03</span><h3>Je gasten nemen het mee</h3><div class="v"><div class="mini"><img src="../media/panels/wedding.jpg" style="--r:-6deg" alt=""><img src="../media/panels/birthday.jpg" style="--r:4deg" alt=""></div></div></div></div></div></div>
+
+<div class="lab">C · WAAIER VAN EDITIES (gaat open bij hover)</div>
+<div class="sec"><div class="w"><div class="ctext"><h2>Make it yours.</h2><p class="lead">Elke editie is anders: jouw thema op de machine en in elke print.</p></div>
+<div class="c"><img src="../media/panels/opening.jpg" style="--r:-30deg" alt=""><img src="../media/panels/birthday.jpg" style="--r:-12deg" alt=""><img src="../media/panels/brand.jpg" style="--r:6deg" alt=""><img src="../media/panels/wedding.jpg" style="--r:24deg" alt=""></div>
+<div class="tags"><span>Openings</span><span>Birthdays</span><span>Brands</span><span>Weddings</span><span>+ jouw idee</span></div></div></div>
+
+<div class="lab">D · VOOR/NA-SCHUIF: STANDAARD VS. JOUW EDITIE</div>
+<div class="sec"><div class="w d"><div><h2>Make it yours.</h2><p class="lead">Sleep om te zien hoe een standaard paneel jouw eigen editie wordt.</p>
+<div class="inc" style="margin-top:18px"><span>Eigen voorpaneel</span><span>Prints in jouw stijl</span><span>Stickers en tattoos</span></div><a class="btn" href="#">Vraag een eigen editie aan →</a></div>
+<div class="ba" id="ba"><img src="../media/panels/brand.jpg" alt=""><img class="top" src="../media/panels/event.jpg" alt=""><span class="h"></span><span class="l l1">standaard</span><span class="l l2">jouw editie</span></div></div></div>
+
+<script>
+const m=document.getElementById('mach'),cur=m.querySelector('.cur'),nx=m.querySelector('.next');
+document.getElementById('ach').onclick=e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#ach button').forEach(x=>x.classList.toggle('on',x===b));
+nx.src='../media/panels/'+b.dataset.i+'.jpg';m.classList.add('sw');setTimeout(()=>{cur.src=nx.src;m.classList.remove('sw')},650)};
+const ba=document.getElementById('ba');ba.addEventListener('pointermove',e=>{const r=ba.getBoundingClientRect(),p=Math.max(0,Math.min(100,(e.clientX-r.left)/r.width*100));ba.querySelector('.top').style.clipPath=`inset(0 ${100-p}% 0 0)`;ba.querySelector('.h').style.left=p+'%'});
+</script>
+</body></html>

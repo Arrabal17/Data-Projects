@@ -527,11 +527,10 @@ footer .wm::after{color:var(--red)}
 .slotw{position:relative;display:inline-block;padding-bottom:12px;vertical-align:top;overflow:hidden;text-align:left;white-space:nowrap;transition:width .35s cubic-bezier(.3,1.2,.5,1)}
 .sw{display:inline-block;color:var(--red);transform-origin:top}
 .sgap{position:absolute;left:0;right:0;bottom:2px;height:7px;border-radius:4px;background:#2B0F16;box-shadow:inset 0 2px 3px rgba(0,0,0,.5)}
-.sw.gone{animation:swout .38s cubic-bezier(.5,0,.75,0) forwards}
-.sw.feed{animation:swin .9s steps(1,end) both}
-@keyframes swout{to{transform:translateY(110%);opacity:0}}
-@keyframes swin{0%{clip-path:inset(0 0 100% 0);transform:translateY(-6px)}
- 1%{clip-path:inset(0 0 66% 0);transform:translateY(-4px)}34%{clip-path:inset(0 0 33% 0);transform:translateY(-2px)}67%,100%{clip-path:inset(0 0 0 0);transform:none}}
+.sw.gone{animation:swout .35s cubic-bezier(.5,0,.8,.4) forwards}
+.sw.feed{animation:swin .6s cubic-bezier(.2,.9,.3,1) both}
+@keyframes swout{to{transform:translateY(85%);opacity:0}}
+@keyframes swin{from{transform:translateY(85%);opacity:0}to{transform:none;opacity:1}}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media(max-width:760px){.excuse{padding-top:56px!important;padding-bottom:56px!important}.exl{font-size:32px}}
 </style><script>document.documentElement.classList.add('js')</script></head><body>
