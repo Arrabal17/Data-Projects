@@ -1,0 +1,84 @@
+<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Formules + offerte: meer varianten</title>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=DM+Sans:wght@400;500;700&family=Space+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--red:#B10439;--hot:#E0164F;--ink:#2A1A20;--cream:#F7F1E8;--wine:#2B0F16}
+*{box-sizing:border-box}body{margin:0;font-family:'DM Sans';background:#e9e1d6;color:var(--ink)}
+.lab{font:12px 'Space Mono';letter-spacing:.1em;padding:28px 40px 10px;opacity:.6}
+.sec{background:var(--cream);padding:60px 40px;overflow:hidden}.w{max-width:1100px;margin:0 auto}
+.dark{background:var(--wine);color:#fff}
+h2{font:400 50px/1 'Bagel Fat One';color:var(--red);margin:0}.dark h2{color:#fff}.lead{opacity:.75;margin:12px 0 0}
+.btn{display:inline-block;border-radius:999px;padding:12px 22px;font:700 14px 'DM Sans';border:0;cursor:pointer;background:var(--red);color:#fff;text-decoration:none}
+.call{margin-top:24px;font-size:15px;opacity:.8}.call a{color:inherit;font-weight:700;text-decoration-color:var(--hot)}
+label{font-size:12px;font-weight:700;opacity:.7;display:flex;flex-direction:column;gap:4px}
+input,select{font:15px 'DM Sans';padding:11px 12px;border:1.5px solid #E3D6CF;border-radius:10px;background:#fff;color:var(--ink)}
+/* F4 bonnetjes */
+.tix{display:grid;grid-template-columns:repeat(3,1fr) 1.2fr;gap:18px;margin-top:34px;align-items:start}
+.tk{background:#fff;padding:22px 20px 26px;position:relative;cursor:pointer;transition:transform .4s cubic-bezier(.3,1.4,.5,1),box-shadow .3s;font-family:'Space Mono';font-size:13px;
+ -webkit-mask:radial-gradient(circle 8px at 50% 100%,transparent 98%,#000) 0 0/22px 100% repeat-x;mask:radial-gradient(circle 8px at 50% 100%,transparent 98%,#000) bottom/20px 16px repeat-x,linear-gradient(#000,#000) top/100% calc(100% - 8px) no-repeat}
+.tk:hover{transform:translateY(-6px) rotate(-1deg)}
+.tk.on{transform:translateY(-10px) rotate(-2deg);box-shadow:0 16px 30px rgba(43,15,22,.18)}
+.tk .h{font:400 22px 'Bagel Fat One';color:var(--red);margin-bottom:12px}
+.tk .ln{display:flex;justify-content:space-between;border-bottom:1px dashed #d9cfc8;padding:6px 0}
+.tk .tot{display:flex;justify-content:space-between;margin-top:12px;font-weight:700;font-size:15px}
+.tk .bc{height:28px;margin-top:14px;background:repeating-linear-gradient(90deg,#2A1A20 0 2px,transparent 2px 4px,#2A1A20 4px 5px,transparent 5px 8px)}
+.tk .st{position:absolute;top:14px;right:14px;width:22px;height:22px;border-radius:50%;border:2px solid #E3D6CF}.tk.on .st{border:7px solid var(--red)}
+.tform{background:#fff;border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:12px}
+.tform h4{font:400 24px 'Bagel Fat One';color:var(--red);margin:0}.tform .chip{font:12px 'Space Mono';background:#FCEFF2;color:var(--red);padding:4px 10px;border-radius:999px;align-self:flex-start}
+/* F5 configurator */
+.cfg{display:grid;grid-template-columns:1.1fr .9fr;gap:0;margin-top:34px;background:#fff;border-radius:26px;overflow:hidden}
+.cfg .l{padding:34px}.cfg .r{padding:34px;background:#FCEFF2}
+.cfg h3{margin:0 0 6px;font-size:15px;font-weight:700}
+.rng{margin:16px 0 8px;position:relative}
+.rng input{width:100%;accent-color:var(--red);padding:0;border:0}
+.ticks{display:flex;justify-content:space-between;font:12px 'Space Mono';color:#8a7880}
+.ticks span.on{color:var(--red);font-weight:700}
+.price{font:400 64px/1 'Bagel Fat One';color:var(--red);margin:26px 0 6px}.price small{font:14px 'DM Sans';color:#8a7880}
+.inc{list-style:none;padding:0;margin:16px 0 0;font-size:15px}.inc li{padding:8px 0;border-top:1px solid #f0e6df}.inc li::before{content:'✓ ';color:var(--red)}
+.tg{display:flex;align-items:center;gap:10px;margin-top:18px;font-size:15px}.tg i{width:42px;height:24px;border-radius:12px;background:var(--red);position:relative}.tg i::after{content:'';position:absolute;right:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff}
+.cfg .r .g{display:grid;gap:12px}
+/* F6 munten */
+.coins{display:grid;grid-template-columns:auto 1fr;gap:60px;align-items:center;margin-top:30px}
+.cl{display:flex;flex-direction:column;gap:16px}
+.coin{display:grid;grid-template-columns:86px 1fr;gap:18px;align-items:center;cursor:pointer;padding:8px;border-radius:999px 20px 20px 999px;transition:background .2s}
+.coin:hover,.coin.on{background:rgba(255,255,255,.07)}
+.coin i{width:86px;height:86px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3c4,#e3b54a 55%,#b2852a);box-shadow:inset 0 -4px 6px rgba(0,0,0,.25),0 8px 16px rgba(0,0,0,.4);display:grid;place-items:center;font:400 20px 'Bagel Fat One';color:#6b4a10;font-style:normal;transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
+.coin.on i{transform:rotate(-20deg) scale(1.08)}
+.coin b{display:block;font:400 22px 'Bagel Fat One'}.coin small{opacity:.65;font-size:14px}
+.slotcard{background:var(--cream);color:var(--ink);border-radius:22px;padding:28px;position:relative}
+.slotcard::before{content:'';position:absolute;top:-6px;left:50%;width:110px;height:12px;margin-left:-55px;background:#1a070c;border-radius:6px}
+.slotcard h4{font:400 26px 'Bagel Fat One';color:var(--red);margin:0 0 4px}.slotcard p{margin:0 0 16px;color:#5E4C53}
+.slotcard .g{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.fine{font-size:12px;opacity:.55;margin-top:12px}
+</style></head><body>
+
+<div class="lab">F4 · FORMULES ALS KASSABONNETJES, HET FORMULIER ERNAAST</div>
+<div class="sec"><div class="w"><h2>Kies je formule.</h2><p class="lead">Kies een bonnetje en vul je gegevens in.</p>
+<div class="tix" id="tix">
+ <div class="tk"><span class="st"></span><div class="h">Eén dag</div><div class="ln"><span>levering</span><span>✓</span></div><div class="ln"><span>150 prints</span><span>✓</span></div><div class="ln"><span>ophalen</span><span>✓</span></div><div class="tot"><span>VANAF</span><span>€350</span></div><div class="bc"></div></div>
+ <div class="tk on"><span class="st"></span><div class="h">Weekend</div><div class="ln"><span>2-3 dagen</span><span>✓</span></div><div class="ln"><span>300 prints</span><span>✓</span></div><div class="ln"><span>eigen paneel</span><span>✓</span></div><div class="tot"><span>VANAF</span><span>€600</span></div><div class="bc"></div></div>
+ <div class="tk"><span class="st"></span><div class="h">Vaste plek</div><div class="ln"><span>blijft staan</span><span>✓</span></div><div class="ln"><span>wij vullen bij</span><span>✓</span></div><div class="ln"><span>per maand</span><span>✓</span></div><div class="tot"><span>VANAF</span><span>€150/m</span></div><div class="bc"></div></div>
+ <div class="tform"><span class="chip" id="tchip">Weekend · vanaf €600</span><h4>Jouw aanvraag</h4><label>Startdatum<input type="date"></label><label>Naam en bedrijf<input></label><label>E-mail<input></label><button class="btn">Verstuur →</button></div>
+</div><p class="call">Twijfel je nog? <a href="#">Plan een call →</a></p></div></div>
+
+<div class="lab">F5 · ÉÉN CONFIGURATOR: SCHUIF DE DUUR, PRIJS EN INHOUD PASSEN ZICH AAN</div>
+<div class="sec"><div class="w"><h2>Stel je formule samen.</h2><p class="lead">Schuif hoe lang je de machine wilt. Prijs en inhoud passen zich aan.</p>
+<div class="cfg"><div class="l"><h3>Hoe lang?</h3><div class="rng"><input type="range" min="0" max="2" step="1" value="1" id="rng"></div><div class="ticks" id="ticks"><span>Eén dag</span><span class="on">Weekend</span><span>Vaste plek</span></div>
+ <div class="price" id="price">€600 <small id="unit">vanaf, excl. btw</small></div><ul class="inc" id="inc"></ul><div class="tg"><i></i>Eigen editie met jouw logo of thema</div></div>
+ <div class="r"><h3>Jouw gegevens</h3><div class="g"><label>Startdatum<input type="date"></label><label>Soort event<select><option>Markt</option><option>Festival</option><option>Winkel</option><option>Event</option><option>Bruiloft</option></select></label><label>Naam en bedrijf<input></label><label>E-mail<input></label><button class="btn">Vraag offerte aan →</button></div><p class="call" style="font-size:14px">Of <a href="#">plan eerst een call</a></p></div></div></div></div>
+
+<div class="lab">F6 · KIES JE MUNT: ELKE FORMULE IS EEN MUNTSTUK DAT DE GLEUF INGAAT (donker)</div>
+<div class="sec dark"><div class="w"><h2>Kies je munt.</h2><p class="lead">Elke formule is een munt. Gooi er een in en vraag je offerte aan.</p>
+<div class="coins"><div class="cl" id="coins">
+ <div class="coin"><i>1</i><div><b>Eén dag · €350</b><small>150 prints, leveren en ophalen</small></div></div>
+ <div class="coin on"><i>2</i><div><b>Weekend · €600</b><small>300 prints, eigen voorpaneel</small></div></div>
+ <div class="coin"><i>∞</i><div><b>Vaste plek · €150/m</b><small>Wij vullen bij, maandelijks opzegbaar</small></div></div></div>
+ <div class="slotcard"><h4 id="cname">Weekend</h4><p>Vul je gegevens in, wij sturen een voorstel.</p><div class="g"><label>Startdatum<input type="date"></label><label>Soort event<select><option>Festival</option></select></label><label>Naam en bedrijf<input></label><label>E-mail<input></label></div><button class="btn">Verstuur aanvraag →</button><p class="call" style="font-size:14px;color:#5E4C53">Twijfel je? <a href="#" style="color:var(--red)">Plan een call →</a></p></div></div>
+<p class="fine">Voorbeeldprijzen, nog te bevestigen door Printsy. Excl. btw.</p></div></div>
+
+<script>
+const T=[...document.querySelectorAll('#tix .tk')];T.forEach(t=>t.onclick=()=>{T.forEach(x=>x.classList.toggle('on',x===t));document.getElementById('tchip').textContent=t.querySelector('.h').textContent+' · vanaf '+t.querySelector('.tot span:last-child').textContent});
+const D=[{p:'€350',i:['Machine geleverd en klaargezet','150 prints uit een bestaande editie','Ophalen na afloop']},{p:'€600',i:['Twee tot drie dagen op je event','300 prints, bijvullen inbegrepen','Voorpaneel met je eventnaam']},{p:'€150',u:'per maand, vanaf',i:['Machine blijft in je zaak','Wij vullen bij en wisselen edities','Maandelijks opzegbaar']}];
+const r=document.getElementById('rng'),upd=()=>{const d=D[r.value];document.getElementById('price').firstChild.textContent=d.p+' ';document.getElementById('unit').textContent=d.u||'vanaf, excl. btw';document.getElementById('inc').innerHTML=d.i.map(x=>'<li>'+x+'</li>').join('');[...document.querySelectorAll('#ticks span')].forEach((s,i)=>s.classList.toggle('on',i==r.value))};r.oninput=upd;upd();
+const C=[...document.querySelectorAll('#coins .coin')];C.forEach(c=>c.onclick=()=>{C.forEach(x=>x.classList.toggle('on',x===c));document.getElementById('cname').textContent=c.querySelector('b').textContent.split(' ·')[0]});
+</script>
+</body></html>
