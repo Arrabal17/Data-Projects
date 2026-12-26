@@ -487,6 +487,21 @@ footer .wm::after{color:var(--red)}
 .pstack:hover .pph{transform:rotate(-12deg) translate(-10px,4px)}.pstack:hover .pclip{transform:rotate(1deg) translateY(-6px)}
 @media(max-width:760px){.press{padding-top:40px;padding-bottom:40px}.pc3{grid-template-columns:1fr;gap:22px}.pc3 blockquote{font-size:22px}.pstack{width:220px;margin:0 auto 0 0;order:-1}}
 @media (prefers-reduced-motion:reduce){.pstack>span{transition:none}}
+
+/* offerte: twee kaarten */
+.start2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:36px}
+.sc{background:#fff;border-radius:22px;padding:28px;box-shadow:0 1px 0 #E8DCD3;display:flex;flex-direction:column;align-items:flex-start;scroll-margin-top:110px}
+.sc.main{outline:2px solid var(--red);outline-offset:-2px}
+.sc .tag{font:11px 'Space Mono';background:#FCEFF2;color:var(--red);padding:3px 9px;border-radius:999px;margin-bottom:12px}
+.sc h3{margin:0 0 6px;font-size:21px}.sc h3::before{display:none}.sc p{margin:0 0 16px;color:#5E4C53}
+.sc ul{list-style:none;padding:0;margin:0 0 22px;width:100%;font-size:15px}.sc li{padding:8px 0;border-top:1px solid #f0e6df}.sc li::before{content:'✓';color:var(--red);margin-right:9px}
+.sc .btn{margin-top:auto}
+.bookwrap{display:none;margin-top:22px}.bookwrap>.book{max-width:760px;margin:0 auto}
+.bookwrap.open{display:block;animation:bkin .5s cubic-bezier(.3,1.3,.5,1)}
+@keyframes bkin{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+.cline{display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:center;margin:28px 0 0;font-size:14px;color:#5E4C53}.cline b{color:var(--ink);font-weight:500}.cline a{color:var(--ink)}
+.quote .fine{text-align:center;font-size:12px;color:#8a7880;margin:10px 0 0}
+@media(max-width:760px){.start2{grid-template-columns:1fr;gap:12px;margin-top:24px}.sc{padding:20px}.sc ul{margin-bottom:16px}.sc li{padding:6px 0;font-size:14px}.cline{justify-content:flex-start;flex-direction:column;gap:4px}.quote .fine{text-align:left}}
 </style><script>document.documentElement.classList.add('js')</script></head><body>
 
 <header id="hd"><a class="wm" href="#">printsy.</a><button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false"><i></i><i></i></button><nav><a href="#ervaring">De ervaring</a><a href="#stad">Plekken</a><a href="#yours">Eigen editie</a><a href="#formules">Formules</a><a href="#praktisch">Praktisch</a><span class="mono" style="opacity:.8"><b>NL</b> / EN</span><a class="btn" href="#offerte">Offerte aanvragen</a></nav></header>
@@ -574,11 +589,13 @@ footer .wm::after{color:var(--red)}
     <li class="reveal"><span class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="16" fill="none" stroke="currentColor" stroke-width="2.6"/><g class="kb"><rect x="21.5" y="11" width="5" height="26" rx="2.5" fill="currentColor"/></g></svg></span><b>04</b><h3>Bezoekers draaien</h3><p>Jouw bezoekers draaien aan de knop. Jij krijgt de buzz.</p></li>
   </ol>
 </div></section>
-<section class="quote" id="offerte"><div class="wrap qgrid">
-  <div class="qside"><h2 class="big">Vraag een offerte aan.</h2><p class="lead" data-short="Drie korte stappen, wij doen de rest.">Drie korte stappen. We komen snel terug met een voorstel op maat.</p>
-    <div class="talk" id="contact"><img src="media/handprints.jpg" alt="" loading="lazy"><div><h3>Liever eerst even praten?</h3><p>We denken graag mee over je event, je winkel of je merk.</p><a class="btn ghost dark" href="#contact" id="callbtn">Plan een call</a></div></div>
-    <ul class="clist"><li><span class="mono">Instagram</span><a href="https://www.instagram.com/printsy.club/">@printsy.club</a></li><li><span class="mono">E-mail</span><span>volgt (nog in te vullen)</span></li><li><span class="mono">Werkgebied</span><span>Antwerpen en verder (nog te bevestigen)</span></li></ul></div>
-  <div class="book" id="book">
+<section class="quote" id="offerte"><div class="wrap">
+  <h2 class="big">Hoe wil je starten?</h2>
+  <div class="start2">
+    <div class="sc main"><span class="tag">Meest gekozen</span><h3>Offerte aanvragen</h3><p>Drie korte vragen, je krijgt een voorstel op maat.</p><ul><li>Klaar in 1 minuut</li><li>Antwoord binnen twee werkdagen</li><li>Vrijblijvend</li></ul><button class="btn red" type="button" id="openbook">Start de aanvraag →</button></div>
+    <div class="sc" id="contact"><span class="tag">15 minuten</span><h3>Plan een call</h3><p>Nog geen idee wat je nodig hebt? We denken graag mee.</p><ul><li>Kies zelf een moment</li><li>Ideaal voor een eigen editie</li><li>Telefoon of video</li></ul><a class="btn ghost dark" href="#contact" id="callbtn">Kies een moment</a></div>
+  </div>
+  <div class="bookwrap" id="bookwrap"><div class="book" id="book">
         <div class="steps"><i class="on"></i><i></i><i></i></div>
         <div class="pane on" data-p="0"><h2>Waar zet je de machine?</h2><div class="opts" id="opts"></div></div>
         <div class="pane" data-p="1"><h2>Wanneer?</h2>
@@ -590,7 +607,9 @@ footer .wm::after{color:var(--red)}
           <label>E-mail<input type="email" id="bmail" autocomplete="email"></label></div>
         <div class="pane" data-p="3"><p class="done">Bedankt! Dit is een voorbeeld: er is nog niets verzonden.</p><p>Op de echte site komt je aanvraag hier bij ons binnen.</p></div>
         <div class="nav"><button class="back" id="back" type="button">← Terug</button><button class="btn red" id="next" type="button">Volgende →</button></div>
-      </div>
+      </div></div>
+  <p class="cline"><span>Instagram <a href="https://www.instagram.com/printsy.club/">@printsy.club</a></span><span>E-mail <b>volgt</b></span><span>Werkgebied <b>Antwerpen en verder</b></span></p>
+  <p class="fine">"Binnen twee werkdagen" en "15 minuten" zijn voorbeelden, nog te bevestigen door Printsy.</p>
 </div></section>
 <section class="faq" id="praktisch"><div class="wrap fq">
   <div><h2 class="big">Praktisch</h2><p class="lead">De vragen die we het vaakst krijgen.</p><p class="ex">Voorbeeldantwoorden, nog te bevestigen door Printsy.</p></div>
@@ -777,5 +796,10 @@ requestAnimationFrame(()=>document.querySelector('.h1clip')?.classList.add('go')
  io.observe(map);
  const hint=()=>{const more=gal.scrollHeight-gal.clientHeight-gal.scrollTop>40;$('lhint').classList.toggle('gone',!more)};gal.addEventListener('scroll',hint,{passive:true});setTimeout(hint,300);
 })();
+
+// offerte: formulier openen
+(()=>{const w=$('bookwrap'),open=()=>{w.classList.add('open');setTimeout(()=>w.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'center'}),250)};
+$('openbook').onclick=open;document.querySelectorAll('a[href="#offerte"]').forEach(a=>a.addEventListener('click',()=>w.classList.add('open')));
+if(location.hash==='#offerte')w.classList.add('open');window.openBook=open})();
 }</script>
 </body></html>
