@@ -197,6 +197,7 @@ section{padding:120px 24px}
 .tpanel{margin:16px auto 0;max-width:560px;text-align:center}
 .tline{margin:0 0 6px;font-size:15px;opacity:.85}
 .tlink{color:#fff;font-weight:700;font-size:15px;text-decoration:underline;text-underline-offset:4px}
+.tq{margin:30px 0 10px;font-size:14px;opacity:.75}.tq+.tabs{margin-top:0}
 </style></head><body>
 
 <header id="hd"><a class="wm" href="#">printsy.</a><nav><a href="#voorwie">Voor wie</a><a href="#ervaring">De ervaring</a><a href="#yours">Eigen editie</a><a href="#formules">Formules</a><a href="#praktisch">Praktisch</a><span class="mono" style="opacity:.8"><b>NL</b> / EN</span><a class="btn" href="#offerte">Offerte aanvragen</a></nav></header>
@@ -207,6 +208,7 @@ section{padding:120px 24px}
   <h1>Small prints.<br>Big surprises.</h1>
   <p class="sub">Wij zetten onze machine op je markt, festival of in je winkel. Jouw bezoekers draaien aan de knop en nemen een klein kunstwerk mee naar huis.</p>
   <div class="ctas"><a class="btn" href="#offerte">Offerte aanvragen →</a><a class="btn ghost" href="#contact">Plan een call</a></div>
+  <p class="tq">Waar wil je de machine zetten?</p>
   <div class="tabs" role="tablist" aria-label="Type event" id="tabs"></div>
   <div class="tpanel" id="tpanel" role="tabpanel" aria-live="polite"><p class="tline" id="tline"></p><a class="tlink" id="tlink" href="#voorwie"></a></div>
 
@@ -327,7 +329,7 @@ section{padding:120px 24px}
 <script>{
 const $=id=>document.getElementById(id);
 const TYPES=[['Markten','Markt of braderie'],['Festivals','Festival of concert'],['Winkels','Winkel of vaste plek'],['Events','Lancering of bedrijfsevent'],['Bruiloften','Huwelijk of feest']];
-$('tabs').innerHTML=TYPES.map((t,i)=>`<button role="tab" aria-selected="${i?'false':'true'}" data-i="${i}">${t[0]}</button>`).join('');
+$('tabs').innerHTML=TYPES.map((t,i)=>`<button role="tab" aria-selected="false" data-i="${i}">${t[0]}</button>`).join('');
 $('opts').innerHTML=TYPES.map((t,i)=>`<button class="opt" type="button" aria-pressed="${i?'false':'true'}" data-i="${i}">${t[0]}<small>${t[1]}</small></button>`).join('');
 const pick=i=>{document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.i==i));document.querySelectorAll('#opts .opt').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==i))};
 // ── hero-tabs: de hero past zich aan per type (CLIPS per type kan later een eigen achtergrondvideo geven) ──
@@ -337,12 +339,13 @@ const HERO=[
  {sub:'In je winkel trekt de machine nieuwe mensen binnen. Ze komen terug voor de volgende print uit de reeks.',line:'Meer passage en terugkerende klanten, wij vullen bij en wisselen edities.',link:'Bekijk de formule Vaste plek',to:'#formules'},
  {sub:'Op je lancering of bedrijfsevent komt er een machine in jullie huisstijl. Gasten draaien aan de knop en nemen jullie merk mee naar huis.',line:'Een merkactivatie die mensen fotograferen en delen.',link:'Bekijk wat een eigen editie kan',to:'#yours'},
  {sub:'Op je trouw of feest draaien gasten aan de knop voor een print met jullie namen en datum. Een cadeautje dat ze echt houden.',line:'Een eigen editie met jullie namen, als bedankje voor je gasten.',link:'Bekijk wat een eigen editie kan',to:'#yours'}];
-const heroType=i=>{const h=HERO[i];document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.i==i));
+const SUB0=document.querySelector('.hero .sub').textContent;let cur=-1;
+const heroType=i=>{if(i===cur)i=-1;cur=i;const h=i<0?{sub:SUB0,line:'',link:'',to:'#voorwie'}:HERO[i];document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.i==i));
  const sub=document.querySelector('.hero .sub'),tp=$('tpanel');sub.classList.add('fade');tp.classList.add('fade');
- setTimeout(()=>{sub.textContent=h.sub;$('tline').textContent=h.line;$('tlink').textContent=h.link+' →';$('tlink').href=h.to;sub.classList.remove('fade');tp.classList.remove('fade')},180);
- pick(i);};
+ setTimeout(()=>{sub.textContent=h.sub;$('tline').textContent=h.line;$('tlink').textContent=h.link+' →';$('tlink').href=h.to;tp.hidden=i<0;sub.classList.remove('fade');tp.classList.remove('fade')},180);
+ if(i>=0)pick(i);};
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)heroType(+b.dataset.i)});
-$('tline').textContent=HERO[0].line;$('tlink').textContent=HERO[0].link+' →';$('tlink').href=HERO[0].to;
+$('tpanel').hidden=true;
 $('opts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(b)pick(b.dataset.i)});
 let p=0;const panes=[...document.querySelectorAll('.pane')],bars=[...document.querySelectorAll('.steps i')];
 function step(n){p=n;panes.forEach((x,i)=>x.classList.toggle('on',i===n));bars.forEach((x,i)=>x.classList.toggle('on',i<=Math.min(n,2)));$('back').style.visibility=n&&n<3?'visible':'hidden';$('next').textContent=n===2?'Verstuur →':n===3?'Opnieuw':'Volgende →'}
