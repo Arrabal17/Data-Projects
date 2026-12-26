@@ -471,6 +471,22 @@ footer .wm::after{color:var(--red)}
 .qside .talk .btn{padding:9px 16px;font-size:14px}
 .qside .clist{margin-top:20px}
 @media(max-width:820px){.quote .qside{display:contents}.quote .qgrid>.book{order:2}.qside .talk{order:3;margin-top:6px}.qside .clist{order:4;margin-top:0}}
+
+/* pers: compact knipsel + foto */
+.press{text-align:left;padding-top:56px;padding-bottom:56px}
+.pc3{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center}
+.pc3 blockquote{font:400 clamp(22px,2.4vw,30px)/1.2 'Bagel Fat One';margin:0;max-width:none}
+.pc3 p{margin:10px 0 0;font-size:14px;opacity:.7}.pc3 p a{opacity:1}
+.pstack{position:relative;display:block;width:230px;height:150px;flex:none}
+.pstack>span{position:absolute;background:#fff;box-shadow:0 10px 24px rgba(0,0,0,.35);transition:transform .45s cubic-bezier(.3,1.5,.5,1)}
+.pph{left:0;top:14px;width:136px;padding:6px;transform:rotate(-8deg)}.pph img{display:block;width:100%;height:98px;object-fit:cover}
+.pclip{left:62px;top:0;width:150px;padding:12px;color:#111;font:9px/1.3 Georgia,serif;transform:rotate(4deg)}
+.pclip b{display:block;font:700 8px 'DM Sans';letter-spacing:.12em;border-bottom:1px solid #111;padding-bottom:4px;margin-bottom:6px}
+.pclip strong{display:block;font:700 12px/1.15 Georgia,serif;margin-bottom:6px}
+.pclip i{display:block;height:4px;background:#ddd;margin:3px 0}.pclip i:nth-of-type(3){width:70%}
+.pstack:hover .pph{transform:rotate(-12deg) translate(-10px,4px)}.pstack:hover .pclip{transform:rotate(1deg) translateY(-6px)}
+@media(max-width:760px){.press{padding-top:40px;padding-bottom:40px}.pc3{grid-template-columns:1fr;gap:22px}.pc3 blockquote{font-size:22px}.pstack{width:220px;margin:0 auto 0 0;order:-1}}
+@media (prefers-reduced-motion:reduce){.pstack>span{transition:none}}
 </style><script>document.documentElement.classList.add('js')</script></head><body>
 
 <header id="hd"><a class="wm" href="#">printsy.</a><button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false"><i></i><i></i></button><nav><a href="#ervaring">De ervaring</a><a href="#stad">Plekken</a><a href="#yours">Eigen editie</a><a href="#formules">Formules</a><a href="#praktisch">Praktisch</a><span class="mono" style="opacity:.8"><b>NL</b> / EN</span><a class="btn" href="#offerte">Offerte aanvragen</a></nav></header>
@@ -498,11 +514,10 @@ footer .wm::after{color:var(--red)}
   </div></div>
 </section>
 
-<section class="press" id="pers"><div class="wrap">
-  <p class="src2"><span class="wave" aria-hidden="true"></span>Gazet van Antwerpen schreef</p>
-  <blockquote>"Mysterieuze verkoopautomaat met kleine postkaartjes van de stad verplaatst zich door Antwerpen"</blockquote>
-  <p class="lead" style="margin:0 auto 22px" data-short="Zo kondigde Printsy Club zijn eerste vaste plek in Antwerpen aan. Waar precies? Nog even geheim.">Met de tocht langs het KMSKA, het M HKA, de kaaien en het Zuidpark kondigde Printsy Club zijn eerste vaste locatie in Antwerpen aan. Waar precies? Dat blijft nog even geheim.</p>
-  <a class="src" href="https://www.gva.be/regio/antwerpen/regio-antwerpen/antwerpen/mysterieuze-verkoopautomaat-met-kleine-postkaartjes-van-de-stad-verplaatst-zich-door-antwerpen/166716574.html">Lees het artikel op gva.be →</a>
+<section class="press" id="pers"><div class="wrap pc3">
+  <div class="pt"><blockquote>"Mysterieuze verkoopautomaat verplaatst zich door Antwerpen"</blockquote>
+  <p>Gazet van Antwerpen, december 2026 · <a class="src" href="https://www.gva.be/regio/antwerpen/regio-antwerpen/antwerpen/mysterieuze-verkoopautomaat-met-kleine-postkaartjes-van-de-stad-verplaatst-zich-door-antwerpen/166716574.html" target="_blank" rel="noopener">lees het artikel →</a></p></div>
+  <a class="pstack" href="https://www.gva.be/regio/antwerpen/regio-antwerpen/antwerpen/mysterieuze-verkoopautomaat-met-kleine-postkaartjes-van-de-stad-verplaatst-zich-door-antwerpen/166716574.html" target="_blank" rel="noopener" aria-label="Lees het artikel in Gazet van Antwerpen"><span class="pph"><img src="media/kmska.jpg" alt="" loading="lazy"></span><span class="pclip"><b>GAZET VAN ANTWERPEN</b><strong>Mysterieuze verkoopautomaat met kleine postkaartjes</strong><i></i><i></i><i></i></span></a>
 </div></section>
 <section id="stad">
   <div class="wrap">
