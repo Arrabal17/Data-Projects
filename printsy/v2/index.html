@@ -354,6 +354,10 @@ h2.big::after{content:'';display:block;width:64px;height:9px;margin-top:14px;bac
 footer .wm::after{color:var(--red)}
 ::selection{background:var(--red);color:#fff}
 @media(min-width:761px){.hero video.bg{filter:blur(6px) brightness(.8)}}
+
+.shake{animation:shake .42s cubic-bezier(.36,.07,.19,.97)}
+@keyframes shake{10%,90%{transform:translateX(-1px) rotate(-.4deg)}20%,80%{transform:translateX(2px) rotate(.6deg)}30%,50%,70%{transform:translateX(-3px) rotate(-.8deg)}40%,60%{transform:translateX(3px) rotate(.8deg)}}
+@media (prefers-reduced-motion:reduce){.shake{animation:none}}
 </style></head><body>
 
 <header id="hd"><a class="wm" href="#">printsy.</a><button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false"><i></i><i></i></button><nav><a href="#voorwie">Voor wie</a><a href="#ervaring">De ervaring</a><a href="#yours">Eigen editie</a><a href="#formules">Formules</a><a href="#praktisch">Praktisch</a><span class="mono" style="opacity:.8"><b>NL</b> / EN</span><a class="btn" href="#offerte">Offerte aanvragen</a></nav></header>
@@ -585,5 +589,12 @@ document.querySelectorAll('.tile .curl').forEach(c=>c.style.cssText='');
 // ── achtergrondvideo: opnieuw proberen af te spelen als de browser het eerst tegenhield ──
 (()=>{const v=$('bgv');if(!v)return;v.muted=true;const go=()=>{if(v.paused)v.play().catch(()=>{})};go();
  ['touchstart','pointerdown','scroll','visibilitychange'].forEach(ev=>addEventListener(ev,go,{passive:true}))})();
+
+// ── 6 · schudden: snel over de machine of het logo bewegen laat ze even wiebelen ──
+(()=>{const T='.wm,.tile,.panels figure,.story .film';let lx=0,ly=0,lt=0;
+ addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const now=performance.now(),dt=now-lt||16,v=Math.hypot(e.clientX-lx,e.clientY-ly)/dt;lx=e.clientX;ly=e.clientY;lt=now;
+  if(v<2.2)return;const el=e.target.closest&&e.target.closest(T);if(!el||el._sh)return;el._sh=1;el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake');
+  setTimeout(()=>{el.classList.remove('shake');el._sh=0},900)},{passive:true});
+ document.querySelectorAll('.wm').forEach(w=>w.addEventListener('touchstart',()=>{w.classList.remove('shake');void w.offsetWidth;w.classList.add('shake');setTimeout(()=>w.classList.remove('shake'),450)},{passive:true}));})();
 }</script>
 </body></html>

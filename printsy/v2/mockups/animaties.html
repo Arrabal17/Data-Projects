@@ -29,7 +29,23 @@ h1{font-family:'Bagel Fat One';font-weight:400;font-size:34px;margin:0}.n{opacit
 .row{display:flex;gap:40px;flex-wrap:wrap;justify-content:center;margin-top:10px}
 .lbl{font-size:13px;opacity:.6;margin-top:6px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.slotdemo{position:relative;width:min(760px,100%);height:260px;margin:0 auto;background:radial-gradient(circle at 50% 40%,#5a2a33,#2B0F16);border-radius:22px;overflow:hidden}
+.slot{position:absolute;left:50%;top:205px;width:0;height:6px;margin-left:0;border-radius:3px;background:#120508;box-shadow:inset 0 2px 3px rgba(0,0,0,.8),0 1px 0 rgba(255,255,255,.12)}
+.clip{position:absolute;left:0;right:0;top:0;height:208px;overflow:hidden}
+.ttl{position:absolute;left:0;right:0;bottom:0;font-family:'Bagel Fat One';font-size:58px;line-height:.98;text-align:center;color:#fff;transform:translateY(105%)}
+.slotdemo.go .slot{animation:slotOpen .35s ease forwards}
+.slotdemo.go .ttl{animation:feed 1.1s .35s steps(1) forwards, feedSmooth 1.1s .35s cubic-bezier(.3,.6,.4,1) forwards}
+@keyframes slotOpen{to{width:420px;margin-left:-210px}}
+@keyframes feedSmooth{0%{transform:translateY(105%)}18%{transform:translateY(80%)}24%{transform:translateY(82%)}48%{transform:translateY(45%)}54%{transform:translateY(47%)}80%{transform:translateY(8%)}86%{transform:translateY(10%)}100%{transform:translateY(0)}}
+@keyframes feed{}
+.slotdemo.go .slot.done{animation:slotOpen .35s ease forwards,slotFade .5s 1.6s forwards}
+@keyframes slotFade{to{opacity:0}}
+.replay{border:1px solid rgba(255,255,255,.4);background:none;color:#fff;border-radius:999px;padding:8px 16px;font:500 14px 'DM Sans';cursor:pointer}
 </style></head><body>
+<section><h1>1 · De titel komt uit een gleuf</h1><p class="n">Eerst opent een dunne donkere gleuf. Daarna schuift de titel er in drie kleine schokjes uit, zoals een print uit de machine. Daarna verdwijnt de gleuf.</p>
+<div class="slotdemo" id="sd"><div class="clip"><div class="ttl">Small prints.<br>Big surprises.</div></div><div class="slot done"></div></div>
+<button class="replay" id="replay" type="button">↻ Nog eens afspelen</button></section>
 <section><h1>4 · Knoppen die draaien</h1><p class="n">Variant A: het witte bolletje glijdt naar de gekozen knop en "veert" een beetje na, met een klein draai-effect in het midden, zoals de knop van de machine.</p>
 <div class="tabs" id="t1"><span class="pill" id="pill"><i></i></span><button>Markten</button><button>Festivals</button><button>Winkels</button><button>Events</button><button>Bruiloften</button></div></section>
 <section class="alt" style="padding-top:20px"><p class="n">Variant B: de gekozen knop zelf draait even, zoals je een draaiknop omdraait, en blijft licht scheef staan.</p>
@@ -37,6 +53,8 @@ h1{font-family:'Bagel Fat One';font-weight:400;font-size:34px;margin:0}.n{opacit
 <section class="cream"><h1 style="color:var(--red)">9 · Sterretje bij "Meest gekozen"</h1><p class="n">Een klein sterretje dat traag ronddraait. Ga je over de kaart, dan draait het sneller.</p>
 <div class="row"><div class="plan"><span class="pop"><svg class="star" viewBox="0 0 24 24" fill="#fff"><path d="M12 0l2.6 8.4L24 12l-9.4 3.6L12 24l-2.6-8.4L0 12l9.4-3.6z"/></svg>Meest gekozen</span><h3>Weekend</h3><p class="amt">vanaf €600</p></div></div></section>
 <script>
+const sd=document.getElementById('sd');const play=()=>{sd.classList.remove('go');void sd.offsetWidth;sd.classList.add('go')};setTimeout(play,300);document.getElementById('replay').onclick=play;
+
 const t1=document.getElementById('t1'),pill=document.getElementById('pill');
 t1.onclick=e=>{const b=e.target.closest('button');if(!b)return;const on=b.getAttribute('aria-selected')==='true';t1.querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected','false'));
  if(on){pill.classList.remove('on');return}b.setAttribute('aria-selected','true');pill.style.left=b.offsetLeft+'px';pill.style.width=b.offsetWidth+'px';pill.classList.add('on');pill.classList.remove('spin');void pill.offsetWidth;pill.classList.add('spin')};
