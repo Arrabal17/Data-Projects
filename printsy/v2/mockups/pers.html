@@ -31,6 +31,25 @@ a{color:inherit}
 .d .tag{display:inline-flex;gap:8px;align-items:center;margin:18px 0 0;font-size:14px;opacity:.85}
 .d .tag::before{content:'';width:18px;height:2px;background:#E0164F}
 .d p{opacity:.75;max-width:620px}
+
+/* C-varianten */
+.cv{max-width:1100px;margin:0 auto;padding:34px 40px}
+.c2{display:flex;align-items:center;justify-content:center;gap:28px}
+.c2 .clip{transform:rotate(2deg);position:relative}.c2 .clip::before{content:'';position:absolute;top:-9px;left:50%;width:54px;height:18px;margin-left:-27px;background:rgba(255,238,200,.75);transform:rotate(-4deg)}
+.c2 .t{font:400 20px/1.25 'Bagel Fat One';max-width:520px}.c2 .t a{display:block;font:14px 'DM Sans';margin-top:8px;text-decoration-color:#E0164F}
+.c3{display:grid;grid-template-columns:1fr auto;gap:30px;align-items:center}
+.c3 .t{font:400 26px/1.2 'Bagel Fat One'}.c3 .t small{display:block;font:13px 'DM Sans';opacity:.65;margin-top:8px}
+.stack{position:relative;width:220px;height:150px}
+.stack .clip{position:absolute;width:140px}.stack .clip:nth-child(1){left:0;top:10px;transform:rotate(-8deg);opacity:.55}.stack .clip:nth-child(2){left:40px;top:0;transform:rotate(4deg)}
+.stack .clip.ph{padding:6px;background:#fff}.stack .clip.ph img{display:block;width:100%;height:96px;object-fit:cover}
+.c4{display:flex;align-items:center;gap:24px;justify-content:center}
+.pol{background:#fff;padding:8px 8px 26px;transform:rotate(-4deg);box-shadow:0 10px 24px rgba(0,0,0,.35);position:relative;width:130px}
+.pol img{display:block;width:100%;height:110px;object-fit:cover}
+.pol::after{content:'GVA';position:absolute;right:-14px;top:-14px;width:44px;height:44px;border-radius:50%;background:#E0164F;color:#fff;font:700 11px 'DM Sans';display:grid;place-items:center;transform:rotate(12deg);border:2px dashed rgba(255,255,255,.7)}
+.c4 .t{font:400 22px/1.25 'Bagel Fat One';max-width:560px}.c4 .t small{display:block;font:13px 'DM Sans';opacity:.65;margin-top:6px}
+.c5{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center;background:#F7F1E8;color:#2A1A20;border-radius:22px;padding:22px 28px;max-width:900px;margin:0 auto}
+.c5 .clip{box-shadow:0 6px 16px rgba(0,0,0,.18)}
+.c5 .t{font:400 22px/1.25 'Bagel Fat One';color:#B10439}.c5 .t small{display:block;font:13px 'DM Sans';color:#5E4C53;margin-top:6px}.c5 a{color:#2A1A20}
 </style></head><body>
 <div class="lab">A · ÉÉN REGEL ONDER DE HERO (±70px)</div>
 <div class="dark"><div class="a"><span class="src">Gazet van Antwerpen</span><q>Mysterieuze verkoopautomaat verplaatst zich door Antwerpen</q><a href="#">Lees het artikel →</a></div></div>
@@ -43,6 +62,18 @@ a{color:inherit}
 <div class="dark"><div class="c"><div class="clip"><b>GAZET VAN ANTWERPEN</b><strong>Mysterieuze verkoopautomaat met kleine postkaartjes</strong><i></i><i></i><i></i></div>
 <div class="t">"Mysterieuze verkoopautomaat verplaatst zich door Antwerpen"<small>Gazet van Antwerpen, december 2026</small></div><a href="#">Lees het artikel →</a></div></div>
 
+
+<div class="lab">C2 · KNIPSEL MET TAPE, GECENTREERD</div>
+<div class="dark"><div class="cv c2"><div class="clip"><b>GAZET VAN ANTWERPEN</b><strong>Mysterieuze verkoopautomaat met kleine postkaartjes</strong><i></i><i></i><i></i></div><div class="t">"Mysterieuze verkoopautomaat verplaatst zich door Antwerpen"<a href="#">Gazet van Antwerpen · lees het artikel →</a></div></div></div>
+
+<div class="lab">C3 · STAPELTJE: KNIPSEL + FOTO VAN DE MACHINE</div>
+<div class="dark"><div class="cv c3"><div class="t">"Mysterieuze verkoopautomaat verplaatst zich door Antwerpen"<small>Gazet van Antwerpen, december 2026 · <a href="#">lees het artikel →</a></small></div><div class="stack"><div class="clip ph"><img src="../media/kmska.jpg" alt=""></div><div class="clip"><b>GAZET VAN ANTWERPEN</b><strong>Mysterieuze verkoopautomaat met kleine postkaartjes</strong><i></i><i></i><i></i></div></div></div></div>
+
+<div class="lab">C4 · POLAROID VAN DE MACHINE MET "GVA"-STEMPEL</div>
+<div class="dark"><div class="cv c4"><div class="pol"><img src="../media/kmska.jpg" alt=""></div><div class="t">"Mysterieuze verkoopautomaat verplaatst zich door Antwerpen"<small>Gazet van Antwerpen, december 2026 · <a href="#">lees het artikel →</a></small></div></div></div>
+
+<div class="lab">C5 · LICHT KAARTJE OP DONKER (valt meer op)</div>
+<div class="dark" style="padding:30px 40px"><div class="c5"><div class="clip"><b>GAZET VAN ANTWERPEN</b><strong>Mysterieuze verkoopautomaat met kleine postkaartjes</strong><i></i><i></i><i></i></div><div class="t">"Mysterieuze verkoopautomaat verplaatst zich door Antwerpen"<small>Gazet van Antwerpen, december 2026 · <a href="#">lees het artikel →</a></small></div></div></div>
 <div class="lab">D · VERWERKT IN DE KAARTSECTIE (geen extra ruimte)</div>
 <div class="dark"><div class="d"><h2>Gemaakt om <em>gevonden</em> te worden.</h2><span class="tag">Opgemerkt door Gazet van Antwerpen · <a href="#">lees het artikel</a></span><p>Van het KMSKA en de kaaien in Antwerpen tot markten, winkels en events: hier stond de machine al.</p></div></div>
 <p style="font:12px 'Space Mono';opacity:.5;padding:20px 40px">Het knipsel in C is een gestileerde nabootsing, geen echte krantenpagina.</p>
