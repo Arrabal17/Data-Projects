@@ -2,7 +2,7 @@
 <html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>printsy. Small prints. Big surprises.</title>
 <meta name="claude:search" content="Filmische homepage voor een mini print vending machine die door Antwerpen trekt en op markten, festivals en in winkels staat. Een vervaagde video vult het scherm, met een gecentreerde titel en een venster dat tijdens het scrollen opschuift met echte beelden en een offerte-aanvraag in stappen. Daaronder foto's van de machine in de stad, eigen edities en een offerteformulier.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=DM+Sans:wght@400;500;700&family=Gochi+Hand&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=DM+Sans:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{--red:#B10439;--blue:#ACCBF9;--wine:#2B0F16;--wine2:#3A1620;--cream:#F7F1E8;--ink:#2A1A20}
 *{box-sizing:border-box;min-width:0}
@@ -22,7 +22,7 @@ header.solid{background:rgba(43,15,22,.82);backdrop-filter:blur(12px)}
 header nav{display:flex;gap:22px;align-items:center;font-size:14px}
 header nav a{text-decoration:none;opacity:.9}
 header .btn{min-height:38px;padding:0 16px;font-size:13px}
-@media(max-width:760px){header nav a:not(.btn){display:none}}
+@media(max-width:760px){header nav a:not(.btn),header nav span{display:none}}
 
 /* hero */
 .hero{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;text-align:center;padding:150px 20px 0}
@@ -136,9 +136,30 @@ footer{padding:40px 28px;display:flex;flex-wrap:wrap;justify-content:space-betwe
 @media(max-width:820px){.cgrid{grid-template-columns:1fr}}
 .mcta{display:none}
 @media(max-width:760px){.mcta{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:60;justify-content:center;box-shadow:0 10px 30px rgba(0,0,0,.35)}body{padding-bottom:70px}}
+
+/* clean-up pass */
+.eyebrow{font:500 14px 'DM Sans';letter-spacing:0;text-transform:none;opacity:.8}
+.tile .ui{background:none;box-shadow:none;color:#fff;padding:0;left:20px;bottom:18px}
+.tile .ui small{color:rgba(255,255,255,.8)}
+.tile::after{content:'';position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(transparent,rgba(0,0,0,.45));pointer-events:none}
+.tile .ui{z-index:1}
+.who{background:var(--cream);color:var(--ink)}.who h2.big{color:var(--red)}
+.who3>div{background:#fff;border:0;box-shadow:0 1px 0 #E8DCD3}
+.who3 h3{margin-top:0}
+.who .sub2{color:var(--ink)}
+.flow{border-top-color:#E3D6CF}.flow b{color:var(--red)}
+.how{padding-top:0}
+.yours{background:var(--cream)}
+.ylist{font:16px 'DM Sans';color:var(--ink)}.ylist li::before{content:none}
+.panels figure{background:none;box-shadow:none;padding:0}.panels img{border-radius:8px;box-shadow:0 10px 24px rgba(42,26,32,.12)}
+.panels figcaption{font:500 14px 'DM Sans';color:#6E5C63;padding:10px 0 0;text-align:left}
+.src2{opacity:.7;margin:0}
+.clist .mono{font:500 13px 'DM Sans';letter-spacing:0;text-transform:none}
+.done{font-size:22px;font-weight:700}
+section{padding:120px 24px}
 </style></head><body>
 
-<header id="hd"><a class="wm" href="#">printsy.</a><nav><a href="#voorwie">Voor wie</a><a href="#werkt">Zo werkt het</a><a href="#yours">Eigen editie</a><a href="#pers">Pers</a><span class="mono" style="opacity:.8"><b>NL</b> / EN</span><a class="btn" href="#offerte">Offerte aanvragen</a></nav></header>
+<header id="hd"><a class="wm" href="#">printsy.</a><nav><a href="#voorwie">Voor wie</a><a href="#werkt">De ervaring</a><a href="#yours">Eigen editie</a><a href="#pers">Pers</a><span class="mono" style="opacity:.8"><b>NL</b> / EN</span><a class="btn" href="#offerte">Offerte aanvragen</a></nav></header>
 
 <section class="hero" id="top" style="padding-bottom:0">
   <video class="bg" src="media/antwerp-loop.mp4" poster="media/poster.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
@@ -146,12 +167,11 @@ footer{padding:40px 28px;display:flex;flex-wrap:wrap;justify-content:space-betwe
   <h1>Small prints.<br>Big surprises.</h1>
   <p class="sub">Wij zetten onze machine op je markt, festival of in je winkel. Jouw bezoekers draaien aan de knop en nemen een klein kunstwerk mee naar huis.</p>
   <div class="ctas"><a class="btn" href="#offerte">Offerte aanvragen →</a><a class="btn ghost" href="#contact">Plan een call</a></div>
-  <div class="tabs" role="tablist" aria-label="Type event" id="tabs"></div>
 
   <div class="stage" id="offerte"><div class="win" id="win">
-    <div class="bar"><span class="wm">printsy.</span><span class="mono">offerte in 3 stappen</span><span>@printsy.club</span></div>
+    <div class="bar"><span class="wm">printsy.</span><span style="opacity:.75">Offerte aanvragen · 3 stappen</span></div>
     <div class="body">
-      <div class="film"><video src="media/antwerp-loop.mp4" poster="media/kmska.jpg" autoplay muted loop playsinline aria-label="De Printsy-machine op straat in Antwerpen"></video><span class="tag hand" style="font-size:18px">echt gespot in Antwerpen ✳</span></div>
+      <div class="film"><video src="media/antwerp-loop.mp4" poster="media/kmska.jpg" autoplay muted loop playsinline aria-label="De Printsy-machine op straat in Antwerpen"></video></div>
       <div class="book" id="book">
         <div class="steps"><i class="on"></i><i></i><i></i></div>
         <div class="pane on" data-p="0"><h2>Waar zet je de machine?</h2><div class="opts" id="opts"></div></div>
@@ -162,7 +182,7 @@ footer{padding:40px 28px;display:flex;flex-wrap:wrap;justify-content:space-betwe
         <div class="pane" data-p="2"><h2>Hoe bereiken we je?</h2>
           <label>Naam en bedrijf<input id="bname" autocomplete="organization"></label>
           <label>E-mail<input type="email" id="bmail" autocomplete="email"></label></div>
-        <div class="pane" data-p="3"><p class="hand done">Bedankt! Dit is een voorbeeld: er is nog niets verzonden.</p><p>Op de echte site komt je aanvraag hier bij ons binnen.</p></div>
+        <div class="pane" data-p="3"><p class="done">Bedankt! Dit is een voorbeeld: er is nog niets verzonden.</p><p>Op de echte site komt je aanvraag hier bij ons binnen.</p></div>
         <div class="nav"><button class="back" id="back" type="button">← Terug</button><button class="btn red" id="next" type="button">Volgende →</button></div>
       </div>
     </div>
@@ -171,29 +191,27 @@ footer{padding:40px 28px;display:flex;flex-wrap:wrap;justify-content:space-betwe
 
 <section id="stad">
   <div class="wrap">
-    <p class="mono" style="opacity:.7">Gespot in de stad</p>
     <h2 class="big">Gemaakt om gevonden te worden.</h2>
     <p class="lead">Van het KMSKA, langs het M HKA en de kaaien, naar het Zuidpark: onze rode automaat trok door Antwerpen, met kleine prints van de stad erin. Mensen bleven staan, draaiden aan de knop en deelden wat eruit kwam.</p>
     <div class="tiles">
       <div class="tile t1 reveal"><img src="media/kmska.jpg" alt="De machine voor het KMSKA" loading="lazy"><div class="ui"><b>Voor het KMSKA</b><small>Antwerpen</small></div></div>
       <div class="tile t2 reveal"><img src="media/handprints.jpg" alt="Twee mini prints in een hand: een rode fiets en een rood gebouw" loading="lazy"><div class="ui"><b>€2 = 1 mystery print</b><small>Collect all 8 designs</small></div></div>
-      <div class="tile t3 reveal"><img src="media/park.jpg" alt="De machine in het Zuidpark" loading="lazy"><div class="ui"><b>Zuidpark</b><small>Antwerpen</small></div></div>
-      <div class="tile t4 reveal"><img src="media/wagen.jpg" alt="De machine wordt op een bolderkar langs het M HKA gebracht" loading="lazy"><div class="ui"><b>Langs het M HKA</b><small>Op weg naar de volgende plek</small></div></div>
-      <div class="tile t5 reveal"><img src="media/schelde.jpg" alt="De machine op de kaaien aan de Schelde" loading="lazy"><div class="ui"><b>Op de kaaien</b><small>Aan de Schelde</small></div></div>
+      <div class="tile t3 reveal"><img src="media/park.jpg" alt="De machine in het Zuidpark" loading="lazy"></div>
+      <div class="tile t4 reveal"><img src="media/wagen.jpg" alt="De machine wordt op een bolderkar langs het M HKA gebracht" loading="lazy"></div>
+      <div class="tile t5 reveal"><img src="media/schelde.jpg" alt="De machine op de kaaien aan de Schelde" loading="lazy"></div>
     </div>
   </div>
 </section>
 
 
 <section class="who" id="voorwie"><div class="wrap">
-  <p class="mono" style="opacity:.7">Voor wie</p>
   <h2 class="big">Een machine die mensen doet stoppen.</h2>
   <div class="who3">
-    <div class="reveal"><span class="ic">✳</span><h3>Markten &amp; festivals</h3><p>Een plek waar bezoekers samenkomen, even blijven staan en iets meenemen naar huis. Goed voor sfeer en voor foto's op sociale media.</p></div>
-    <div class="reveal"><span class="ic">✳</span><h3>Winkels &amp; vaste plekken</h3><p>Een reden om binnen te lopen, en om terug te komen voor de volgende print van de reeks.</p></div>
-    <div class="reveal"><span class="ic">✳</span><h3>Merken &amp; events</h3><p>Lanceringen, openingen, bedrijfsfeesten en bruiloften, met een eigen editie in jouw stijl.</p></div>
+    <div class="reveal"><h3>Markten &amp; festivals</h3><p>Een plek waar bezoekers samenkomen, even blijven staan en iets meenemen naar huis. Goed voor sfeer en voor foto's op sociale media.</p></div>
+    <div class="reveal"><h3>Winkels &amp; vaste plekken</h3><p>Een reden om binnen te lopen, en om terug te komen voor de volgende print van de reeks.</p></div>
+    <div class="reveal"><h3>Merken &amp; events</h3><p>Lanceringen, openingen, bedrijfsfeesten en bruiloften, met een eigen editie in jouw stijl.</p></div>
   </div>
-  <h3 class="sub2">Zo verloopt het</h3>
+  <h3 class="sub2">Zo verloopt een boeking</h3>
   <ol class="flow">
     <li><b>1</b><span>Je vraagt een offerte aan of plant een call.</span></li>
     <li><b>2</b><span>We kiezen samen een editie, of ontwerpen een eigen editie.</span></li>
@@ -203,7 +221,7 @@ footer{padding:40px 28px;display:flex;flex-wrap:wrap;justify-content:space-betwe
 </div></section>
 <section class="how" id="werkt">
   <div class="wrap">
-    <h2 class="big">Eén munt. Eén draai. Iets om te houden.</h2>
+    <h2 class="big">De ervaring voor je bezoekers.</h2><p class="lead">Eén munt, één draai, iets om te houden.</p>
     <div class="cards">
       <div class="card reveal"><div class="ph"><img src="media/draai.jpg" alt="Iemand draait aan de knop van de machine" loading="lazy"><span class="no">1</span></div><h3>Draai aan de knop</h3><p>Munt erin en draaien. Het ritueel zelf is al de helft van de pret.</p></div>
       <div class="card reveal"><div class="ph"><img src="media/kaartje.jpg" alt="Een kaartje komt uit de machine" loading="lazy"><span class="no">2</span></div><h3>Je print komt eruit</h3><p>Verpakt, zodat niemand weet welke van de reeks hij krijgt.</p></div>
@@ -224,10 +242,9 @@ footer{padding:40px 28px;display:flex;flex-wrap:wrap;justify-content:space-betwe
     </div>
   </div>
 </section>
-<section class="excuse"><div class="wrap"><h3>Any excuse for a little surprise.</h3><ul class="occ"><li>weddings</li><li>brand launches</li><li>store openings</li><li>corporate events</li><li>pop-ups</li><li>festivals</li></ul></div></section>
 
 <section class="press" id="pers"><div class="wrap">
-  <p class="mono" style="opacity:.7">In de pers · Gazet van Antwerpen</p>
+  <p class="src2">Gazet van Antwerpen schreef</p>
   <blockquote>"Mysterieuze verkoopautomaat met kleine postkaartjes van de stad verplaatst zich door Antwerpen"</blockquote>
   <p class="lead" style="margin:0 auto 22px">Met de tocht langs het KMSKA, het M HKA, de kaaien en het Zuidpark kondigde Printsy Club zijn eerste vaste locatie in Antwerpen aan. Waar precies? Dat blijft nog even geheim.</p>
   <a class="src" href="https://www.gva.be/regio/antwerpen/regio-antwerpen/antwerpen/mysterieuze-verkoopautomaat-met-kleine-postkaartjes-van-de-stad-verplaatst-zich-door-antwerpen/166716574.html">Lees het artikel op gva.be →</a>
@@ -241,15 +258,13 @@ footer{padding:40px 28px;display:flex;flex-wrap:wrap;justify-content:space-betwe
 </div></section>
 
 <a class="btn red mcta" href="#offerte">Offerte aanvragen →</a>
-<footer><span class="wm">printsy.</span><span class="mono" style="opacity:.75">One turn · One surprise · Something to keep</span><a href="https://www.instagram.com/printsy.club/" class="hand" style="font-size:22px">@printsy.club</a></footer>
+<footer><span class="wm">printsy.</span><span style="opacity:.7">One turn. One surprise. Something to keep.</span><a href="https://www.instagram.com/printsy.club/">@printsy.club</a></footer>
 
 <script>{
 const $=id=>document.getElementById(id);
 const TYPES=[['Markten','Markt of braderie'],['Festivals','Festival of concert'],['Winkels','Winkel of vaste plek'],['Events','Lancering of bedrijfsevent'],['Bruiloften','Huwelijk of feest']];
-$('tabs').innerHTML=TYPES.map((t,i)=>`<button role="tab" aria-selected="${i?'false':'true'}" data-i="${i}">${t[0]}</button>`).join('');
 $('opts').innerHTML=TYPES.map((t,i)=>`<button class="opt" type="button" aria-pressed="${i?'false':'true'}" data-i="${i}">${t[0]}<small>${t[1]}</small></button>`).join('');
-const pick=i=>{document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.i==i));document.querySelectorAll('#opts .opt').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==i))};
-$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){pick(b.dataset.i);step(0);$('win').scrollIntoView({behavior:'smooth',block:'center'})}});
+const pick=i=>{document.querySelectorAll('#opts .opt').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==i))};
 $('opts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(b)pick(b.dataset.i)});
 let p=0;const panes=[...document.querySelectorAll('.pane')],bars=[...document.querySelectorAll('.steps i')];
 function step(n){p=n;panes.forEach((x,i)=>x.classList.toggle('on',i===n));bars.forEach((x,i)=>x.classList.toggle('on',i<=Math.min(n,2)));$('back').style.visibility=n&&n<3?'visible':'hidden';$('next').textContent=n===2?'Verstuur →':n===3?'Opnieuw':'Volgende →'}
