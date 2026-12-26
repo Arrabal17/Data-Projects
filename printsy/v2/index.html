@@ -496,12 +496,44 @@ footer .wm::after{color:var(--red)}
 .sc h3{margin:0 0 6px;font-size:21px}.sc h3::before{display:none}.sc p{margin:0 0 16px;color:#5E4C53}
 .sc ul{list-style:none;padding:0;margin:0 0 22px;width:100%;font-size:15px}.sc li{padding:8px 0;border-top:1px solid #f0e6df}.sc li::before{content:'✓';color:var(--red);margin-right:9px}
 .sc .btn{margin-top:auto}
-.bookwrap{display:none;margin-top:22px}.bookwrap>.book{max-width:760px;margin:0 auto}
-.bookwrap.open{display:block;animation:bkin .5s cubic-bezier(.3,1.3,.5,1)}
 @keyframes bkin{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
 .cline{display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:center;margin:28px 0 0;font-size:14px;color:#5E4C53}.cline b{color:var(--ink);font-weight:500}.cline a{color:var(--ink)}
 .quote .fine{text-align:center;font-size:12px;color:#8a7880;margin:10px 0 0}
 @media(max-width:760px){.start2{grid-template-columns:1fr;gap:12px;margin-top:24px}.sc{padding:20px}.sc ul{margin-bottom:16px}.sc li{padding:6px 0;font-size:14px}.cline{justify-content:flex-start;flex-direction:column;gap:4px}.quote .fine{text-align:left}}
+
+/* offerte in de kaart: print schuift eruit */
+#qcard{position:relative;overflow:hidden;display:grid;padding:0;min-height:440px}
+#qcard>.sheet{grid-area:1/1;padding:28px 28px 30px;display:flex;flex-direction:column;align-items:flex-start;visibility:hidden}
+#qcard>.sheet.on{visibility:visible}
+#qcard>#qform{align-items:stretch}
+#qcard .book{background:none;box-shadow:none;padding:0;min-height:0;border-radius:0;flex:1;max-width:none;margin:0;width:100%}
+#qcard .btn#openbook{margin-top:auto}
+.sheet.out{visibility:visible;animation:printout .65s cubic-bezier(.5,0,.75,0) forwards}
+.sheet.in{animation:printin .55s cubic-bezier(.2,1.25,.4,1) both}
+.pane.on{animation:printin .5s cubic-bezier(.2,1.25,.4,1) both}
+@keyframes printout{0%{transform:none}12%{transform:translateY(-6px)}100%{transform:translateY(105%) rotate(2deg);opacity:.9}}
+@keyframes printin{from{transform:translateY(-24px);opacity:0}to{transform:none;opacity:1}}
+.feedknob{position:absolute;right:16px;bottom:16px;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#d9dde2 60%,#aeb5bd);box-shadow:0 3px 8px rgba(0,0,0,.18),inset 0 -2px 3px rgba(0,0,0,.12);z-index:3;pointer-events:none}
+.feedknob i{position:absolute;left:50%;top:5px;bottom:5px;width:6px;margin-left:-3px;border-radius:3px;background:linear-gradient(#c3c9cf,#9aa2aa)}
+.feedknob.spin{animation:knob .65s cubic-bezier(.4,1.6,.5,1)}
+@keyframes knob{to{transform:rotate(180deg)}}
+#qcard .nav{padding-right:46px}
+@media(max-width:760px){#qcard{min-height:0}#qcard>.sheet{padding:20px 20px 24px}}
+@media (prefers-reduced-motion:reduce){.sheet.out,.sheet.in,.pane.on,.feedknob.spin{animation:none!important}}
+
+/* any excuse: één zin, woord komt uit de gleuf */
+.excuse{padding-top:90px!important;padding-bottom:90px!important;text-align:center}
+.exl{font:400 clamp(30px,5.2vw,68px)/1.15 'Bagel Fat One';color:var(--ink);margin:0}
+.slotw{position:relative;display:inline-block;padding-bottom:12px;vertical-align:top;overflow:hidden;text-align:left;white-space:nowrap;transition:width .35s cubic-bezier(.3,1.2,.5,1)}
+.sw{display:inline-block;color:var(--red);transform-origin:top}
+.sgap{position:absolute;left:0;right:0;bottom:2px;height:7px;border-radius:4px;background:#2B0F16;box-shadow:inset 0 2px 3px rgba(0,0,0,.5)}
+.sw.gone{animation:swout .38s cubic-bezier(.5,0,.75,0) forwards}
+.sw.feed{animation:swin .9s steps(1,end) both}
+@keyframes swout{to{transform:translateY(110%);opacity:0}}
+@keyframes swin{0%{clip-path:inset(0 0 100% 0);transform:translateY(-6px)}
+ 1%{clip-path:inset(0 0 66% 0);transform:translateY(-4px)}34%{clip-path:inset(0 0 33% 0);transform:translateY(-2px)}67%,100%{clip-path:inset(0 0 0 0);transform:none}}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(max-width:760px){.excuse{padding-top:56px!important;padding-bottom:56px!important}.exl{font-size:32px}}
 </style><script>document.documentElement.classList.add('js')</script></head><body>
 
 <header id="hd"><a class="wm" href="#">printsy.</a><button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false"><i></i><i></i></button><nav><a href="#ervaring">De ervaring</a><a href="#stad">Plekken</a><a href="#yours">Eigen editie</a><a href="#formules">Formules</a><a href="#praktisch">Praktisch</a><span class="mono" style="opacity:.8"><b>NL</b> / EN</span><a class="btn" href="#offerte">Offerte aanvragen</a></nav></header>
@@ -556,7 +588,10 @@ footer .wm::after{color:var(--red)}
     </div>
   </div>
 </section>
-<section class="excuse"><div class="wrap"><h3>Any excuse for a little surprise.<span class="rot" id="rot" aria-hidden="true">weddings</span></h3><ul class="occ"><li>weddings</li><li>brand launches</li><li>store openings</li><li>corporate events</li><li>pop-ups</li><li>festivals</li></ul></div></section>
+<section class="excuse"><div class="wrap">
+  <h2 class="exl">Any excuse for a little <span class="slotw"><span class="sw" id="sw">wedding</span><span class="sgap" aria-hidden="true"></span></span>.</h2>
+  <p class="sr-only">Voor bruiloften, merklanceringen, winkelopeningen, festivals, pop-ups, bedrijfsfeesten en verjaardagen.</p>
+</div></section>
 <section class="yours" id="yours">
   <div class="wrap ygrid">
     <div><h2 class="big">Make it yours.</h2><p data-short="Een eigen editie, van voorpaneel tot print.">Voor events en merken maken we een eigen editie, van het voorpaneel tot wat eruit komt.</p>
@@ -592,10 +627,7 @@ footer .wm::after{color:var(--red)}
 <section class="quote" id="offerte"><div class="wrap">
   <h2 class="big">Hoe wil je starten?</h2>
   <div class="start2">
-    <div class="sc main"><span class="tag">Meest gekozen</span><h3>Offerte aanvragen</h3><p>Drie korte vragen, je krijgt een voorstel op maat.</p><ul><li>Klaar in 1 minuut</li><li>Antwoord binnen twee werkdagen</li><li>Vrijblijvend</li></ul><button class="btn red" type="button" id="openbook">Start de aanvraag →</button></div>
-    <div class="sc" id="contact"><span class="tag">15 minuten</span><h3>Plan een call</h3><p>Nog geen idee wat je nodig hebt? We denken graag mee.</p><ul><li>Kies zelf een moment</li><li>Ideaal voor een eigen editie</li><li>Telefoon of video</li></ul><a class="btn ghost dark" href="#contact" id="callbtn">Kies een moment</a></div>
-  </div>
-  <div class="bookwrap" id="bookwrap"><div class="book" id="book">
+    <div class="sc main" id="qcard"><div class="sheet on" id="qintro"><span class="tag">Meest gekozen</span><h3>Offerte aanvragen</h3><p>Drie korte vragen, je krijgt een voorstel op maat.</p><ul><li>Klaar in 1 minuut</li><li>Antwoord binnen twee werkdagen</li><li>Vrijblijvend</li></ul><button class="btn red" type="button" id="openbook">Start de aanvraag →</button></div><div class="sheet" id="qform"><div class="book" id="book">
         <div class="steps"><i class="on"></i><i></i><i></i></div>
         <div class="pane on" data-p="0"><h2>Waar zet je de machine?</h2><div class="opts" id="opts"></div></div>
         <div class="pane" data-p="1"><h2>Wanneer?</h2>
@@ -607,7 +639,10 @@ footer .wm::after{color:var(--red)}
           <label>E-mail<input type="email" id="bmail" autocomplete="email"></label></div>
         <div class="pane" data-p="3"><p class="done">Bedankt! Dit is een voorbeeld: er is nog niets verzonden.</p><p>Op de echte site komt je aanvraag hier bij ons binnen.</p></div>
         <div class="nav"><button class="back" id="back" type="button">← Terug</button><button class="btn red" id="next" type="button">Volgende →</button></div>
-      </div></div>
+      </div></div><span class="feedknob" aria-hidden="true"><i></i></span></div>
+    <div class="sc" id="contact"><span class="tag">15 minuten</span><h3>Plan een call</h3><p>Nog geen idee wat je nodig hebt? We denken graag mee.</p><ul><li>Kies zelf een moment</li><li>Ideaal voor een eigen editie</li><li>Telefoon of video</li></ul><a class="btn ghost dark" href="#contact" id="callbtn">Kies een moment</a></div>
+  </div>
+  
   <p class="cline"><span>Instagram <a href="https://www.instagram.com/printsy.club/">@printsy.club</a></span><span>E-mail <b>volgt</b></span><span>Werkgebied <b>Antwerpen en verder</b></span></p>
   <p class="fine">"Binnen twee werkdagen" en "15 minuten" zijn voorbeelden, nog te bevestigen door Printsy.</p>
 </div></section>
@@ -731,8 +766,10 @@ document.querySelectorAll('.tile .curl').forEach(c=>c.style.cssText='');
   const apply=()=>{el.classList.toggle('swipe',mq.matches);d.style.display=mq.matches?'':'none';upd()};mq.addEventListener('change',apply);apply();
   if(sel==='.plans'&&mq.matches){const hot=el.querySelector('.hot');requestAnimationFrame(()=>{el.scrollLeft=hot.offsetLeft-18;upd()})}});
  // any excuse: wisselend woord
- const W=[...document.querySelectorAll('.excuse .occ li')].map(x=>x.textContent),rot=$('rot');let wi=0;
- setInterval(()=>{if(!mq.matches)return;rot.classList.add('out');setTimeout(()=>{wi=(wi+1)%W.length;rot.textContent=W[wi];rot.style.color=wi%2?'#6E8FC4':'var(--red)';rot.classList.remove('out')},250)},2000);
+ (()=>{const W=['wedding','launch','opening','festival','pop-up','party','birthday'],sw=$('sw');let wi=0,vis=false;
+  new IntersectionObserver(es=>vis=es[0].isIntersecting).observe(sw);
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  setInterval(()=>{if(!vis||document.hidden)return;sw.classList.remove('feed');sw.classList.add('gone');const box=sw.parentNode;box.style.width=box.offsetWidth+'px';setTimeout(()=>{wi=(wi+1)%W.length;sw.textContent=W[wi];sw.classList.remove('gone');box.style.width=sw.offsetWidth+'px';void sw.offsetWidth;sw.classList.add('feed')},380)},2200)})();
  // story: tekst over de video + tikken links/rechts
  const st=[...document.querySelectorAll('.st')],tx=$('stxt');
  const sync=()=>{const on=st.find(x=>x.classList.contains('on'));if(!on)return;tx.innerHTML='<b>'+on.querySelector('b').textContent+'</b>'+on.querySelector('strong').outerHTML+on.querySelector('small').outerHTML};
@@ -797,9 +834,15 @@ requestAnimationFrame(()=>document.querySelector('.h1clip')?.classList.add('go')
  const hint=()=>{const more=gal.scrollHeight-gal.clientHeight-gal.scrollTop>40;$('lhint').classList.toggle('gone',!more)};gal.addEventListener('scroll',hint,{passive:true});setTimeout(hint,300);
 })();
 
-// offerte: formulier openen
-(()=>{const w=$('bookwrap'),open=()=>{w.classList.add('open');setTimeout(()=>w.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'center'}),250)};
-$('openbook').onclick=open;document.querySelectorAll('a[href="#offerte"]').forEach(a=>a.addEventListener('click',()=>w.classList.add('open')));
-if(location.hash==='#offerte')w.classList.add('open');window.openBook=open})();
+// offerte: de kaart "print" het formulier
+(()=>{const c=$('qcard'),a=$('qintro'),f=$('qform'),k=c.querySelector('.feedknob'),red=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ const spin=()=>{k.classList.remove('spin');void k.offsetWidth;k.classList.add('spin')};
+ let opened=false;const open=(anim)=>{if(opened)return;opened=true;
+  if(!anim||red){a.classList.remove('on');f.classList.add('on');return}
+  spin();a.classList.add('out');setTimeout(()=>{a.classList.remove('on','out');f.classList.add('on','in');setTimeout(()=>f.classList.remove('in'),600)},620)};
+ $('openbook').onclick=()=>open(true);
+ ['next','back'].forEach(id=>$(id).addEventListener('click',spin));
+ document.querySelectorAll('a[href="#offerte"]').forEach(x=>x.addEventListener('click',()=>open(false)));
+ if(location.hash==='#offerte')open(false);window.openBook=()=>open(true)})();
 }</script>
 </body></html>
