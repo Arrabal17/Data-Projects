@@ -631,6 +631,19 @@ footer .wm::after{color:var(--red)}
 @media(max-width:1000px){.mkmach.real{width:180px;margin:10px auto 40px}.mkmach.real .mkprint{width:60px;margin-left:-30px}
  @keyframes mkdrop2{0%{transform:translateY(-30px);opacity:0}20%{opacity:1}100%{transform:translate(90px,100px) rotate(10deg);opacity:1}}}
 @media (prefers-reduced-motion:reduce){.mkmach.real.go .mbody{animation:none}.mkmach.real.out .mkprint{animation:none;opacity:1;transform:translate(110px,150px) rotate(10deg)}}
+
+/* stappen verschijnen 1 voor 1 */
+.js .orb.pre .ost,.js .orb.pre .orbl path{opacity:0}
+.js .orb.pre .ost{transform:translateY(14px)}
+.js .orb .ost{transition:opacity .6s ease,transform .6s cubic-bezier(.22,1,.36,1)}
+.js .orb .orbl path{transition:opacity .5s ease}
+.js .orb.pre .ost b{transform:scale(.4)}
+.js .orb .ost b{transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.js .orb .ost.o1,.js .orb .orbl path:nth-child(1),.js .orb .o1 b{transition-delay:.1s}
+.js .orb .ost.o2,.js .orb .orbl path:nth-child(2),.js .orb .o2 b{transition-delay:.55s}
+.js .orb .ost.o3,.js .orb .orbl path:nth-child(3),.js .orb .o3 b{transition-delay:1s}
+.js .orb .ost.o4,.js .orb .orbl path:nth-child(4),.js .orb .o4 b{transition-delay:1.45s}
+@media (prefers-reduced-motion:reduce){.js .orb.pre .ost,.js .orb.pre .orbl path{opacity:1;transform:none}.js .orb.pre .ost b{transform:none}}
 </style><script>document.documentElement.classList.add('js')</script></head><body>
 
 <header id="hd"><a class="wm" href="#">printsy.</a><button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false"><i></i><i></i></button><nav><a href="#ervaring">De ervaring</a><a href="#stad">Plekken</a><a href="#yours">Eigen editie</a><a href="#formules">Formules</a><a href="#praktisch">Praktisch</a><span class="mono" style="opacity:.8"><b>NL</b> / EN</span><a class="btn" href="#offerte">Offerte aanvragen</a></nav></header>
@@ -691,7 +704,7 @@ footer .wm::after{color:var(--red)}
 </div></section>
 <section class="mk" id="yours"><div class="wrap">
   <div class="mkhead"><h2 class="big">Make it yours.</h2><p class="lead" data-short="Van jouw idee tot een machine vol eigen prints.">Van jouw idee tot een machine vol eigen prints, in vier stappen.</p></div>
-  <div class="orb">
+  <div class="orb pre">
     <svg class="orbl" viewBox="0 0 1100 600" preserveAspectRatio="none" aria-hidden="true"><path d="M300 90 C 370 90, 390 140, 425 170"/><path d="M800 90 C 730 90, 710 140, 675 170"/><path d="M300 380 C 370 380, 390 360, 425 340"/><path d="M800 380 C 730 380, 710 360, 675 340"/></svg>
     <div class="ost o1"><b>01</b><h3>Aanvraag of call</h3><p>Vraag een offerte aan of plan een korte call.</p></div>
     <div class="ost o2"><b>02</b><h3>Maak het van jou</h3><p>Kies een idee en kijk wat de machine doet:</p>
@@ -924,6 +937,7 @@ requestAnimationFrame(()=>{const w=document.querySelector('.h1wrap');if(!w)retur
  const t=new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){tks.forEach((x,i)=>setTimeout(()=>x.classList.add('pr'),i*140));o.disconnect()}},{threshold:.3});t.observe(document.querySelector('.tix'))})();
 
 // make it yours: paneel wisselt, print valt eruit
+(()=>{const o=document.querySelector('.orb');new IntersectionObserver((es,ob)=>{if(es[0].isIntersecting){o.classList.remove('pre');ob.disconnect()}},{threshold:.3}).observe(o)})();
 (()=>{const m=$('mkm'),img=$('mkp'),pr=$('mkpr');
  const fire=()=>{m.classList.remove('out');void m.offsetWidth;setTimeout(()=>m.classList.add('out'),350)};
  $('mkchips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
