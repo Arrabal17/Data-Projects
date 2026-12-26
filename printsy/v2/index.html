@@ -202,6 +202,16 @@ section{padding:120px 24px}
 .hero h1 .ch{display:inline-block;transition:color 1.6s ease,transform .5s ease}
 .hero h1 .ch.hot{color:var(--red);transform:translateY(-3px);transition:color .08s,transform .15s}
 @media (prefers-reduced-motion:reduce){.hero h1 .ch,.hero h1 .ch.hot{transform:none}}
+
+.tabs button{transition:transform .5s cubic-bezier(.5,1.6,.4,1),background .25s,color .25s}
+.tabs button[aria-selected=true]{transform:rotate(-4deg)}
+.tabs button.turn{animation:turn .5s cubic-bezier(.5,1.6,.4,1)}
+@keyframes turn{0%{transform:rotate(0)}50%{transform:rotate(-14deg) scale(1.06)}100%{transform:rotate(-4deg)}}
+.pop{display:inline-flex;align-items:center;gap:6px;padding-left:8px}
+.pop .star{width:13px;height:13px;animation:spin 6s linear infinite}
+.plan:hover .pop .star{animation-duration:1.4s}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.tabs button.turn,.pop .star{animation:none}}
 </style></head><body>
 
 <header id="hd"><a class="wm" href="#">printsy.</a><nav><a href="#voorwie">Voor wie</a><a href="#ervaring">De ervaring</a><a href="#yours">Eigen editie</a><a href="#formules">Formules</a><a href="#praktisch">Praktisch</a><span class="mono" style="opacity:.8"><b>NL</b> / EN</span><a class="btn" href="#offerte">Offerte aanvragen</a></nav></header>
@@ -279,7 +289,7 @@ section{padding:120px 24px}
   <p class="lead">Elke formule is aan te passen. Een eigen editie kan bij elke formule.</p>
   <div class="plans">
     <div class="plan reveal"><h3>Eén dag</h3><p class="amt">vanaf €350</p><ul><li>Machine geleverd en klaargezet</li><li>Gevuld met 150 prints uit een bestaande editie</li><li>Ophalen na afloop</li></ul><a class="btn red" href="#offerte">Offerte aanvragen</a></div>
-    <div class="plan hot reveal"><span class="pop">Meest gekozen</span><h3>Weekend</h3><p class="amt">vanaf €600</p><ul><li>Twee tot drie dagen op je event</li><li>Gevuld met 300 prints, bijvullen inbegrepen</li><li>Voorpaneel met je eventnaam</li></ul><a class="btn red" href="#offerte">Offerte aanvragen</a></div>
+    <div class="plan hot reveal"><span class="pop"><svg class="star" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 0l2.6 8.4L24 12l-9.4 3.6L12 24l-2.6-8.4L0 12l9.4-3.6z"/></svg>Meest gekozen</span><h3>Weekend</h3><p class="amt">vanaf €600</p><ul><li>Twee tot drie dagen op je event</li><li>Gevuld met 300 prints, bijvullen inbegrepen</li><li>Voorpaneel met je eventnaam</li></ul><a class="btn red" href="#offerte">Offerte aanvragen</a></div>
     <div class="plan reveal"><h3>Vaste plek</h3><p class="amt">vanaf €150 / maand</p><ul><li>Machine blijft in je winkel of zaak</li><li>Wij vullen bij en wisselen edities</li><li>Opzegbaar per maand</li></ul><a class="btn red" href="#offerte">Offerte aanvragen</a></div>
   </div>
   <p class="ex">Voorbeeldprijzen en -inhoud, nog te bevestigen door Printsy. Prijzen excl. btw.</p>
@@ -335,7 +345,7 @@ const $=id=>document.getElementById(id);
 const TYPES=[['Markten','Markt of braderie'],['Festivals','Festival of concert'],['Winkels','Winkel of vaste plek'],['Events','Lancering of bedrijfsevent'],['Bruiloften','Huwelijk of feest']];
 $('tabs').innerHTML=TYPES.map((t,i)=>`<button role="tab" aria-selected="false" data-i="${i}">${t[0]}</button>`).join('');
 $('opts').innerHTML=TYPES.map((t,i)=>`<button class="opt" type="button" aria-pressed="${i?'false':'true'}" data-i="${i}">${t[0]}<small>${t[1]}</small></button>`).join('');
-const pick=i=>{document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.i==i));document.querySelectorAll('#opts .opt').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==i))};
+const pick=i=>{document.querySelectorAll('#tabs button').forEach(b=>{b.setAttribute('aria-selected',b.dataset.i==i);b.classList.remove('turn');if(b.dataset.i==i){void b.offsetWidth;b.classList.add('turn')}});document.querySelectorAll('#opts .opt').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==i))};
 // ── hero-tabs: de hero past zich aan per type (CLIPS per type kan later een eigen achtergrondvideo geven) ──
 const HERO=[
  {sub:'Op je markt staat de machine tussen de kraampjes. Bezoekers blijven staan, draaien aan de knop en nemen een klein kunstwerk mee naar huis.',line:'Meer volk dat blijft staan, en een souvenir dat aan jouw markt doet denken.',link:'Bekijk het aanbod voor markten',to:'#voorwie'},
