@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>printsy. Small prints. Big surprises.</title>
+<meta name="claude:search" content="Filmische homepage voor een mini print vending machine die door Antwerpen trekt en op markten, festivals en in winkels staat. Een vervaagde video vult het scherm, met een gecentreerde titel en een venster dat tijdens het scrollen opschuift met echte beelden en een offerte-aanvraag in stappen. Daaronder foto's van de machine in de stad, eigen edities en een offerteformulier.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=DM+Sans:wght@400;500;700&family=Gochi+Hand&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--red:#B10439;--blue:#ACCBF9;--wine:#2B0F16;--wine2:#3A1620;--cream:#F7F1E8;--ink:#2A1A20}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--wine);color:#fff;font:16px/1.55 'DM Sans',system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wm{font-family:'Bagel Fat One',sans-serif;font-size:28px;text-decoration:none;color:#fff}
+.mono{font-family:'Space Mono',monospace;letter-spacing:.08em;font-size:12px;text-transform:uppercase}
+.hand{font-family:'Gochi Hand',cursive}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;background:#fff;color:var(--ink);font-weight:700;text-decoration:none;border:0;font-size:15px;cursor:pointer}
+.btn.red{background:var(--red);color:#fff}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+
+/* header */
+header{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:16px 28px;transition:background .3s,backdrop-filter .3s}
+header.solid{background:rgba(43,15,22,.82);backdrop-filter:blur(12px)}
+header nav{display:flex;gap:22px;align-items:center;font-size:14px}
+header nav a{text-decoration:none;opacity:.9}
+header .btn{min-height:38px;padding:0 16px;font-size:13px}
+@media(max-width:760px){header nav a:not(.btn){display:none}}
+
+/* hero */
+.hero{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;text-align:center;padding:150px 20px 0}
+.hero video.bg{position:absolute;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);object-fit:cover;filter:blur(14px) saturate(1.05) brightness(.72);z-index:-2}
+.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(43,15,22,.25),rgba(43,15,22,.15) 40%,var(--wine) 96%);z-index:-1}
+.hero .eyebrow{opacity:.85}
+.hero h1{font-family:'Bagel Fat One',sans-serif;font-weight:400;font-size:clamp(46px,8vw,104px);line-height:.98;margin:14px auto 18px;max-width:none;letter-spacing:-.01em}
+.hero p.sub{font-size:18px;max-width:46ch;margin:0 auto 26px;opacity:.92}
+.tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:30px auto 0;padding:6px;background:rgba(255,255,255,.12);border-radius:999px;width:max-content;max-width:100%;backdrop-filter:blur(8px)}
+.tabs button{border:0;background:transparent;color:#fff;font:500 14px 'DM Sans';padding:9px 16px;border-radius:999px;cursor:pointer;min-height:40px}
+.tabs button[aria-selected=true]{background:#fff;color:var(--ink)}
+
+/* rising window */
+.stage{position:relative;max-width:1120px;margin:56px auto 0;padding:0 20px;perspective:1600px}
+.win{background:var(--wine2);border-radius:22px;box-shadow:0 40px 90px rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.12);overflow:hidden;transform-origin:50% 0;will-change:transform}
+.win .bar{display:flex;align-items:center;justify-content:space-between;padding:12px 18px;border-bottom:1px solid rgba(255,255,255,.1);font-size:13px}
+.win .bar .wm{font-size:18px}
+.win .bar span{opacity:.7}
+.win .body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);min-height:520px;text-align:left}
+.win .film{position:relative;background:#000}
+.win .film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.win .film .tag{position:absolute;left:16px;bottom:16px;background:#fff;color:var(--red);padding:6px 12px;border-radius:999px;font-weight:700}
+.book{padding:28px 30px;display:flex;flex-direction:column;gap:16px;background:var(--cream);color:var(--ink)}
+.book h2{font-family:'Bagel Fat One';font-weight:400;color:var(--red);font-size:30px;line-height:1.05;margin:0}
+.steps{display:flex;gap:6px}.steps i{flex:1;height:4px;border-radius:2px;background:#E3D6CF}.steps i.on{background:var(--red)}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opt{border:1.5px solid #E3D6CF;background:#fff;border-radius:14px;padding:14px;text-align:left;font:500 15px 'DM Sans';color:var(--ink);cursor:pointer;min-height:56px}
+.opt small{display:block;color:#8A7A80;font-size:13px}
+.opt[aria-pressed=true]{border-color:var(--red);box-shadow:0 0 0 3px rgba(177,4,57,.12)}
+.book label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:700;color:#6E5C63}
+.book input,.book select,.form input,.form select,.form textarea{font:16px 'DM Sans';padding:12px 14px;border:1.5px solid #E3D6CF;border-radius:12px;background:#fff;color:var(--ink)}
+.book .nav{display:flex;justify-content:space-between;align-items:center;margin-top:auto}
+.book .nav button.back{background:none;border:0;color:#8A7A80;font:500 15px 'DM Sans';cursor:pointer;min-height:44px}
+.pane{display:none;flex-direction:column;gap:12px}.pane.on{display:flex}
+.done{font-size:28px;color:var(--red)}
+@media(max-width:820px){.win .body{grid-template-columns:1fr}.win .film{aspect-ratio:4/5}}
+
+/* sections */
+section{padding:110px 20px}
+.wrap{max-width:1180px;margin:0 auto}
+h2.big{font-family:'Bagel Fat One';font-weight:400;font-size:clamp(36px,5.5vw,64px);line-height:1;margin:0 0 16px;letter-spacing:-.01em}
+.lead{font-size:18px;max-width:56ch;opacity:.88}
+.tiles{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;margin-top:44px}
+.tile{position:relative;border-radius:18px;overflow:hidden;background:#000;min-height:320px}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.tile:hover img{transform:scale(1.04)}
+.tile .ui{position:absolute;left:16px;bottom:16px;right:16px;max-width:280px;background:rgba(255,253,248,.95);color:var(--ink);border-radius:14px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.tile .ui b{display:block;font-size:15px}.tile .ui small{color:#6E5C63}
+.t1{grid-column:span 7;min-height:520px}.t2{grid-column:span 5;min-height:520px}.t3{grid-column:span 4}.t4{grid-column:span 4}.t5{grid-column:span 4}
+@media(max-width:820px){.tiles>*{grid-column:1/-1!important;min-height:380px!important}}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+.how{background:var(--cream);color:var(--ink)}
+.how h2.big{color:var(--red)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:40px}
+.card{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 1px 0 #E8DCD3}
+.card .ph{aspect-ratio:4/5;position:relative}.card .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.card .no{position:absolute;top:14px;left:14px;background:var(--red);color:#fff;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font:700 15px 'Space Mono'}
+.card h3{margin:16px 18px 4px;font-size:20px}.card p{margin:0 18px 20px;color:#6E5C63}
+@media(max-width:820px){.cards{grid-template-columns:1fr}}
+
+.yours{background:#fff;color:var(--ink)}
+.yours h2.big{color:var(--red)}
+.ygrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:50px;align-items:center}
+.ylist{list-style:none;padding:0;margin:28px 0 0;font:16px 'Space Mono',monospace;color:var(--red)}
+.ylist li{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid #EEE3E6}.ylist li::before{content:'★'}
+.panels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.panels figure{margin:0;background:#E9E6E1;border-radius:10px;padding:8px 8px 0;box-shadow:inset 0 0 0 2px #D4D5D8}
+.panels img{display:block;width:100%;aspect-ratio:253/354;object-fit:cover;border-radius:3px}
+.panels figcaption{font:22px 'Gochi Hand';color:var(--red);text-align:center;padding:8px 0}
+@media(max-width:820px){.ygrid{grid-template-columns:1fr}.panels{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.excuse{background:#fff;color:var(--ink);padding-top:0}
+.excuse h3{font-family:'Bagel Fat One';font-weight:400;color:var(--red);font-size:clamp(30px,4vw,46px);margin:0 0 16px;line-height:1.05}
+.occ{list-style:none;margin:0;padding:0;font:clamp(28px,5vw,56px)/1.25 'Space Mono',monospace}
+.occ li{border-bottom:1.5px solid #C7D9F7;padding:8px 0;color:var(--red)}.occ li:nth-child(even){color:#6E93D6}
+
+.press{text-align:center}
+.press blockquote{font-family:'Bagel Fat One';font-weight:400;font-size:clamp(26px,3.6vw,44px);line-height:1.12;max-width:24ch;margin:18px auto}
+.press a.src{opacity:.8}
+
+.form{background:var(--cream);color:var(--ink)}
+.form h2.big{color:var(--red)}
+.fgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:50px}
+.form form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;background:#fff;padding:26px;border-radius:20px}
+.form label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:700;color:#6E5C63}
+.form .full{grid-column:1/-1}
+.form .aside img{width:100%;border-radius:18px;aspect-ratio:4/5;object-fit:cover}
+@media(max-width:820px){.fgrid,.form form{grid-template-columns:1fr}}
+footer{padding:40px 28px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:center;border-top:1px solid rgba(255,255,255,.1)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.reveal{opacity:1;transform:none}}
+</style></head><body>
+
+<header id="hd"><a class="wm" href="#">printsy.</a><nav><a href="#stad">In de stad</a><a href="#werkt">Zo werkt het</a><a href="#yours">Eigen editie</a><a class="btn" href="#offerte">Offerte aanvragen</a></nav></header>
+
+<section class="hero" id="top" style="padding-bottom:0">
+  <video class="bg" src="media/antwerp-loop.mp4" poster="media/poster.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
+  <p class="mono eyebrow">Mini print vending machine · Antwerpen</p>
+  <h1>Small prints.<br>Big surprises.</h1>
+  <p class="sub">Wij zetten onze machine op je markt, festival of in je winkel. Jouw bezoekers draaien aan de knop en nemen een klein kunstwerk mee naar huis.</p>
+  <a class="btn" href="#offerte">Offerte aanvragen →</a>
+  <div class="tabs" role="tablist" aria-label="Type event" id="tabs"></div>
+
+  <div class="stage"><div class="win" id="win">
+    <div class="bar"><span class="wm">printsy.</span><span class="mono">offerte in 3 stappen</span><span>@printsy.club</span></div>
+    <div class="body">
+      <div class="film"><video src="media/antwerp-loop.mp4" poster="media/kmska.jpg" autoplay muted loop playsinline aria-label="De Printsy-machine op straat in Antwerpen"></video><span class="tag hand" style="font-size:18px">echt gespot in Antwerpen ✳</span></div>
+      <div class="book" id="book">
+        <div class="steps"><i class="on"></i><i></i><i></i></div>
+        <div class="pane on" data-p="0"><h2>Waar zet je de machine?</h2><div class="opts" id="opts"></div></div>
+        <div class="pane" data-p="1"><h2>Wanneer?</h2>
+          <label>Startdatum<input type="date" id="bdate"></label>
+          <label>Hoe lang<select id="blen"><option>Eén dag</option><option>Een weekend</option><option>Een week of langer</option><option>Vaste plek</option></select></label>
+          <label>Eigen ontwerp?<select id="bdesign"><option>Ja, met ons logo of thema</option><option>Nee, jullie edities zijn top</option><option>Weet ik nog niet</option></select></label></div>
+        <div class="pane" data-p="2"><h2>Hoe bereiken we je?</h2>
+          <label>Naam en bedrijf<input id="bname" autocomplete="organization"></label>
+          <label>E-mail<input type="email" id="bmail" autocomplete="email"></label></div>
+        <div class="pane" data-p="3"><p class="hand done">Bedankt! Dit is een voorbeeld: er is nog niets verzonden.</p><p>Op de echte site komt je aanvraag hier bij ons binnen.</p></div>
+        <div class="nav"><button class="back" id="back" type="button">← Terug</button><button class="btn red" id="next" type="button">Volgende →</button></div>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<section id="stad">
+  <div class="wrap">
+    <p class="mono" style="opacity:.7">Gespot in de stad</p>
+    <h2 class="big">Gemaakt om gevonden te worden.</h2>
+    <p class="lead">Een rode automaat op een plein, met kleine prints van de stad erin. Mensen blijven staan, draaien aan de knop en delen wat eruit komt.</p>
+    <div class="tiles">
+      <div class="tile t1 reveal"><img src="media/kmska.jpg" alt="De machine voor het KMSKA" loading="lazy"><div class="ui"><b>Voor het KMSKA</b><small>Antwerpen</small></div></div>
+      <div class="tile t2 reveal"><img src="media/handprints.jpg" alt="Twee mini prints in een hand: een rode fiets en een rood gebouw" loading="lazy"><div class="ui"><b>€2 = 1 mystery print</b><small>Collect all 8 designs</small></div></div>
+      <div class="tile t3 reveal"><img src="media/park.jpg" alt="De machine in een park" loading="lazy"></div>
+      <div class="tile t4 reveal"><img src="media/wagen.jpg" alt="De machine wordt op een bolderkar verplaatst" loading="lazy"><div class="ui"><b>Verplaatst zich door de stad</b><small>Volg @printsy.club</small></div></div>
+      <div class="tile t5 reveal"><img src="media/schelde.jpg" alt="De machine aan de Schelde" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<section class="how" id="werkt">
+  <div class="wrap">
+    <h2 class="big">Eén munt. Eén draai. Iets om te houden.</h2>
+    <div class="cards">
+      <div class="card reveal"><div class="ph"><img src="media/draai.jpg" alt="Iemand draait aan de knop van de machine" loading="lazy"><span class="no">1</span></div><h3>Draai aan de knop</h3><p>Munt erin en draaien. Het ritueel zelf is al de helft van de pret.</p></div>
+      <div class="card reveal"><div class="ph"><img src="media/kaartje.jpg" alt="Een kaartje komt uit de machine" loading="lazy"><span class="no">2</span></div><h3>Je print komt eruit</h3><p>Verpakt, zodat niemand weet welke van de reeks hij krijgt.</p></div>
+      <div class="card reveal"><div class="ph"><img src="media/envelop.jpg" alt="Een geopende Printsy-verpakking met een mini print" loading="lazy"><span class="no">3</span></div><h3>Een souvenir om te houden</h3><p>Een klein kunstwerk dat mee naar huis gaat, en vaak meteen online.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="yours" id="yours">
+  <div class="wrap ygrid">
+    <div><h2 class="big">Make it yours.</h2><p>Voor events en merken maken we een eigen editie, van het voorpaneel tot wat eruit komt.</p>
+      <ul class="ylist"><li>Mini prints in de stijl van jouw merk of event</li><li>Stickers met je logo of namen</li><li>Gepersonaliseerde tattoos</li><li>Een machine in jouw concept</li></ul></div>
+    <div class="panels">
+      <figure class="reveal"><img src="media/panels/opening.jpg" alt="Voorpaneel Store opening" loading="lazy"><figcaption>Openings</figcaption></figure>
+      <figure class="reveal"><img src="media/panels/birthday.jpg" alt="Voorpaneel verjaardag" loading="lazy"><figcaption>Birthdays</figcaption></figure>
+      <figure class="reveal"><img src="media/panels/brand.jpg" alt="Voorpaneel brand activation" loading="lazy"><figcaption>Brands</figcaption></figure>
+      <figure class="reveal"><img src="media/panels/wedding.jpg" alt="Voorpaneel huwelijk" loading="lazy"><figcaption>Weddings</figcaption></figure>
+    </div>
+  </div>
+</section>
+<section class="excuse"><div class="wrap"><h3>Any excuse for a little surprise.</h3><ul class="occ"><li>weddings</li><li>brand launches</li><li>store openings</li><li>corporate events</li><li>pop-ups</li><li>festivals</li></ul></div></section>
+
+<section class="press"><div class="wrap">
+  <p class="mono" style="opacity:.7">In de pers · Gazet van Antwerpen</p>
+  <blockquote>"Mysterieuze verkoopautomaat met kleine postkaartjes van de stad verplaatst zich door Antwerpen"</blockquote>
+  <a class="src" href="https://www.gva.be/regio/antwerpen/regio-antwerpen/antwerpen/mysterieuze-verkoopautomaat-met-kleine-postkaartjes-van-de-stad-verplaatst-zich-door-antwerpen/166716574.html">Lees het artikel op gva.be →</a>
+</div></section>
+
+<section class="form" id="offerte"><div class="wrap fgrid">
+  <div class="aside"><h2 class="big">Zet Printsy op jouw event.</h2><p>Vertel ons kort wat je plant. We komen snel terug met een voorstel.</p><img src="media/kmska.jpg" alt="De Printsy-machine voor een museum" loading="lazy"></div>
+  <form id="fform">
+    <label>Naam<input required autocomplete="name"></label>
+    <label>Bedrijf<input autocomplete="organization"></label>
+    <label>E-mail<input type="email" required autocomplete="email"></label>
+    <label>Telefoon<input type="tel" autocomplete="tel"></label>
+    <label>Type event<select><option>Markt</option><option>Festival</option><option>Winkel of vaste plek</option><option>Bedrijfsevent of lancering</option><option>Huwelijk of feest</option></select></label>
+    <label>Wanneer<input type="date"></label>
+    <label class="full">Vertel meer<textarea rows="4" placeholder="Locatie, aantal bezoekers, eigen ontwerp…"></textarea></label>
+    <div class="full" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><span id="fmsg" class="hand" style="font-size:22px;color:var(--red)"></span><button class="btn red" type="submit">Verstuur aanvraag →</button></div>
+  </form>
+</div></section>
+
+<footer><span class="wm">printsy.</span><span class="mono" style="opacity:.75">One turn · One surprise · Something to keep</span><a href="https://www.instagram.com/printsy.club/" class="hand" style="font-size:22px">@printsy.club</a></footer>
+
+<script>{
+const $=id=>document.getElementById(id);
+const TYPES=[['Markten','Markt of braderie'],['Festivals','Festival of concert'],['Winkels','Winkel of vaste plek'],['Events','Lancering of bedrijfsevent'],['Bruiloften','Huwelijk of feest']];
+$('tabs').innerHTML=TYPES.map((t,i)=>`<button role="tab" aria-selected="${i?'false':'true'}" data-i="${i}">${t[0]}</button>`).join('');
+$('opts').innerHTML=TYPES.map((t,i)=>`<button class="opt" type="button" aria-pressed="${i?'false':'true'}" data-i="${i}">${t[0]}<small>${t[1]}</small></button>`).join('');
+const pick=i=>{document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.i==i));document.querySelectorAll('#opts .opt').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==i))};
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){pick(b.dataset.i);step(0);$('win').scrollIntoView({behavior:'smooth',block:'center'})}});
+$('opts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(b)pick(b.dataset.i)});
+let p=0;const panes=[...document.querySelectorAll('.pane')],bars=[...document.querySelectorAll('.steps i')];
+function step(n){p=n;panes.forEach((x,i)=>x.classList.toggle('on',i===n));bars.forEach((x,i)=>x.classList.toggle('on',i<=Math.min(n,2)));$('back').style.visibility=n&&n<3?'visible':'hidden';$('next').textContent=n===2?'Verstuur →':n===3?'Opnieuw':'Volgende →'}
+$('next').onclick=()=>{if(p===2&&!$('bmail').value.includes('@')){$('bmail').focus();return}step(p===3?0:p+1)};
+$('back').onclick=()=>step(Math.max(0,p-1));step(0);
+$('fform').addEventListener('submit',e=>{e.preventDefault();$('fmsg').textContent='Bedankt! (voorbeeld: nog niets verzonden)'});
+// header + rising window + reveals
+const win=$('win'),hd=$('hd'),rs=[...document.querySelectorAll('.reveal')];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function onScroll(){const y=scrollY;hd.classList.toggle('solid',y>40);
+ if(!reduce){const r=win.getBoundingClientRect(),k=Math.min(1,Math.max(0,1-(r.top-innerHeight*.15)/(innerHeight*.75)));win.style.transform=`translateY(${(1-k)*60}px) scale(${.88+.12*k}) rotateX(${(1-k)*10}deg)`}
+ rs.forEach(el=>{if(el.getBoundingClientRect().top<innerHeight*.9)el.classList.add('in')})}
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+}</script>
+</body></html>
