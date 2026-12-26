@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Printsy · varianten Gemaakt om gevonden te worden</title>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=DM+Sans:wght@400;500;700&family=Space+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--red:#B10439;--hot:#E0164F;--wine:#2B0F16;--cream:#F7F1E8;--ink:#2A1A20;--blue:#ACCBF9}
+*{box-sizing:border-box}body{margin:0;background:var(--wine);color:#fff;font:16px/1.5 'DM Sans',sans-serif}
+.lbl{max-width:1180px;margin:0 auto;padding:60px 24px 0;font-weight:700;font-size:20px}.lbl span{display:block;font-weight:400;opacity:.7;font-size:15px}
+section{padding:40px 24px 90px;border-bottom:1px dashed rgba(255,255,255,.15)}
+.wrap{max-width:1180px;margin:0 auto}
+h2{font-family:'Bagel Fat One';font-weight:400;font-size:clamp(36px,5vw,62px);line-height:1;margin:0 0 14px}h2 em{font-style:normal;color:var(--hot)}
+.lead{max-width:600px;opacity:.85;margin:0}
+.mono{font-family:'Space Mono',monospace}
+
+/* A · prints op tafel */
+.table{position:relative;height:620px;margin-top:40px}
+.pr{position:absolute;width:230px;background:#fff;padding:10px 10px 0;border-radius:4px;box-shadow:0 18px 40px rgba(0,0,0,.45);transition:transform .35s cubic-bezier(.3,1.4,.5,1),z-index 0s;cursor:grab;color:var(--ink)}
+.pr img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:2px}
+.pr p{margin:0;padding:8px 2px 10px;font:12px 'Space Mono';display:flex;justify-content:space-between}
+.pr p b{color:var(--red);font-weight:400}
+.pr::before{content:'';position:absolute;left:50%;top:-10px;width:70px;height:22px;margin-left:-35px;background:rgba(255,245,220,.75);transform:rotate(-3deg)}
+.pr:hover{transform:rotate(0) scale(1.06)!important;z-index:9}
+.stamp{position:absolute;right:4%;top:6%;width:150px;height:150px;border-radius:50%;border:2px dashed var(--hot);color:var(--hot);display:grid;place-items:center;text-align:center;font:12px/1.3 'Space Mono';transform:rotate(12deg);animation:spin 26s linear infinite}
+@keyframes spin{to{transform:rotate(372deg)}}
+
+/* B · de route */
+.route{position:relative;margin-top:30px;height:640px}
+.route svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;z-index:0}.stop{z-index:1}
+.route path{fill:none;stroke:var(--hot);stroke-width:3;stroke-dasharray:8 9;stroke-linecap:round}
+.route .draw{stroke-dasharray:1;stroke-dashoffset:1;vector-effect:non-scaling-stroke;stroke:var(--hot);stroke-width:3;animation:draw 4s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.stop{position:absolute;width:210px;text-align:left}
+.stop img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:16px;box-shadow:0 14px 34px rgba(0,0,0,.5);opacity:0;transform:translateY(14px) scale(.96);animation:pop .5s forwards}
+.stop .pin{position:absolute;width:18px;height:18px;border-radius:50%;background:var(--hot);box-shadow:0 0 0 6px rgba(224,22,79,.25)}
+.stop h4{margin:10px 0 0;font-size:16px}.stop small{opacity:.7;font:12px 'Space Mono'}
+@keyframes pop{to{opacity:1;transform:none}}
+.km{position:absolute;right:0;bottom:0;font:13px 'Space Mono';opacity:.7}
+
+/* C · printstrook */
+.machinebar{margin-top:40px;position:relative;height:30px;background:linear-gradient(#3b1a22,#1a080d);border-radius:14px 14px 0 0;box-shadow:inset 0 -3px 0 #0d0306}
+.machinebar::after{content:'';position:absolute;left:24px;right:24px;bottom:4px;height:6px;border-radius:3px;background:#070102}
+.strip{overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.track{display:flex;gap:0;width:max-content;animation:feed 38s linear infinite;padding:0 0 26px}
+.strip:hover .track{animation-play-state:paused}
+@keyframes feed{to{transform:translateX(-50%)}}
+.cell{position:relative;width:250px;background:#fff;color:var(--ink);padding:14px 14px 12px;border-right:2px dashed #d9cfc6}
+.cell:first-child{border-radius:0 0 0 10px}
+.cell img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:6px}
+.cell p{margin:10px 0 0;font:12px 'Space Mono';display:flex;justify-content:space-between}.cell p b{color:var(--red);font-weight:400}
+.cell::before,.cell::after{content:'';position:absolute;top:0;bottom:0;width:8px;background:radial-gradient(circle at 4px 8px,var(--wine) 3px,transparent 3.5px) 0 0/8px 16px repeat-y}
+.cell::before{left:-2px}.cell::after{right:-6px}
+.cell.ink{background:var(--red);color:#fff;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.cell.ink strong{font-family:'Bagel Fat One';font-weight:400;font-size:34px;line-height:1}
+.cell.ink small{font:12px 'Space Mono';opacity:.85}
+.legend{display:flex;justify-content:space-between;margin-top:6px;font:13px 'Space Mono';opacity:.7}
+@media(max-width:760px){.table{height:auto;display:flex;overflow-x:auto;gap:18px;padding:20px 4px}.pr{position:relative;flex:none;left:auto!important;top:auto!important}.route{height:auto}.route svg{display:none}.stop{position:relative;left:auto!important;top:auto!important;width:auto;margin:0 0 20px}.stamp{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.stop img{opacity:1;transform:none}}
+</style></head><body>
+
+<p class="lbl">A · Prints op tafel<span>De foto's liggen als echte mini prints met witte rand en tape verspreid op de pagina. Ga erover en de print komt recht en naar voren. Een draaiende stempel "Collect all 8".</span></p>
+<section><div class="wrap">
+  <h2>Gemaakt om <em>gevonden</em> te worden.</h2><p class="lead">Onze rode automaat trok door Antwerpen. Mensen bleven staan, draaiden aan de knop en deelden wat eruit kwam.</p>
+  <div class="table">
+    <div class="stamp">COLLECT<br>ALL 8<br>✳ €2 ✳</div>
+    <div class="pr" style="left:2%;top:40px;transform:rotate(-6deg)"><img src="../media/kmska.jpg" alt=""><p>KMSKA <b>#1/8</b></p></div>
+    <div class="pr" style="left:22%;top:150px;transform:rotate(4deg)"><img src="../media/wagen.jpg" alt=""><p>M HKA <b>#2/8</b></p></div>
+    <div class="pr" style="left:42%;top:20px;transform:rotate(-2deg)"><img src="../media/handprints.jpg" alt=""><p>de prints <b>#3/8</b></p></div>
+    <div class="pr" style="left:61%;top:200px;transform:rotate(7deg)"><img src="../media/schelde.jpg" alt=""><p>de kaaien <b>#4/8</b></p></div>
+    <div class="pr" style="left:78%;top:250px;transform:rotate(-5deg)"><img src="../media/park.jpg" alt=""><p>Zuidpark <b>#5/8</b></p></div>
+  </div>
+</div></section>
+
+<p class="lbl">B · De route door de stad<span>Een rode stippellijn tekent zich als een route door Antwerpen, en bij elke stop springt een foto op. Later wordt dit vanzelf langer met elke nieuwe locatie.</span></p>
+<section><div class="wrap">
+  <h2>Gemaakt om <em>gevonden</em> te worden.</h2><p class="lead">Vier stops, één rode automaat, en heel veel mensen die bleven staan.</p>
+  <div class="route">
+    <svg viewBox="0 0 1180 640" preserveAspectRatio="none" aria-hidden="true"><path class="draw" pathLength="1" d="M100 120 C 300 40, 360 360, 520 300 S 760 80, 880 230 S 1000 560, 1100 500"/></svg>
+    <div class="stop" style="left:0;top:150px"><img src="../media/kmska.jpg" alt="" style="animation-delay:.3s"><span class="pin" style="left:90px;top:-40px"></span><h4>01 · KMSKA</h4><small>Museumplein</small></div>
+    <div class="stop" style="left:27%;top:330px"><img src="../media/wagen.jpg" alt="" style="animation-delay:1.3s"><h4>02 · M HKA</h4><small>op de bolderkar</small></div>
+    <div class="stop" style="left:56%;top:40px"><img src="../media/schelde.jpg" alt="" style="animation-delay:2.3s"><h4>03 · De kaaien</h4><small>aan de Schelde</small></div>
+    <div class="stop" style="left:80%;top:200px"><img src="../media/park.jpg" alt="" style="animation-delay:3.3s"><h4>04 · Zuidpark</h4><small>eindpunt</small></div>
+    <span class="km">± 4 km · 4 stops · 1 machine</span>
+  </div>
+</div></section>
+
+<p class="lbl">C · De printstrook<span>Onder een balk die de uitvoer van de machine voorstelt, schuift een eindeloze strook prints met perforatie traag naar links. Ga erover om te pauzeren.</span></p>
+<section><div class="wrap">
+  <h2>Gemaakt om <em>gevonden</em> te worden.</h2><p class="lead">Wat er de voorbije weken uit de machine kwam, en waar.</p>
+  <div class="machinebar"></div>
+  <div class="strip"><div class="track" id="track">
+    <div class="cell"><img src="../media/kmska.jpg" alt=""><p>KMSKA <b>#1/8</b></p></div>
+    <div class="cell ink"><strong>€2 =<br>1 mystery print</strong><small>COLLECT ALL 8 DESIGNS</small></div>
+    <div class="cell"><img src="../media/wagen.jpg" alt=""><p>M HKA <b>#2/8</b></p></div>
+    <div class="cell"><img src="../media/handprints.jpg" alt=""><p>de prints <b>#3/8</b></p></div>
+    <div class="cell"><img src="../media/schelde.jpg" alt=""><p>de kaaien <b>#4/8</b></p></div>
+    <div class="cell ink" style="background:#fff;color:var(--red)"><strong>Small prints.<br>Big surprises.</strong><small style="color:var(--ink)">@PRINTSY.CLUB</small></div>
+    <div class="cell"><img src="../media/park.jpg" alt=""><p>Zuidpark <b>#5/8</b></p></div>
+  </div></div>
+  <div class="legend"><span>↑ uit de machine</span><span>ga erover om te pauzeren</span></div>
+</div></section>
+<script>const t=document.getElementById('track');t.innerHTML+=t.innerHTML;</script>
+</body></html>
