@@ -572,6 +572,49 @@ footer .wm::after{color:var(--red)}
  .mkmach .box{padding:12px 12px 54px}.mkmach .kn{width:30px;height:30px;bottom:12px}.mkmach .k1{left:44px}.mkmach .k2{right:44px}.mkmach .pole{height:50px}
  .mkprint{width:74px;margin-left:-37px;top:calc(100% - 56px)}.mkcta{text-align:left}}
 @media (prefers-reduced-motion:reduce){.mkmach .kn{transition:none}.mkmach .pan img.in{animation:none}.mkmach.out .mkprint{animation:none;opacity:1;transform:rotate(-6deg)}}
+
+/* formules als bonnetjes + offerte + contact */
+.tix-sec{background:var(--cream);color:var(--ink)}.tix-sec h2.big{color:var(--red)}
+.tix{display:grid;grid-template-columns:repeat(3,1fr) 1.25fr;gap:18px;margin-top:34px;align-items:start}
+.tk{all:unset;box-sizing:border-box;display:block;background:#fff;padding:22px 20px 30px;position:relative;cursor:pointer;font:13px 'Space Mono';color:var(--ink);
+ transition:transform .45s cubic-bezier(.3,1.4,.5,1),box-shadow .3s;mask:radial-gradient(circle 8px at 50% 100%,transparent 98%,#000) bottom/20px 16px repeat-x,linear-gradient(#000,#000) top/100% calc(100% - 8px) no-repeat;-webkit-mask:radial-gradient(circle 8px at 50% 100%,transparent 98%,#000) bottom/20px 16px repeat-x,linear-gradient(#000,#000) top/100% calc(100% - 8px) no-repeat}
+.tk:hover{transform:translateY(-5px) rotate(-1deg)}.tk:focus-visible{outline:2px solid var(--red)}
+.tk.on{transform:translateY(-10px) rotate(-2deg);box-shadow:0 16px 30px rgba(43,15,22,.16)}
+.tk.pr{animation:tkpr .5s cubic-bezier(.3,1.4,.5,1)}@keyframes tkpr{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+.th{display:block;font:400 22px 'Bagel Fat One';color:var(--red);margin-bottom:12px}
+.tl{display:flex;justify-content:space-between;border-bottom:1px dashed #d9cfc8;padding:6px 0}
+.tt{display:flex;justify-content:space-between;margin-top:12px;font-weight:700;font-size:15px}
+.tbc{display:block;height:28px;margin-top:14px;background:repeating-linear-gradient(90deg,#2A1A20 0 2px,transparent 2px 4px,#2A1A20 4px 5px,transparent 5px 8px)}
+.tst{position:absolute;top:14px;right:14px;width:22px;height:22px;border-radius:50%;border:2px solid #E3D6CF;transition:border .2s}.tk.on .tst{border:7px solid var(--red)}
+.tform{background:#fff;border-radius:20px;padding:24px;position:relative}
+.tfa{display:flex;flex-direction:column;gap:12px}.tform h3{font:400 24px 'Bagel Fat One';color:var(--red);margin:0}.tform h3::before{display:none}
+.tchip{font:12px 'Space Mono';background:#FCEFF2;color:var(--red);padding:4px 10px;border-radius:999px;align-self:flex-start;transition:transform .3s}.tchip.bump{animation:bump .3s}
+.tform label{font-size:12px;font-weight:700;color:#6E5C63;display:flex;flex-direction:column;gap:4px}
+.tform input,.talk input,.talk textarea{font:15px 'DM Sans';padding:11px 12px;border:1.5px solid #E3D6CF;border-radius:10px;background:#fff;color:var(--ink);width:100%;box-sizing:border-box}
+.tform input:focus,.talk input:focus,.talk textarea:focus{outline:none;border-color:var(--red)}
+.tform .opts{display:flex;flex-wrap:wrap;gap:6px;margin:0}.tform .opt{padding:6px 11px;font-size:13px;border-radius:999px}.tform .opt small{display:none}
+.tfb,.mfb{display:none;text-align:center;padding:30px 0}.tform.done .tfa,.talk .msg.done .mfa{display:none}.tform.done .tfb,.talk .msg.done .mfb{display:block}
+.tok{display:inline-grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--red);color:#fff;font-size:24px;margin-bottom:10px}
+.tix-sec .fine{margin-top:18px}
+.talk{margin-top:56px;background:var(--wine);color:#fff;border-radius:28px;padding:40px;display:grid;grid-template-columns:.9fr 1fr 1.3fr;gap:28px;align-items:stretch}
+.tkh h3{font:400 40px/1 'Bagel Fat One';margin:0 0 10px;color:#fff}.tkh h3::before{display:none}.tkh p{margin:0;opacity:.75;font-size:16px}
+.tko{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.mfa{display:flex;flex-direction:column;gap:10px}
+.tko h4{margin:0;font:400 22px 'Bagel Fat One'}.tko p{margin:0;opacity:.75;font-size:15px}
+.tic{width:40px;height:40px;border-radius:50%;background:#E0164F;display:grid;place-items:center;font-size:18px}
+.tko .btn{align-self:flex-start;margin-top:auto;background:#E0164F;color:#fff}
+.mrow{display:grid;grid-template-columns:1fr 1fr;gap:8px}.talk textarea{resize:vertical;min-height:76px}
+.talk .mfb p{opacity:.75}
+.cline2{text-align:center;margin:22px 0 0;color:#6E5C63;font-size:15px}.cline2 a{color:var(--red);font-weight:700}
+@media(max-width:1000px){.tix{grid-template-columns:repeat(3,1fr)}.tform{grid-column:1/-1}.talk{grid-template-columns:1fr 1fr}.tkh{grid-column:1/-1}}
+@media(max-width:760px){.tix{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding:12px 4px 6px;margin-left:-4px;flex-wrap:wrap}
+ .tk{flex:1 1 30%;min-width:0;padding:14px 10px 24px;font-size:11px}.th{font-size:16px;margin-bottom:8px}.tl{display:none}.tt{font-size:13px;margin-top:4px;flex-direction:column}.tbc{height:18px}.tst{width:16px;height:16px;top:10px;right:10px}.tk.on .tst{border-width:5px}
+ .tform{flex:1 1 100%}.talk{grid-template-columns:1fr;padding:26px 20px;margin-top:40px}.tkh h3{font-size:32px}.mrow{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.tk,.tk.on{transition:none}.tk.pr{animation:none}}
+.talk .tko .tic{background:#E0164F!important;color:#fff;width:40px;height:40px;border-radius:50%;display:grid;place-items:center}
+.talk .tko .btn{background:#E0164F!important;color:#fff!important;padding:12px 22px;border-radius:999px}
+.talk .tko .btn:hover{background:#fff!important;color:var(--red)!important}
+.tform .opts .opt{padding:7px 12px!important;font-size:13px!important;min-height:0!important;line-height:1.2}
 </style><script>document.documentElement.classList.add('js')</script></head><body>
 
 <header id="hd"><a class="wm" href="#">printsy.</a><button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false"><i></i><i></i></button><nav><a href="#ervaring">De ervaring</a><a href="#stad">Plekken</a><a href="#yours">Eigen editie</a><a href="#formules">Formules</a><a href="#praktisch">Praktisch</a><span class="mono" style="opacity:.8"><b>NL</b> / EN</span><a class="btn" href="#offerte">Offerte aanvragen</a></nav></header>
@@ -643,38 +686,31 @@ footer .wm::after{color:var(--red)}
   </div>
   <p class="mkcta"><a class="btn red" href="#offerte">Vraag een eigen editie aan →</a></p>
 </div></section>
-<section class="price" id="formules"><div class="wrap">
-  <h2 class="big">Formules</h2>
-  <p class="lead" data-short="Elke formule is aan te passen.">Elke formule is aan te passen. Een eigen editie kan bij elke formule.</p>
-  <div class="plans">
-    <div class="plan reveal"><h3>Eén dag</h3><p class="amt">vanaf €350</p><ul><li>Machine geleverd en klaargezet</li><li>Gevuld met 150 prints uit een bestaande editie</li><li>Ophalen na afloop</li></ul><a class="btn red" href="#offerte">Offerte aanvragen</a></div>
-    <div class="plan hot reveal"><span class="pop"><svg class="star" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 0l2.6 8.4L24 12l-9.4 3.6L12 24l-2.6-8.4L0 12l9.4-3.6z"/></svg>Meest gekozen</span><h3>Weekend</h3><p class="amt">vanaf €600</p><ul><li>Twee tot drie dagen op je event</li><li>Gevuld met 300 prints, bijvullen inbegrepen</li><li>Voorpaneel met je eventnaam</li></ul><a class="btn red" href="#offerte">Offerte aanvragen</a></div>
-    <div class="plan reveal"><h3>Vaste plek</h3><p class="amt">vanaf €150 / maand</p><ul><li>Machine blijft in je winkel of zaak</li><li>Wij vullen bij en wisselen edities</li><li>Opzegbaar per maand</li></ul><a class="btn red" href="#offerte">Offerte aanvragen</a></div>
+<section class="tix-sec" id="offerte"><div class="wrap" id="formules">
+  <h2 class="big">Kies je formule.</h2>
+  <p class="lead" data-short="Kies een bonnetje en vul je gegevens in.">Kies een bonnetje en vul je gegevens in. Een eigen editie kan bij elke formule.</p>
+  <div class="tix">
+    <button type="button" class="tk" data-f="Eén dag" data-p="€350" aria-pressed="false"><span class="tst"></span><span class="th">Eén dag</span><span class="tl"><span>levering</span><span>✓</span></span><span class="tl"><span>150 prints</span><span>✓</span></span><span class="tl"><span>ophalen</span><span>✓</span></span><span class="tt"><span>VANAF</span><span>€350</span></span><span class="tbc"></span></button>
+    <button type="button" class="tk on" data-f="Weekend" data-p="€600" aria-pressed="true"><span class="tst"></span><span class="th">Weekend</span><span class="tl"><span>2-3 dagen</span><span>✓</span></span><span class="tl"><span>300 prints</span><span>✓</span></span><span class="tl"><span>eigen paneel</span><span>✓</span></span><span class="tt"><span>VANAF</span><span>€600</span></span><span class="tbc"></span></button>
+    <button type="button" class="tk" data-f="Vaste plek" data-p="€150/m" aria-pressed="false"><span class="tst"></span><span class="th">Vaste plek</span><span class="tl"><span>blijft staan</span><span>✓</span></span><span class="tl"><span>wij vullen bij</span><span>✓</span></span><span class="tl"><span>per maand</span><span>✓</span></span><span class="tt"><span>VANAF</span><span>€150/m</span></span><span class="tbc"></span></button>
+    <form class="tform" id="tform" onsubmit="return false">
+      <div class="tfa"><span class="tchip" id="tchip">Weekend · vanaf €600</span><h3>Jouw aanvraag</h3>
+      <div class="opts" id="opts"></div>
+      <label>Startdatum<input type="date"></label><label>Naam en bedrijf<input autocomplete="organization"></label><label>E-mail<input type="email" id="tmail" autocomplete="email" placeholder="jij@bedrijf.be"></label>
+      <button class="btn red" type="submit" id="tsend">Verstuur aanvraag →</button></div>
+      <div class="tfb"><span class="tok">✓</span><h3>Bedankt!</h3><p>We sturen binnen twee werkdagen een voorstel op maat.</p></div>
+    </form>
   </div>
-  <p class="ex">Voorbeeldprijzen en -inhoud, nog te bevestigen door Printsy. Prijzen excl. btw.</p>
-</div></section>
-
-<section class="quote" id="offerte"><div class="wrap">
-  <h2 class="big">Hoe wil je starten?</h2>
-  <div class="start2">
-    <div class="sc main" id="qcard"><div class="sheet on" id="qintro"><span class="tag">Meest gekozen</span><h3>Offerte aanvragen</h3><p>Drie korte vragen, je krijgt een voorstel op maat.</p><ul><li>Klaar in 1 minuut</li><li>Antwoord binnen twee werkdagen</li><li>Vrijblijvend</li></ul><button class="btn red" type="button" id="openbook">Start de aanvraag →</button></div><div class="sheet" id="qform"><div class="book" id="book">
-        <div class="steps"><i class="on"></i><i></i><i></i></div>
-        <div class="pane on" data-p="0"><h2>Waar zet je de machine?</h2><div class="opts" id="opts"></div></div>
-        <div class="pane" data-p="1"><h2>Wanneer?</h2>
-          <label>Startdatum<input type="date" id="bdate"></label>
-          <label>Hoe lang<select id="blen"><option>Eén dag</option><option>Een weekend</option><option>Een week of langer</option><option>Vaste plek</option></select></label>
-          <label>Eigen ontwerp?<select id="bdesign"><option>Ja, met ons logo of thema</option><option>Nee, jullie edities zijn top</option><option>Weet ik nog niet</option></select></label></div>
-        <div class="pane" data-p="2"><h2>Hoe bereiken we je?</h2>
-          <label>Naam en bedrijf<input id="bname" autocomplete="organization"></label>
-          <label>E-mail<input type="email" id="bmail" autocomplete="email"></label></div>
-        <div class="pane" data-p="3"><p class="done">Bedankt! Dit is een voorbeeld: er is nog niets verzonden.</p><p>Op de echte site komt je aanvraag hier bij ons binnen.</p></div>
-        <div class="nav"><button class="back" id="back" type="button">← Terug</button><button class="btn red" id="next" type="button">Volgende →</button></div>
-      </div></div><span class="feedknob" aria-hidden="true"><i></i></span></div>
-    <div class="sc" id="contact"><span class="tag">15 minuten</span><h3>Plan een call</h3><p>Nog geen idee wat je nodig hebt? We denken graag mee.</p><ul><li>Kies zelf een moment</li><li>Ideaal voor een eigen editie</li><li>Telefoon of video</li></ul><a class="btn ghost dark" href="#contact" id="callbtn">Kies een moment</a></div>
+  <p class="fine">Voorbeeldprijzen en -inhoud, nog te bevestigen door Printsy. Excl. btw.</p>
+  <div class="talk" id="contact">
+    <div class="tkh"><h3>Twijfel je nog?</h3><p>Geen probleem. Praat eerst met ons, of stuur gewoon een berichtje.</p></div>
+    <div class="tko"><span class="tic">☎</span><h4>Plan een call</h4><p>15 minuten, vrijblijvend. We denken mee over je event.</p><a class="btn" href="#contact" id="callbtn">Kies een moment →</a></div>
+    <form class="tko msg" id="msgf" onsubmit="return false"><div class="mfa"><span class="tic">✉</span><h4>Stuur een berichtje</h4>
+      <div class="mrow"><input placeholder="Naam" autocomplete="name"><input type="email" id="mmail" placeholder="E-mail" autocomplete="email"></div>
+      <textarea id="mtxt" rows="3" placeholder="Je vraag of idee…"></textarea><button class="btn" type="submit">Verstuur →</button></div>
+      <div class="mfb"><span class="tok">✓</span><h4>Verstuurd!</h4><p>We antwoorden zo snel mogelijk.</p></div></form>
   </div>
-  
-  <p class="cline"><span>Instagram <a href="https://www.instagram.com/printsy.club/">@printsy.club</a></span><span>E-mail <b>volgt</b></span><span>Werkgebied <b>Antwerpen en verder</b></span></p>
-  <p class="fine">"Binnen twee werkdagen" en "15 minuten" zijn voorbeelden, nog te bevestigen door Printsy.</p>
+  <p class="cline2">Of volg ons op Instagram: <a href="https://www.instagram.com/printsy.club/">@printsy.club</a></p>
 </div></section>
 <section class="faq" id="praktisch"><div class="wrap fq">
   <div><h2 class="big">Praktisch</h2><p class="lead">De vragen die we het vaakst krijgen.</p><p class="ex">Voorbeeldantwoorden, nog te bevestigen door Printsy.</p></div>
@@ -734,10 +770,7 @@ const heroType=i=>{if(i===cur)i=-1;cur=i;const h=i<0?{sub:SUB0,subm:SUB0M,line:'
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)heroType(+b.dataset.i)});
 $('tpanel').hidden=true;
 $('opts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(b)pick(b.dataset.i)});
-let p=0;const panes=[...document.querySelectorAll('.pane')],bars=[...document.querySelectorAll('.steps i')];
-function step(n){p=n;panes.forEach((x,i)=>x.classList.toggle('on',i===n));bars.forEach((x,i)=>x.classList.toggle('on',i<=Math.min(n,2)));$('back').style.visibility=n&&n<3?'visible':'hidden';$('next').textContent=n===2?'Verstuur →':n===3?'Opnieuw':'Volgende →'}
-$('next').onclick=()=>{if(p===2&&!$('bmail').value.includes('@')){$('bmail').focus();return}step(p===3?0:p+1)};
-$('back').onclick=()=>step(Math.max(0,p-1));step(0);
+
 
 // header + rising window + reveals
 const win=$('win'),hd=$('hd'),rs=[...document.querySelectorAll('.reveal')];
@@ -864,16 +897,15 @@ requestAnimationFrame(()=>document.querySelector('.h1clip')?.classList.add('go')
  const hint=()=>{const more=gal.scrollHeight-gal.clientHeight-gal.scrollTop>40;$('lhint').classList.toggle('gone',!more)};gal.addEventListener('scroll',hint,{passive:true});setTimeout(hint,300);
 })();
 
-// offerte: de kaart "print" het formulier
-(()=>{const c=$('qcard'),a=$('qintro'),f=$('qform'),k=c.querySelector('.feedknob'),red=matchMedia('(prefers-reduced-motion:reduce)').matches;
- const spin=()=>{k.classList.remove('spin');void k.offsetWidth;k.classList.add('spin')};
- let opened=false;const open=(anim)=>{if(opened)return;opened=true;
-  if(!anim||red){a.classList.remove('on');f.classList.add('on');return}
-  spin();a.classList.add('out');setTimeout(()=>{a.classList.remove('on','out');f.classList.add('on','in');setTimeout(()=>f.classList.remove('in'),600)},620)};
- $('openbook').onclick=()=>open(true);
- ['next','back'].forEach(id=>$(id).addEventListener('click',spin));
- document.querySelectorAll('a[href="#offerte"]').forEach(x=>x.addEventListener('click',()=>open(false)));
- if(location.hash==='#offerte')open(false);window.openBook=()=>open(true)})();
+// formules: bonnetje kiezen vult de aanvraag in
+(()=>{const tks=[...document.querySelectorAll('.tk')],chip=$('tchip');
+ tks.forEach(t=>t.addEventListener('click',()=>{tks.forEach(x=>{x.classList.toggle('on',x===t);x.setAttribute('aria-pressed',x===t)});
+  chip.textContent=t.dataset.f+' · vanaf '+t.dataset.p;chip.classList.remove('bump');void chip.offsetWidth;chip.classList.add('bump');
+  if(matchMedia('(max-width:1000px)').matches)$('tform').scrollIntoView({behavior:'smooth',block:'nearest'})}));
+ $('tform').addEventListener('submit',()=>{if(!$('tmail').value.includes('@')){$('tmail').focus();return}$('tform').classList.add('done')});
+ $('msgf').addEventListener('submit',()=>{if(!$('mmail').value.includes('@')){$('mmail').focus();return}if(!$('mtxt').value.trim()){$('mtxt').focus();return}$('msgf').classList.add('done')});
+ $('callbtn').addEventListener('click',e=>e.preventDefault());
+ const t=new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){tks.forEach((x,i)=>setTimeout(()=>x.classList.add('pr'),i*140));o.disconnect()}},{threshold:.3});t.observe(document.querySelector('.tix'))})();
 
 // make it yours: paneel wisselt, print valt eruit
 (()=>{const m=$('mkm'),img=$('mkp'),pr=$('mkpr');
