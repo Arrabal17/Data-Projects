@@ -426,6 +426,18 @@ footer .wm::after{color:var(--red)}
  .lchips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-18px}.lchips button{flex:none}
 }
 @media (prefers-reduced-motion:reduce){.mm svg{animation:none!important}.mm .pp{animation:none!important}}
+
+/* verschijnen: machines komen 1 voor 1 uit de grond, tellers tellen op */
+.mm{clip-path:inset(-30px -40px 2px -40px)}
+.mm svg{translate:0 0;transition:translate .7s cubic-bezier(.3,1.5,.5,1);transition-delay:var(--rd,0s)}
+.mm .cnt,.mm .nm{transition:opacity .4s,transform .4s cubic-bezier(.3,1.6,.5,1);transition-delay:calc(var(--rd,0s) + .45s)}
+.mm::before{content:'';position:absolute;left:50%;bottom:-2px;width:34px;height:8px;margin-left:-17px;border-radius:50%;background:radial-gradient(rgba(255,255,255,.35),transparent 70%);opacity:0;transform:scale(.3)}
+.lmap.in .mm::before{animation:puff .7s var(--rd,0s) ease-out}
+@keyframes puff{0%{opacity:0;transform:scale(.3)}30%{opacity:1}100%{opacity:0;transform:scale(1.6)}}
+.lmap.pre .mm svg{translate:0 110%}
+.lmap.pre .mm .cnt{opacity:0;transform:scale(0)}
+.lmap.pre .mm .nm{opacity:0;transform:translateX(-50%) translateY(4px)}
+@media (prefers-reduced-motion:reduce){.lmap.pre .mm svg{translate:0 0}.lmap.pre .mm .cnt,.lmap.pre .mm .nm{opacity:1;transform:none}}
 </style><script>document.documentElement.classList.add('js')</script></head><body>
 
 <header id="hd"><a class="wm" href="#">printsy.</a><button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false"><i></i><i></i></button><nav><a href="#voorwie">Voor wie</a><a href="#ervaring">De ervaring</a><a href="#yours">Eigen editie</a><a href="#formules">Formules</a><a href="#praktisch">Praktisch</a><span class="mono" style="opacity:.8"><b>NL</b> / EN</span><a class="btn" href="#offerte">Offerte aanvragen</a></nav></header>
@@ -668,7 +680,7 @@ document.querySelectorAll('.tile .curl').forEach(c=>c.style.cssText='');
  ['touchstart','pointerdown','scroll','visibilitychange'].forEach(ev=>addEventListener(ev,go,{passive:true}))})();
 
 // ── 6 · schudden: snel over de machine of het logo bewegen laat ze even wiebelen ──
-(()=>{const T='.wm,.lp,.mm,.panels figure,.story .film';let lx=0,ly=0,lt=0;
+(()=>{const T='.wm,.mm,.panels figure,.story .film';let lx=0,ly=0,lt=0;
  addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const now=performance.now(),dt=now-lt||16,v=Math.hypot(e.clientX-lx,e.clientY-ly)/dt;lx=e.clientX;ly=e.clientY;lt=now;
   if(v<2.2)return;const el=e.target.closest&&e.target.closest(T);if(!el||el._sh)return;el._sh=1;el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake');
   setTimeout(()=>{el.classList.remove('shake');el._sh=0},900)},{passive:true});
@@ -693,11 +705,11 @@ requestAnimationFrame(()=>document.querySelector('.h1clip')?.classList.add('go')
  const POS={Brugge:[19,31],Gent:[32,39],Antwerpen:[52,23],Mechelen:[55,38],Brussel:[46,55],Leuven:[67,49],Hasselt:[81,41],Luik:[78,60],Namen:[58,64]};
  const TYPES=['Alles',...new Set(P.map(p=>p.t))],CITIES=[...new Set(P.map(p=>p.c))];
  const map=$('lmap'),gal=$('lgal');let ft='Alles',fc=null;
- $('lstats').innerHTML=`<div><b>${P.length}</b><small>plekken</small></div><div><b>${CITIES.length}</b><small>steden</small></div><div><b>${TYPES.length-1}</b><small>soorten events</small></div>`;
+ $('lstats').innerHTML=`<div><b data-n="${P.length}">0</b><small>plekken</small></div><div><b data-n="${CITIES.length}">0</b><small>steden</small></div><div><b data-n="${TYPES.length-1}">0</b><small>soorten events</small></div>`;
  $('lchips').innerHTML=TYPES.map((t,i)=>`<button type="button" aria-pressed="${!i}" data-t="${t}">${t}<span>${t==='Alles'?P.length:P.filter(p=>p.t===t).length}</span></button>`).join('');
  const M=`<svg viewBox="0 0 24 40"><rect x="2" y="1" width="20" height="24" rx="2.5" fill="#B10439"/><rect x="2" y="1" width="20" height="4" rx="2" fill="#d10b47"/><rect x="5" y="6" width="14" height="11" rx="1.2" fill="#F7F1E8"/><path d="M6.5 8.5q1 -1 2 0t2 0t2 0t2 0t2 0" fill="none" stroke="#B10439" stroke-width=".7"/><rect x="7" y="11.5" width="10" height="2" rx=".6" fill="#B10439" opacity=".55"/><rect class="pp" x="9" y="22.5" width="6" height="4" rx=".5" fill="#fff"/><rect x="5" y="22" width="14" height="1.2" rx=".6" fill="#4a0a1c"/><g class="kn"><circle cx="8.5" cy="19.5" r="2.3" fill="#e7eaee"/><rect x="7.9" y="17.6" width="1.2" height="3.8" rx=".5" fill="#9aa1a9"/></g><g class="kn"><circle cx="15.5" cy="19.5" r="2.3" fill="#e7eaee"/><rect x="14.9" y="17.6" width="1.2" height="3.8" rx=".5" fill="#9aa1a9"/></g><rect x="11" y="25" width="2" height="12" fill="#c7cbd0"/><rect x="7" y="37" width="10" height="2.2" rx="1" fill="#c7cbd0"/></svg>`;
  CITIES.forEach((c,k)=>{const [x,y]=POS[c]||[50,50],n=P.filter(p=>p.c===c).length;
-  map.insertAdjacentHTML('beforeend',`<button type="button" class="mm" data-c="${c}" style="left:${x}%;top:${y}%;--d:${(k*.37)%3}s" aria-label="${c}: ${n} ${n>1?'plekken':'plek'}">${M}${n>1?`<span class="cnt">${n}</span>`:''}<span class="nm">${c}</span></button>`)});
+  map.insertAdjacentHTML('beforeend',`<button type="button" class="mm" data-c="${c}" style="left:${x}%;top:${y}%;--d:${(k*.37)%3}s;--rd:${(.25+k*.18).toFixed(2)}s" aria-label="${c}: ${n} ${n>1?'plekken':'plek'}">${M}${n>1?`<span class="cnt">${n}</span>`:''}<span class="nm">${c}</span></button>`)});
  gal.innerHTML=P.map((p,i)=>`<figure class="lp${p.big?' big':''}" data-i="${i}" data-c="${p.c}" data-t="${p.t}"><img src="media/${p.img}.jpg" alt="${p.n}, ${p.c}" loading="lazy"><span class="ty">${p.t}</span><figcaption><b>${p.n}</b><small>${p.c} · ${p.d}</small></figcaption></figure>`).join('');
  const mms=[...map.querySelectorAll('.mm')],lps=[...gal.querySelectorAll('.lp')];
  const apply=()=>{lps.forEach(f=>f.classList.toggle('hide',!((ft==='Alles'||f.dataset.t===ft)&&(!fc||f.dataset.c===fc))));
@@ -709,6 +721,13 @@ requestAnimationFrame(()=>document.querySelector('.h1clip')?.classList.add('go')
  let hv;gal.addEventListener('pointerover',e=>{const f=e.target.closest('.lp');if(!f||f===hv)return;hv=f;lps.forEach(x=>x.classList.toggle('on',x===f));
   mms.forEach(m=>{if(m.dataset.c===f.dataset.c&&!m.classList.contains('on')){m.classList.add('on');setTimeout(()=>{if(m.dataset.c!==fc)m.classList.remove('on')},900)}})});
  gal.addEventListener('pointerleave',()=>{hv=null;lps.forEach(x=>x.classList.remove('on'))});
+ 
+ // verschijnen
+ const red=matchMedia('(prefers-reduced-motion:reduce)').matches;map.classList.add('pre');
+ const count=()=>$('lstats').querySelectorAll('b').forEach(b=>{const n=+b.dataset.n;if(red){b.textContent=n;return}const t0=performance.now(),D=1100;
+  const f=t=>{const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);b.textContent=Math.round(n*e);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)});
+ const io=new IntersectionObserver(es=>{es.forEach(en=>{if(!en.isIntersecting)return;io.disconnect();count();requestAnimationFrame(()=>{map.classList.remove('pre');map.classList.add('in')})})},{threshold:.35});
+ io.observe(map);
  const hint=()=>{const more=gal.scrollHeight-gal.clientHeight-gal.scrollTop>40;$('lhint').classList.toggle('gone',!more)};gal.addEventListener('scroll',hint,{passive:true});setTimeout(hint,300);
 })();
 }</script>
