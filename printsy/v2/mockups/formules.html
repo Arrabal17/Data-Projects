@@ -1,0 +1,92 @@
+<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Formules + offerte: varianten</title>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=DM+Sans:wght@400;500;700&family=Space+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--red:#B10439;--ink:#2A1A20;--cream:#F7F1E8}
+*{box-sizing:border-box}body{margin:0;font-family:'DM Sans';background:#e9e1d6;color:var(--ink)}
+.lab{font:12px 'Space Mono';letter-spacing:.1em;padding:28px 40px 10px;opacity:.6}
+.sec{background:var(--cream);padding:60px 40px}.w{max-width:1100px;margin:0 auto}
+h2{font:400 50px/1 'Bagel Fat One';color:var(--red);margin:0}.lead{color:#5E4C53;margin:12px 0 0}
+.btn{display:inline-block;border-radius:999px;padding:11px 20px;font:700 14px 'DM Sans';text-decoration:none;border:0;cursor:pointer;background:var(--red);color:#fff}
+.ghost{background:none;border:1.5px solid var(--red);color:var(--red)}
+.call{display:flex;justify-content:center;gap:10px 26px;flex-wrap:wrap;margin-top:26px;font-size:15px;color:#5E4C53}.call a{color:var(--red);font-weight:700}
+.fine{font-size:12px;color:#8a7880;margin-top:10px;text-align:center}
+/* F1 */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px;align-items:stretch}
+.pl{background:#fff;border-radius:22px;padding:26px;display:flex;flex-direction:column;position:relative;transition:opacity .4s,transform .4s;min-height:380px;overflow:hidden}
+.pl.hot{outline:2px solid var(--red);outline-offset:-2px}
+.pl h3{margin:0;font-size:20px}.pl .amt{font:400 30px 'Bagel Fat One';color:var(--red);margin:6px 0 14px}
+.pl ul{list-style:none;padding:0;margin:0 0 20px;font-size:14px}.pl li{padding:7px 0;border-top:1px solid #f0e6df}.pl li::before{content:'✓ ';color:var(--red)}
+.pl .btn{margin-top:auto;align-self:flex-start}
+.plans.pick .pl:not(.sel){opacity:.35;transform:scale(.97)}
+.pl .form{position:absolute;inset:0;background:#fff;padding:26px;display:flex;flex-direction:column;gap:10px;transform:translateY(-100%);transition:transform .6s cubic-bezier(.3,1.2,.5,1)}
+.pl.sel .form{transform:none}
+.form .tag{font:11px 'Space Mono';background:#FCEFF2;color:var(--red);padding:3px 9px;border-radius:999px;align-self:flex-start}
+.form h4{font:400 22px 'Bagel Fat One';color:var(--red);margin:4px 0}
+.form label{font-size:12px;font-weight:700;color:#6E5C63;display:flex;flex-direction:column;gap:4px}
+.form input,.form select{font:15px 'DM Sans';padding:10px 12px;border:1.5px solid #E3D6CF;border-radius:10px}
+.form .row{display:flex;justify-content:space-between;align-items:center;margin-top:auto}
+.form .row span{font-size:13px;color:#8a7880;cursor:pointer}
+/* F2 */
+.f2{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:start;margin-top:34px}
+.seg{display:flex;flex-direction:column;gap:10px}
+.opt{display:grid;grid-template-columns:22px 1fr auto;gap:14px;align-items:center;background:#fff;border:2px solid transparent;border-radius:18px;padding:18px 20px;cursor:pointer}
+.opt.on{border-color:var(--red)}
+.opt i{width:22px;height:22px;border-radius:50%;border:2px solid #E3D6CF}.opt.on i{border:7px solid var(--red)}
+.opt b{display:block;font-size:17px}.opt small{color:#8a7880;font-size:13px}
+.opt em{font:400 22px 'Bagel Fat One';color:var(--red);font-style:normal}
+.opt .pop{font:10px 'Space Mono';background:#FCEFF2;color:var(--red);padding:2px 7px;border-radius:999px;margin-left:6px;vertical-align:2px}
+.card{background:#fff;border-radius:22px;padding:28px}
+.card .bars{display:flex;gap:6px;margin-bottom:16px}.card .bars i{flex:1;height:4px;border-radius:2px;background:#E6D9D4}.card .bars i.on{background:var(--red)}
+.card h4{font:400 26px 'Bagel Fat One';color:var(--red);margin:0 0 6px}.card p{margin:0 0 16px;color:#5E4C53;font-size:15px}
+.card .sum{display:flex;justify-content:space-between;background:#FCEFF2;border-radius:12px;padding:12px 16px;margin-bottom:16px;font-size:14px}.card .sum b{color:var(--red)}
+.card .g{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
+.card label{font-size:12px;font-weight:700;color:#6E5C63;display:flex;flex-direction:column;gap:4px}
+.card input,.card select{font:15px 'DM Sans';padding:11px 12px;border:1.5px solid #E3D6CF;border-radius:10px}
+.incl{margin:14px 0 0;font-size:13px;color:#5E4C53}
+/* F3 */
+.tbl{margin-top:30px;border-top:2px solid var(--ink)}
+.tr{display:grid;grid-template-columns:1.2fr 1fr 2fr auto;gap:20px;align-items:center;padding:20px 0;border-bottom:1px solid #e3d6cf}
+.tr b{font:400 24px 'Bagel Fat One';color:var(--ink)}.tr .p{font:400 22px 'Bagel Fat One';color:var(--red)}.tr span{color:#5E4C53;font-size:14px}
+.tr.hot b::after{content:'meest gekozen';font:10px 'Space Mono';background:var(--red);color:#fff;padding:3px 8px;border-radius:999px;margin-left:10px;vertical-align:5px}
+.tr:hover{background:#fff}
+</style></head><body>
+
+<div class="lab">F1 · DE FORMULEKAART WORDT HET FORMULIER (klik "Kies deze formule")</div>
+<div class="sec"><div class="w"><h2>Kies je formule.</h2><p class="lead">Klik een formule om meteen je aanvraag te starten. Een eigen editie kan bij elke formule.</p>
+<div class="plans" id="plans">
+ <div class="pl"><h3>Eén dag</h3><p class="amt">vanaf €350</p><ul><li>Machine geleverd en klaargezet</li><li>150 prints uit een bestaande editie</li><li>Ophalen na afloop</li></ul><button class="btn ghost">Kies deze formule</button>
+  <div class="form"><span class="tag">Eén dag · vanaf €350</span><h4>Wanneer?</h4><label>Datum<input type="date"></label><label>E-mail<input placeholder="jij@bedrijf.be"></label><div class="row"><span class="back">← andere formule</span><button class="btn">Volgende →</button></div></div></div>
+ <div class="pl hot"><h3>Weekend</h3><p class="amt">vanaf €600</p><ul><li>Twee tot drie dagen op je event</li><li>300 prints, bijvullen inbegrepen</li><li>Voorpaneel met je eventnaam</li></ul><button class="btn">Kies deze formule</button>
+  <div class="form"><span class="tag">Weekend · vanaf €600</span><h4>Wanneer?</h4><label>Startdatum<input type="date"></label><label>E-mail<input placeholder="jij@bedrijf.be"></label><div class="row"><span class="back">← andere formule</span><button class="btn">Volgende →</button></div></div></div>
+ <div class="pl"><h3>Vaste plek</h3><p class="amt">vanaf €150 / maand</p><ul><li>Machine blijft in je zaak</li><li>Wij vullen bij en wisselen edities</li><li>Opzegbaar per maand</li></ul><button class="btn ghost">Kies deze formule</button>
+  <div class="form"><span class="tag">Vaste plek · vanaf €150/maand</span><h4>Vanaf wanneer?</h4><label>Startdatum<input type="date"></label><label>E-mail<input placeholder="jij@bedrijf.be"></label><div class="row"><span class="back">← andere formule</span><button class="btn">Volgende →</button></div></div></div>
+</div>
+<p class="call">Twijfel je nog welke formule past? <a href="#">Plan een gratis call →</a><span>Instagram <a href="#">@printsy.club</a></span></p>
+<p class="fine">Voorbeeldprijzen, nog te bevestigen door Printsy. Excl. btw.</p></div></div>
+
+<div class="lab">F2 · LINKS KIES JE DE FORMULE, RECHTS LOOPT HET FORMULIER MEE</div>
+<div class="sec"><div class="w"><h2>Vraag een offerte aan.</h2><p class="lead">Kies een formule, vul je datum in, klaar.</p>
+<div class="f2"><div class="seg" id="seg">
+ <div class="opt"><i></i><div><b>Eén dag</b><small>150 prints · leveren en ophalen</small></div><em>€350</em></div>
+ <div class="opt on"><i></i><div><b>Weekend<span class="pop">meest gekozen</span></b><small>300 prints · eigen voorpaneel</small></div><em>€600</em></div>
+ <div class="opt"><i></i><div><b>Vaste plek</b><small>wij vullen bij · maandelijks opzegbaar</small></div><em>€150/m</em></div>
+ <p class="incl">Bij elke formule: levering, opstelling en een eigen editie op aanvraag.</p></div>
+<div class="card"><div class="bars"><i class="on"></i><i></i></div><h4>Jouw aanvraag</h4><p>We sturen binnen twee werkdagen een voorstel op maat.</p>
+ <div class="sum"><span>Formule</span><b id="sumf">Weekend · vanaf €600</b></div>
+ <div class="g"><label>Startdatum<input type="date"></label><label>Soort event<select><option>Markt</option><option>Festival</option><option>Winkel</option><option>Event</option><option>Bruiloft</option></select></label><label>Naam en bedrijf<input></label><label>E-mail<input></label></div>
+ <button class="btn">Verstuur aanvraag →</button></div></div>
+<p class="call">Liever eerst praten? <a href="#">Plan een call →</a></p></div></div>
+
+<div class="lab">F3 · SLANKE PRIJSLIJST (geen kaarten) + ÉÉN FORMULIER ERONDER</div>
+<div class="sec"><div class="w"><h2>Formules.</h2><p class="lead">Klik een formule om je aanvraag te starten.</p>
+<div class="tbl"><div class="tr"><b>Eén dag</b><span class="p">vanaf €350</span><span>Leveren, 150 prints, ophalen</span><button class="btn ghost">Kies →</button></div>
+<div class="tr hot"><b>Weekend</b><span class="p">vanaf €600</span><span>2-3 dagen, 300 prints, eigen voorpaneel</span><button class="btn">Kies →</button></div>
+<div class="tr"><b>Vaste plek</b><span class="p">vanaf €150/m</span><span>Blijft staan, wij vullen bij, maandelijks opzegbaar</span><button class="btn ghost">Kies →</button></div></div>
+<p class="call">Weet je het nog niet? <a href="#">Plan een call →</a></p></div></div>
+
+<script>
+const pls=[...document.querySelectorAll('#plans .pl')],wrap=document.getElementById('plans');
+pls.forEach(p=>{p.querySelector(':scope>.btn').onclick=()=>{pls.forEach(x=>x.classList.toggle('sel',x===p));wrap.classList.add('pick')};p.querySelector('.back').onclick=()=>{p.classList.remove('sel');wrap.classList.remove('pick')}});
+document.getElementById('seg').addEventListener('click',e=>{const o=e.target.closest('.opt');if(!o)return;document.querySelectorAll('#seg .opt').forEach(x=>x.classList.toggle('on',x===o));document.getElementById('sumf').textContent=o.querySelector('b').firstChild.textContent+' · vanaf '+o.querySelector('em').textContent});
+</script>
+</body></html>
