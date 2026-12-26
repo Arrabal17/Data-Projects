@@ -1,0 +1,112 @@
+<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Make it yours: machine-varianten</title>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=DM+Sans:wght@400;500;700&family=Space+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--red:#B10439;--ink:#2A1A20;--cream:#F7F1E8;--wine:#2B0F16}
+*{box-sizing:border-box}body{margin:0;font-family:'DM Sans';background:#e9e1d6;color:var(--ink)}
+.lab{font:12px 'Space Mono';letter-spacing:.1em;padding:28px 40px 10px;opacity:.6}
+.sec{padding:64px 40px;overflow:hidden;position:relative}.w{max-width:1100px;margin:0 auto;position:relative}
+.dark{background:var(--wine);color:#fff}.light{background:var(--cream)}
+h2{font:400 52px/1 'Bagel Fat One';margin:0}.light h2{color:var(--red)}
+.lead{margin:12px 0 0;max-width:480px;opacity:.8}
+.btn{display:inline-block;margin-top:24px;background:var(--red);color:#fff;border-radius:999px;padding:12px 22px;font:700 14px 'DM Sans';text-decoration:none;border:0}
+img{display:block}
+/* machine */
+.mc{width:220px;position:relative;flex:none}
+.mc .box{background:var(--red);border-radius:16px 16px 10px 10px;padding:14px 14px 56px;position:relative;box-shadow:0 30px 50px rgba(0,0,0,.35)}
+.mc .pan{position:relative;aspect-ratio:3/4;border-radius:8px;overflow:hidden;background:#fff}
+.mc .pan img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.6,0,.2,1)}
+.mc .kn{position:absolute;bottom:14px;width:28px;height:28px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#ccd1d6 60%,#a3aab2);transition:transform .6s cubic-bezier(.4,1.6,.5,1)}
+.mc .kn::after{content:'';position:absolute;left:50%;top:5px;bottom:5px;width:5px;margin-left:-2.5px;border-radius:3px;background:#9aa2aa}
+.mc .k1{left:44px}.mc .k2{right:44px}
+.mc .slot{position:absolute;left:50%;bottom:-6px;width:90px;height:8px;margin-left:-45px;background:#1a070c;border-radius:4px;z-index:2}
+.mc .top{position:absolute;left:50%;top:-6px;width:70px;height:8px;margin-left:-35px;background:#1a070c;border-radius:4px}
+.mc .pole{width:18px;height:60px;margin:0 auto;background:linear-gradient(90deg,#b9bec4,#eef0f2,#b9bec4)}
+.mc.go .kn{transform:rotate(180deg)}
+
+/* H2: kies je ingrediënten */
+.h2g{display:grid;grid-template-columns:1fr auto 1fr;gap:40px;align-items:center;margin-top:40px}
+.chips{display:flex;flex-direction:column;gap:10px;align-items:flex-end}
+.chips button{border:1.5px solid #E3D6CF;background:#fff;border-radius:999px;padding:10px 18px;font:500 15px 'DM Sans';cursor:pointer;transition:all .2s;color:var(--ink)}
+.chips button:hover{border-color:var(--red)}
+.chips button.on{background:var(--red);border-color:var(--red);color:#fff}
+.chips small,.outp small{font:12px 'Space Mono';opacity:.55;letter-spacing:.08em;margin-top:6px}
+.fly{position:absolute;z-index:5;background:var(--red);color:#fff;border-radius:999px;padding:8px 14px;font:500 14px 'DM Sans';pointer-events:none;transition:all .7s cubic-bezier(.5,0,.3,1)}
+.outp{position:relative;height:260px;width:260px}
+.outp .pr{position:absolute;left:0;top:40px;width:110px;border-radius:6px;box-shadow:0 12px 24px rgba(43,15,22,.25);opacity:0;transform:translate(-90px,40px) scale(.5);transition:all .6s cubic-bezier(.3,1.4,.5,1)}
+.outp .pr.show{opacity:1}
+.outp .pr:nth-child(1).show{transform:rotate(-10deg)}.outp .pr:nth-child(2).show{transform:translate(70px,-30px) rotate(5deg)}.outp .pr:nth-child(3).show{transform:translate(140px,20px) rotate(14deg)}
+.outp .note{position:absolute;bottom:0;left:0;font-size:14px;color:#5E4C53}
+
+/* H3: lopende band */
+.belt{position:relative;margin-top:40px;height:330px;display:flex;align-items:center;justify-content:center}
+.belt::before{content:'';position:absolute;left:0;right:0;top:250px;border-top:2px dashed rgba(255,255,255,.22)}
+.lane{position:absolute;top:212px;height:40px;width:42%;overflow:hidden}
+.lane.l{left:0;-webkit-mask:linear-gradient(90deg,transparent,#000 20%)}.lane.r{right:0;top:150px;height:120px;-webkit-mask:linear-gradient(90deg,#000 80%,transparent)}
+.track{display:flex;gap:16px;position:absolute;white-space:nowrap;animation:belt 9s linear infinite}
+.lane.l .track span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:8px 14px;font-size:14px}
+.lane.r .track img{width:74px;border-radius:5px;box-shadow:0 8px 16px rgba(0,0,0,.4);transform:rotate(var(--r))}
+.lane.r .track{gap:22px;top:12px}
+@keyframes belt{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+.belt .mc{z-index:3}.belt .mc .kn{animation:turn 2.2s cubic-bezier(.4,1.6,.5,1) infinite}.belt .mc .k2{animation-delay:.15s}
+@keyframes turn{0%,55%{transform:none}75%,100%{transform:rotate(180deg)}}
+.belt .cap{position:absolute;top:290px;font:12px 'Space Mono';opacity:.55;letter-spacing:.08em}
+.ctr{text-align:center}.ctr .lead{margin:12px auto 0}
+
+/* H4: draai zelf aan de knop */
+.h4{display:grid;grid-template-columns:auto 1fr;gap:70px;align-items:center}
+.h4 .mc{width:260px}.h4 .mc .kn{width:44px;height:44px;bottom:12px;cursor:grab;box-shadow:0 0 0 0 rgba(224,22,79,.6);animation:ping 2s infinite}
+.h4 .mc .k1{left:50px}.h4 .mc .k2{right:50px}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(224,22,79,.55)}70%,100%{box-shadow:0 0 0 14px rgba(224,22,79,0)}}
+.h4 .mc .box{padding-bottom:70px}
+.hint{position:absolute;right:-96px;bottom:118px;font:12px 'Space Mono';color:#E0164F;transform:rotate(-6deg)}
+.hint::before{content:"← ";}
+.pile{position:relative;height:300px;margin-top:26px}
+.card{position:absolute;width:160px;background:#fff;color:var(--ink);border-radius:10px;padding:16px 16px 18px;box-shadow:0 16px 30px rgba(0,0,0,.35);transform:translate(-160px,60px) scale(.6) rotate(0);opacity:0;transition:all .7s cubic-bezier(.3,1.4,.5,1)}
+.card.show{opacity:1}
+.card b{display:block;font:400 18px 'Bagel Fat One';color:var(--red);margin:10px 0 4px}.card span{font-size:14px;color:#5E4C53}
+.card i{display:block;height:90px;border-radius:6px;background:#F2E9E1 center/cover}
+.card:nth-child(1).show{transform:rotate(-6deg)}.card:nth-child(2).show{transform:translate(150px,-20px) rotate(4deg)}.card:nth-child(3).show{transform:translate(300px,30px) rotate(-3deg)}.card:nth-child(4).show{transform:translate(450px,-10px) rotate(7deg)}
+.cnt{font:12px 'Space Mono';opacity:.6;margin-top:10px}
+</style></head><body>
+
+<div class="lab">H2 · KIES WAT JE AANLEVERT, HET VLIEGT DE MACHINE IN (licht, klikbaar)</div>
+<div class="sec light"><div class="w"><div class="ctr"><h2>Make it yours.</h2><p class="lead">Klik wat je wilt toevoegen. De machine doet de rest.</p></div>
+<div class="h2g"><div class="chips" id="chips"><button data-p="brand">Jouw logo</button><button data-p="wedding">Namen en een datum</button><button data-p="opening">Een thema</button><button data-p="birthday">Een feest</button><small>WAT JIJ AANLEVERT</small></div>
+<div class="mc" id="m2"><div class="box"><span class="top"></span><div class="pan"><img id="p2" src="../media/panels/opening.jpg" alt=""></div><span class="kn k1"></span><span class="kn k2"></span><span class="slot"></span></div><div class="pole"></div></div>
+<div class="outp" id="o2"><img class="pr" alt=""><img class="pr" alt=""><img class="pr" alt=""><span class="note">← klik links om te starten</span></div></div>
+<div class="ctr"><a class="btn" href="#">Vraag een eigen editie aan →</a></div></div></div>
+
+<div class="lab">H3 · LOPENDE BAND: IDEEËN SCHUIVEN ERIN, PRINTS ERUIT (donker, speelt vanzelf)</div>
+<div class="sec dark"><div class="w"><div class="ctr"><h2>Make it yours.</h2><p class="lead">Jouw idee gaat erin. Prints in jouw stijl komen eruit.</p></div>
+<div class="belt"><div class="lane l"><div class="track"><span>jouw logo</span><span>een datum</span><span>namen</span><span>een thema</span><span>een sfeer</span><span>jouw kleuren</span><span>jouw logo</span><span>een datum</span><span>namen</span><span>een thema</span><span>een sfeer</span><span>jouw kleuren</span></div></div>
+<div class="mc"><div class="box"><div class="pan"><img src="../media/panels/wedding.jpg" alt=""></div><span class="kn k1"></span><span class="kn k2"></span><span class="slot"></span></div><div class="pole"></div></div>
+<div class="lane r"><div class="track"><img src="../media/panels/wedding.jpg" style="--r:-8deg" alt=""><img src="../media/panels/birthday.jpg" style="--r:5deg" alt=""><img src="../media/panels/brand.jpg" style="--r:-4deg" alt=""><img src="../media/panels/opening.jpg" style="--r:9deg" alt=""><img src="../media/panels/wedding.jpg" style="--r:-8deg" alt=""><img src="../media/panels/birthday.jpg" style="--r:5deg" alt=""><img src="../media/panels/brand.jpg" style="--r:-4deg" alt=""><img src="../media/panels/opening.jpg" style="--r:9deg" alt=""></div></div>
+<span class="cap" style="left:8%">WAT JIJ AANLEVERT</span><span class="cap" style="right:8%">WAT JE GASTEN MEENEMEN</span></div>
+<div class="ctr"><a class="btn" href="#">Vraag een eigen editie aan →</a></div></div></div>
+
+<div class="lab">H4 · DRAAI ZELF AAN DE KNOP: ELKE DRAAI PRINT WAT JE KRIJGT (donker, klikbaar)</div>
+<div class="sec dark"><div class="w h4"><div class="mc" id="m4"><div class="box"><div class="pan"><img src="../media/panels/brand.jpg" alt=""></div><span class="kn k1"></span><span class="kn k2" id="k4"></span><span class="slot"></span></div><div class="pole"></div><span class="hint">draai mij</span></div>
+<div><h2>Make it yours.</h2><p class="lead">Draai aan de knop en zie wat er in een eigen editie zit.</p>
+<div class="pile" id="pile"><div class="card"><i style="background-image:url(../media/panels/brand.jpg)"></i><b>Eigen voorpaneel</b><span>Jouw logo of thema op de machine.</span></div>
+<div class="card"><i style="background-image:url(../media/panels/wedding.jpg)"></i><b>Prints in jouw stijl</b><span>Elke print past bij je event.</span></div>
+<div class="card"><i style="background-image:url(../media/panels/birthday.jpg)"></i><b>Stickers en tattoos</b><span>Met je logo of namen.</span></div>
+<div class="card"><i style="background-image:url(../media/panels/opening.jpg)"></i><b>Wij regelen alles</b><span>Ontwerp, levering en plaatsing.</span></div></div>
+<p class="cnt" id="cnt">0 van 4 · draai aan de knop</p><a class="btn" href="#">Vraag een eigen editie aan →</a></div></div></div>
+
+<script>
+// H2
+const m2=document.getElementById('m2'),p2=document.getElementById('p2'),prs=[...document.querySelectorAll('#o2 .pr')],note=document.querySelector('#o2 .note');
+document.getElementById('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ document.querySelectorAll('#chips button').forEach(x=>x.classList.toggle('on',x===b));
+ const r=b.getBoundingClientRect(),t=m2.querySelector('.top').getBoundingClientRect(),f=document.createElement('span');f.className='fly';f.textContent=b.textContent;
+ f.style.left=r.left+scrollX+'px';f.style.top=r.top+scrollY+'px';document.body.appendChild(f);
+ prs.forEach(p=>p.classList.remove('show'));
+ requestAnimationFrame(()=>{f.style.left=t.left+scrollX+'px';f.style.top=t.top+scrollY-10+'px';f.style.transform='scale(.3)';f.style.opacity='0'});
+ setTimeout(()=>{f.remove();m2.classList.toggle('go');p2.src='../media/panels/'+b.dataset.p+'.jpg';note.textContent='Jouw editie, klaar om mee te nemen.';
+  prs.forEach((p,i)=>{p.src=p2.src;setTimeout(()=>p.classList.add('show'),300+i*150)})},700)});
+// H4
+const m4=document.getElementById('m4'),cards=[...document.querySelectorAll('#pile .card')];let n=0;
+m4.querySelectorAll('.kn').forEach(k=>k.addEventListener('click',()=>{m4.classList.toggle('go');if(n<cards.length){cards[n].classList.add('show');n++}else{cards.forEach(c=>c.classList.remove('show'));n=0}
+ document.getElementById('cnt').textContent=n+' van 4'+(n<4?' · draai nog eens':' · alles erin')}));
+</script>
+</body></html>
