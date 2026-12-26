@@ -26,7 +26,7 @@ header .btn{min-height:38px;padding:0 16px;font-size:13px}
 
 /* hero */
 .hero{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;text-align:center;padding:150px 20px 0}
-.hero video.bg{position:absolute;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);object-fit:cover;filter:blur(14px) saturate(1.05) brightness(.72);z-index:-2}
+.hero video.bg{position:absolute;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);object-fit:cover;filter:brightness(.8);z-index:-2}
 .hero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(43,15,22,.25),rgba(43,15,22,.15) 40%,var(--wine) 96%);z-index:-1}
 .hero .eyebrow{opacity:.85}
 .hero h1{font-family:'Bagel Fat One',sans-serif;font-weight:400;font-size:clamp(46px,8vw,104px);line-height:.98;margin:14px auto 18px;max-width:none;letter-spacing:-.01em}
@@ -325,7 +325,7 @@ section{padding:120px 24px}
 <header id="hd"><a class="wm" href="#">printsy.</a><button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false"><i></i><i></i></button><nav><a href="#voorwie">Voor wie</a><a href="#ervaring">De ervaring</a><a href="#yours">Eigen editie</a><a href="#formules">Formules</a><a href="#praktisch">Praktisch</a><span class="mono" style="opacity:.8"><b>NL</b> / EN</span><a class="btn" href="#offerte">Offerte aanvragen</a></nav></header>
 
 <section class="hero" id="top" style="padding-bottom:0">
-  <video class="bg" src="media/antwerp-loop.mp4" poster="media/poster.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
+  <video class="bg" id="bgv" src="media/hero-bg.mp4" poster="media/hero-bg.jpg" autoplay muted loop playsinline preload="auto" disablepictureinpicture aria-hidden="true"></video>
   <p class="mono eyebrow">Mini print vending machine voor events, winkels en merken</p>
   <h1>Small prints.<br>Big surprises.</h1>
   <p class="sub">Wij zetten onze machine op je markt, festival of in je winkel. Jouw bezoekers draaien aan de knop en nemen een klein kunstwerk mee naar huis.</p>
@@ -542,5 +542,9 @@ document.querySelectorAll('.tile .curl').forEach(c=>c.style.cssText='');
  document.querySelector('.tapz.r').onclick=()=>{const i=st.findIndex(x=>x.classList.contains('on'));st[(i+1)%3].click()};
  document.querySelector('.tapz.l').onclick=()=>{const i=st.findIndex(x=>x.classList.contains('on'));st[(i+2)%3].click()};
 })();
+
+// ── achtergrondvideo: opnieuw proberen af te spelen als de browser het eerst tegenhield ──
+(()=>{const v=$('bgv');if(!v)return;v.muted=true;const go=()=>{if(v.paused)v.play().catch(()=>{})};go();
+ ['touchstart','pointerdown','scroll','visibilitychange'].forEach(ev=>addEventListener(ev,go,{passive:true}))})();
 }</script>
 </body></html>
