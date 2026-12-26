@@ -167,6 +167,7 @@ section{padding:120px 24px}
   <h1>Small prints.<br>Big surprises.</h1>
   <p class="sub">Wij zetten onze machine op je markt, festival of in je winkel. Jouw bezoekers draaien aan de knop en nemen een klein kunstwerk mee naar huis.</p>
   <div class="ctas"><a class="btn" href="#offerte">Offerte aanvragen →</a><a class="btn ghost" href="#contact">Plan een call</a></div>
+  <div class="tabs" role="tablist" aria-label="Type event" id="tabs"></div>
 
   <div class="stage" id="offerte"><div class="win" id="win">
     <div class="bar"><span class="wm">printsy.</span><span style="opacity:.75">Offerte aanvragen · 3 stappen</span></div>
@@ -243,6 +244,7 @@ section{padding:120px 24px}
   </div>
 </section>
 
+<section class="excuse"><div class="wrap"><h3>Any excuse for a little surprise.</h3><ul class="occ"><li>weddings</li><li>brand launches</li><li>store openings</li><li>corporate events</li><li>pop-ups</li><li>festivals</li></ul></div></section>
 <section class="press" id="pers"><div class="wrap">
   <p class="src2">Gazet van Antwerpen schreef</p>
   <blockquote>"Mysterieuze verkoopautomaat met kleine postkaartjes van de stad verplaatst zich door Antwerpen"</blockquote>
@@ -263,8 +265,10 @@ section{padding:120px 24px}
 <script>{
 const $=id=>document.getElementById(id);
 const TYPES=[['Markten','Markt of braderie'],['Festivals','Festival of concert'],['Winkels','Winkel of vaste plek'],['Events','Lancering of bedrijfsevent'],['Bruiloften','Huwelijk of feest']];
+$('tabs').innerHTML=TYPES.map((t,i)=>`<button role="tab" aria-selected="${i?'false':'true'}" data-i="${i}">${t[0]}</button>`).join('');
 $('opts').innerHTML=TYPES.map((t,i)=>`<button class="opt" type="button" aria-pressed="${i?'false':'true'}" data-i="${i}">${t[0]}<small>${t[1]}</small></button>`).join('');
-const pick=i=>{document.querySelectorAll('#opts .opt').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==i))};
+const pick=i=>{document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.i==i));document.querySelectorAll('#opts .opt').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==i))};
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){pick(b.dataset.i);step(0);$('win').scrollIntoView({behavior:'smooth',block:'center'})}});
 $('opts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(b)pick(b.dataset.i)});
 let p=0;const panes=[...document.querySelectorAll('.pane')],bars=[...document.querySelectorAll('.steps i')];
 function step(n){p=n;panes.forEach((x,i)=>x.classList.toggle('on',i===n));bars.forEach((x,i)=>x.classList.toggle('on',i<=Math.min(n,2)));$('back').style.visibility=n&&n<3?'visible':'hidden';$('next').textContent=n===2?'Verstuur →':n===3?'Opnieuw':'Volgende →'}
