@@ -25,9 +25,9 @@ header .btn{min-height:38px;padding:0 16px;font-size:13px}
 @media(max-width:760px){header nav a:not(.btn),header nav span{display:none}}
 
 /* hero */
-.hero{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;text-align:center;padding:150px 20px 0}
+.hero{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;clip-path:inset(0);isolation:isolate;text-align:center;padding:150px 20px 0}
 .hero video.bg{position:absolute;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);object-fit:cover;filter:brightness(.8);z-index:-2}
-.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(43,15,22,.25),rgba(43,15,22,.15) 40%,var(--wine) 96%);z-index:-1}
+.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(43,15,22,.25),rgba(43,15,22,.15) 40%,var(--wine) 92%,var(--wine));z-index:-1}
 .hero .eyebrow{opacity:.85}
 .hero h1{font-family:'Bagel Fat One',sans-serif;font-weight:400;font-size:clamp(46px,8vw,104px);line-height:.98;margin:14px auto 18px;max-width:none;letter-spacing:-.01em}
 .hero p.sub{font-size:18px;max-width:46ch;margin:0 auto 26px;opacity:.92}
