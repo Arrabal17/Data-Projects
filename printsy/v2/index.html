@@ -616,6 +616,21 @@ footer .wm::after{color:var(--red)}
 .talk .tko .btn{background:#E0164F!important;color:#fff!important;padding:12px 22px;border-radius:999px}
 .talk .tko .btn:hover{background:#fff!important;color:var(--red)!important}
 .tform .opts .opt{padding:7px 12px!important;font-size:13px!important;min-height:0!important;line-height:1.2}
+.mkmach.real{width:250px;margin-left:-125px;filter:drop-shadow(0 34px 40px rgba(43,15,22,.3))}
+.mkmach.real .mbody{display:block;width:100%;height:auto;position:relative;z-index:2}
+.mkmach.real .pan{position:absolute;left:7.6%;top:3.2%;width:85%;height:52.4%;z-index:3;border-radius:2px;overflow:hidden;aspect-ratio:auto;background:#fff}
+.mkmach.real .pan::after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.25),transparent 40%);pointer-events:none}
+.mkmach.real .kn{position:absolute;top:65%;width:34%;height:16%;bottom:auto;background:none;z-index:4;border-radius:50%;transition:transform .6s cubic-bezier(.4,1.6,.5,1)}
+.mkmach.real .kn::after{display:none}.mkmach.real .k1{left:13%}.mkmach.real .k2{left:53%;right:auto}
+.mkmach.real.go .kn{transform:none}
+.mkmach.real.go .mbody{animation:mshake .5s}
+@keyframes mshake{0%,100%{transform:none}30%{transform:rotate(-1deg)}60%{transform:rotate(.8deg)}}
+.mkmach.real .mkprint{top:57%;width:80px;margin-left:-40px;z-index:1}
+.mkmach.real.out .mkprint{animation:mkdrop2 1s cubic-bezier(.3,1.3,.5,1) forwards}
+@keyframes mkdrop2{0%{transform:translateY(-40px);opacity:0}20%{opacity:1}100%{transform:translate(110px,150px) rotate(10deg);opacity:1}}
+@media(max-width:1000px){.mkmach.real{width:180px;margin:10px auto 40px}.mkmach.real .mkprint{width:60px;margin-left:-30px}
+ @keyframes mkdrop2{0%{transform:translateY(-30px);opacity:0}20%{opacity:1}100%{transform:translate(90px,100px) rotate(10deg);opacity:1}}}
+@media (prefers-reduced-motion:reduce){.mkmach.real.go .mbody{animation:none}.mkmach.real.out .mkprint{animation:none;opacity:1;transform:translate(110px,150px) rotate(10deg)}}
 </style><script>document.documentElement.classList.add('js')</script></head><body>
 
 <header id="hd"><a class="wm" href="#">printsy.</a><button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false"><i></i><i></i></button><nav><a href="#ervaring">De ervaring</a><a href="#stad">Plekken</a><a href="#yours">Eigen editie</a><a href="#formules">Formules</a><a href="#praktisch">Praktisch</a><span class="mono" style="opacity:.8"><b>NL</b> / EN</span><a class="btn" href="#offerte">Offerte aanvragen</a></nav></header>
@@ -683,7 +698,7 @@ footer .wm::after{color:var(--red)}
       <div class="mkchips" id="mkchips"><button type="button" data-p="brand">Jouw logo</button><button type="button" data-p="wedding" class="on">Namen + datum</button><button type="button" data-p="opening">Een thema</button><button type="button" data-p="birthday">Een feest</button></div></div>
     <div class="ost o3"><b>03</b><h3>Wij plaatsen</h3><p>We brengen de machine en zetten ze klaar.</p></div>
     <div class="ost o4"><b>04</b><h3>Bezoekers draaien</h3><p>Ze nemen een print in jouw stijl mee naar huis.</p></div>
-    <div class="mkmach" id="mkm" aria-hidden="true"><div class="box"><div class="pan"><img id="mkp" src="media/panels/wedding.jpg" alt=""></div><span class="kn k1"></span><span class="kn k2"></span><span class="slot"></span></div><img class="mkprint" id="mkpr" src="media/panels/wedding.jpg" alt=""><div class="pole"></div></div>
+    <div class="mkmach real" id="mkm" aria-hidden="true"><img class="mbody" src="media/machine-cutout.png" alt=""><div class="pan"><img id="mkp" src="media/panels/wedding.jpg" alt=""></div><span class="kn k1"></span><span class="kn k2"></span><img class="mkprint" id="mkpr" src="media/panels/wedding.jpg" alt=""></div>
   </div>
   <p class="mkcta"><a class="btn red" href="#offerte">Vraag een eigen editie aan →</a></p>
 </div></section>
