@@ -533,6 +533,39 @@ footer .wm::after{color:var(--red)}
 @keyframes swin{from{transform:translateY(85%);opacity:0}to{transform:none;opacity:1}}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media(max-width:760px){.excuse{padding-top:56px!important;padding-bottom:56px!important}.exl{font-size:32px}}
+
+/* make it yours + boeking */
+.mk{background:var(--cream);color:var(--ink)}.mk h2.big{color:var(--red)}
+.mkgrid{display:grid;grid-template-columns:minmax(0,1.15fr) 220px minmax(0,.85fr);gap:48px;align-items:center;margin-top:40px}
+.mksteps{list-style:none;margin:0;padding:0;position:relative}
+.mksteps::before{content:'';position:absolute;left:15px;top:18px;bottom:18px;border-left:2px dashed #E3C9CF}
+.mksteps li{display:flex;gap:18px;padding:12px 0;position:relative}
+.mksteps b{flex:none;width:32px;height:32px;border-radius:50%;background:var(--cream);border:2px solid #E3C9CF;color:var(--red);font:700 11px 'Space Mono';display:grid;place-items:center;position:relative;z-index:1}
+.mksteps li.hot b{background:var(--red);border-color:var(--red);color:#fff}
+.mksteps h3{margin:4px 0 2px;font-size:18px}.mksteps h3::before{display:none}.mksteps p{margin:0;color:#5E4C53;font-size:15px}
+.mkchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.mkchips button{border:1.5px solid #E3D6CF;background:#fff;border-radius:999px;padding:8px 14px;font:500 14px 'DM Sans';color:var(--ink);cursor:pointer;transition:all .2s}
+.mkchips button:hover{border-color:var(--red)}.mkchips button.on{background:var(--red);border-color:var(--red);color:#fff}
+.mkmach .box{background:var(--red);border-radius:16px 16px 10px 10px;padding:14px 14px 56px;position:relative;box-shadow:0 30px 50px rgba(43,15,22,.25)}
+.mkmach .pan{position:relative;aspect-ratio:3/4;border-radius:8px;overflow:hidden;background:#fff}
+.mkmach .pan img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mkmach .pan img.in{animation:panin .6s cubic-bezier(.6,0,.2,1)}
+@keyframes panin{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+.mkmach .kn{position:absolute;bottom:14px;width:28px;height:28px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#ccd1d6 60%,#a3aab2);transition:transform .6s cubic-bezier(.4,1.6,.5,1)}
+.mkmach .kn::after{content:'';position:absolute;left:50%;top:5px;bottom:5px;width:5px;margin-left:-2.5px;border-radius:3px;background:#9aa2aa}
+.mkmach .k1{left:44px}.mkmach .k2{right:44px}.mkmach.go .kn{transform:rotate(180deg)}
+.mkmach .slot{position:absolute;left:50%;bottom:-6px;width:90px;height:8px;margin-left:-45px;background:#1a070c;border-radius:4px}
+.mkmach .intake{position:absolute;left:50%;top:-6px;width:70px;height:8px;margin-left:-35px;background:#1a070c;border-radius:4px}
+.mkmach .pole{width:18px;height:60px;margin:0 auto;background:linear-gradient(90deg,#b9bec4,#eef0f2,#b9bec4)}
+.mkout{position:relative;height:280px}
+.mkout .pr{position:absolute;left:0;top:30px;width:104px;border-radius:6px;box-shadow:0 12px 24px rgba(43,15,22,.25);transition:all .6s cubic-bezier(.3,1.4,.5,1)}
+.mkout .pr:nth-child(1){transform:rotate(-10deg)}.mkout .pr:nth-child(2){transform:translate(66px,-24px) rotate(5deg)}.mkout .pr:nth-child(3){transform:translate(132px,22px) rotate(14deg)}
+.mkout.reset .pr{opacity:0;transform:translate(-80px,60px) scale(.5)!important;transition:none}
+.mkout p{position:absolute;left:0;bottom:0;margin:0;font-size:14px;color:#5E4C53}
+.mkfly{position:absolute;z-index:50;background:var(--red);color:#fff;border-radius:999px;padding:8px 14px;font:500 14px 'DM Sans';pointer-events:none;transition:all .7s cubic-bezier(.5,0,.3,1)}
+.mkcta{margin:30px 0 0}
+@media(max-width:900px){.mkgrid{grid-template-columns:150px 1fr;gap:20px 24px}.mksteps{grid-column:1/-1}.mkmach{width:150px}.mkmach .box{padding:10px 10px 42px}.mkmach .kn{width:22px;height:22px;bottom:10px}.mkmach .k1{left:28px}.mkmach .k2{right:28px}.mkout{height:200px}.mkout .pr{width:70px}.mkout .pr:nth-child(2){transform:translate(44px,-20px) rotate(5deg)}.mkout .pr:nth-child(3){transform:translate(88px,18px) rotate(14deg)}}
+@media (prefers-reduced-motion:reduce){.mkout .pr,.mkmach .kn,.mkfly{transition:none!important}.mkmach .pan img.in{animation:none}}
 </style><script>document.documentElement.classList.add('js')</script></head><body>
 
 <header id="hd"><a class="wm" href="#">printsy.</a><button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false"><i></i><i></i></button><nav><a href="#ervaring">De ervaring</a><a href="#stad">Plekken</a><a href="#yours">Eigen editie</a><a href="#formules">Formules</a><a href="#praktisch">Praktisch</a><span class="mono" style="opacity:.8"><b>NL</b> / EN</span><a class="btn" href="#offerte">Offerte aanvragen</a></nav></header>
@@ -591,18 +624,21 @@ footer .wm::after{color:var(--red)}
   <h2 class="exl">Any excuse for a little <span class="slotw"><span class="sw" id="sw">wedding</span><span class="sgap" aria-hidden="true"></span></span>.</h2>
   <p class="sr-only">Voor bruiloften, merklanceringen, winkelopeningen, festivals, pop-ups, bedrijfsfeesten en verjaardagen.</p>
 </div></section>
-<section class="yours" id="yours">
-  <div class="wrap ygrid">
-    <div><h2 class="big">Make it yours.</h2><p data-short="Een eigen editie, van voorpaneel tot print.">Voor events en merken maken we een eigen editie, van het voorpaneel tot wat eruit komt.</p>
-      <ul class="ylist"><li>Mini prints in de stijl van jouw merk of event</li><li>Stickers met je logo of namen</li><li>Gepersonaliseerde tattoos</li><li>Een machine in jouw concept</li></ul></div>
-    <div class="panels">
-      <figure class="reveal"><img src="media/panels/opening.jpg" alt="Voorpaneel Store opening" loading="lazy"><figcaption>Openings</figcaption></figure>
-      <figure class="reveal"><img src="media/panels/birthday.jpg" alt="Voorpaneel verjaardag" loading="lazy"><figcaption>Birthdays</figcaption></figure>
-      <figure class="reveal"><img src="media/panels/brand.jpg" alt="Voorpaneel brand activation" loading="lazy"><figcaption>Brands</figcaption></figure>
-      <figure class="reveal"><img src="media/panels/wedding.jpg" alt="Voorpaneel huwelijk" loading="lazy"><figcaption>Weddings</figcaption></figure>
-    </div>
+<section class="mk" id="yours"><div class="wrap">
+  <div class="mkhead"><h2 class="big">Make it yours.</h2><p class="lead" data-short="Van jouw idee tot een machine vol eigen prints, in vier stappen.">Van jouw idee tot een machine vol eigen prints. Zo verloopt een boeking.</p></div>
+  <div class="mkgrid">
+    <ol class="mksteps">
+      <li><b>01</b><div><h3>Aanvraag of call</h3><p>Vraag een offerte aan of plan een korte call.</p></div></li>
+      <li class="hot"><b>02</b><div><h3>Maak het van jou</h3><p>Kies een editie of geef ons je idee. Probeer het:</p>
+        <div class="mkchips" id="mkchips"><button type="button" data-p="brand">Jouw logo</button><button type="button" data-p="wedding">Namen en een datum</button><button type="button" data-p="opening">Een thema</button><button type="button" data-p="birthday">Een feest</button></div></div></li>
+      <li><b>03</b><div><h3>Wij plaatsen</h3><p>We brengen de machine en zetten ze klaar.</p></div></li>
+      <li><b>04</b><div><h3>Bezoekers draaien</h3><p>Ze nemen een print in jouw stijl mee naar huis.</p></div></li>
+    </ol>
+    <div class="mkmach" id="mkm" aria-hidden="true"><div class="box"><span class="intake"></span><div class="pan"><img id="mkp" src="media/panels/opening.jpg" alt=""></div><span class="kn k1"></span><span class="kn k2"></span><span class="slot"></span></div><div class="pole"></div></div>
+    <div class="mkout" id="mko"><img class="pr" alt="" src="media/panels/opening.jpg"><img class="pr" alt="" src="media/panels/opening.jpg"><img class="pr" alt="" src="media/panels/opening.jpg"><p id="mknote">Kies een idee bij stap 02</p></div>
   </div>
-</section>
+  <p class="mkcta"><a class="btn red" href="#offerte">Vraag een eigen editie aan →</a></p>
+</div></section>
 <section class="price" id="formules"><div class="wrap">
   <h2 class="big">Formules</h2>
   <p class="lead" data-short="Elke formule is aan te passen.">Elke formule is aan te passen. Een eigen editie kan bij elke formule.</p>
@@ -613,16 +649,7 @@ footer .wm::after{color:var(--red)}
   </div>
   <p class="ex">Voorbeeldprijzen en -inhoud, nog te bevestigen door Printsy. Prijzen excl. btw.</p>
 </div></section>
-<section class="book4" id="boeking"><div class="wrap">
-  <h2 class="big">Zo verloopt een boeking.</h2>
-  <p class="lead" data-short="Vier stappen, wij doen het meeste werk.">Vier stappen van aanvraag tot draaiende bezoekers. Wij doen het meeste werk.</p>
-  <ol class="s4">
-    <li class="reveal"><span class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 12h32a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4H22l-8 7v-7H8a4 4 0 0 1-4-4V16a4 4 0 0 1 4-4z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><circle class="dt" cx="16" cy="23" r="2.2" fill="currentColor"/><circle class="dt" cx="24" cy="23" r="2.2" fill="currentColor"/><circle class="dt" cx="32" cy="23" r="2.2" fill="currentColor"/></svg></span><b>01</b><h3>Aanvraag of call</h3><p>Je vraagt een offerte aan of plant een korte call.</p></li>
-    <li class="reveal"><span class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="6" width="28" height="36" rx="3" fill="none" stroke="currentColor" stroke-width="2.6"/><path class="wv" d="M15 14q2.5-3 5 0t5 0t5 0t5 0" fill="none" stroke="currentColor" stroke-width="2.2"/><rect x="15" y="22" width="18" height="3" rx="1.5" fill="currentColor" opacity=".5"/><rect x="15" y="29" width="12" height="3" rx="1.5" fill="currentColor" opacity=".5"/></svg></span><b>02</b><h3>Editie kiezen</h3><p>We kiezen samen een bestaande editie, of ontwerpen een eigen editie.</p></li>
-    <li class="reveal"><span class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><g class="tr"><rect x="4" y="16" width="26" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M30 21h7l5 5v6H30z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><circle cx="12" cy="35" r="3.4" fill="var(--cream)" stroke="currentColor" stroke-width="2.4"/><circle cx="35" cy="35" r="3.4" fill="var(--cream)" stroke="currentColor" stroke-width="2.4"/></g></svg></span><b>03</b><h3>Wij plaatsen</h3><p>We brengen de machine, zetten ze klaar en vullen bij waar nodig.</p></li>
-    <li class="reveal"><span class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="16" fill="none" stroke="currentColor" stroke-width="2.6"/><g class="kb"><rect x="21.5" y="11" width="5" height="26" rx="2.5" fill="currentColor"/></g></svg></span><b>04</b><h3>Bezoekers draaien</h3><p>Jouw bezoekers draaien aan de knop. Jij krijgt de buzz.</p></li>
-  </ol>
-</div></section>
+
 <section class="quote" id="offerte"><div class="wrap">
   <h2 class="big">Hoe wil je starten?</h2>
   <div class="start2">
@@ -782,7 +809,7 @@ document.querySelectorAll('.tile .curl').forEach(c=>c.style.cssText='');
  ['touchstart','pointerdown','scroll','visibilitychange'].forEach(ev=>addEventListener(ev,go,{passive:true}))})();
 
 // ── 6 · schudden: snel over de machine of het logo bewegen laat ze even wiebelen ──
-(()=>{const T='.wm,.mm,.panels figure,.story .film';let lx=0,ly=0,lt=0;
+(()=>{const T='.wm,.mm,.mkmach,.story .film';let lx=0,ly=0,lt=0;
  addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const now=performance.now(),dt=now-lt||16,v=Math.hypot(e.clientX-lx,e.clientY-ly)/dt;lx=e.clientX;ly=e.clientY;lt=now;
   if(v<2.2)return;const el=e.target.closest&&e.target.closest(T);if(!el||el._sh)return;el._sh=1;el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake');
   setTimeout(()=>{el.classList.remove('shake');el._sh=0},900)},{passive:true});
@@ -843,5 +870,19 @@ requestAnimationFrame(()=>document.querySelector('.h1clip')?.classList.add('go')
  ['next','back'].forEach(id=>$(id).addEventListener('click',spin));
  document.querySelectorAll('a[href="#offerte"]').forEach(x=>x.addEventListener('click',()=>open(false)));
  if(location.hash==='#offerte')open(false);window.openBook=()=>open(true)})();
+
+// make it yours: idee vliegt de machine in
+(()=>{const m=$('mkm'),img=$('mkp'),out=$('mko'),note=$('mknote'),prs=[...out.querySelectorAll('.pr')],red=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ $('mkchips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  $('mkchips').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
+  const src='media/panels/'+b.dataset.p+'.jpg';
+  const done=()=>{m.classList.toggle('go');img.src=src;img.classList.remove('in');void img.offsetWidth;img.classList.add('in');
+   out.classList.add('reset');prs.forEach(p=>p.src=src);void out.offsetWidth;
+   setTimeout(()=>{out.classList.remove('reset')},350);note.textContent='Jouw editie, klaar om mee te nemen.'};
+  if(red){done();return}
+  const r=b.getBoundingClientRect(),t=m.querySelector('.intake').getBoundingClientRect(),f=document.createElement('span');f.className='mkfly';f.textContent=b.textContent;
+  f.style.left=r.left+scrollX+'px';f.style.top=r.top+scrollY+'px';document.body.appendChild(f);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{f.style.left=t.left+scrollX+'px';f.style.top=t.top+scrollY-12+'px';f.style.transform='scale(.3)';f.style.opacity='0'}));
+  setTimeout(()=>{f.remove();done()},700)})})();
 }</script>
 </body></html>
