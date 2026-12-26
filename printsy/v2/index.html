@@ -846,7 +846,7 @@ document.querySelectorAll('.tile .curl').forEach(c=>c.style.cssText='');
  ['touchstart','pointerdown','scroll','visibilitychange'].forEach(ev=>addEventListener(ev,go,{passive:true}))})();
 
 // ── 6 · schudden: snel over de machine of het logo bewegen laat ze even wiebelen ──
-(()=>{const T='.wm,.mm,.story .film';let lx=0,ly=0,lt=0;
+(()=>{const T='.wm,.mm';let lx=0,ly=0,lt=0;
  addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const now=performance.now(),dt=now-lt||16,v=Math.hypot(e.clientX-lx,e.clientY-ly)/dt;lx=e.clientX;ly=e.clientY;lt=now;
   if(v<2.2)return;const el=e.target.closest&&e.target.closest(T);if(!el||el._sh)return;el._sh=1;el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake');
   setTimeout(()=>{el.classList.remove('shake');el._sh=0},900)},{passive:true});
