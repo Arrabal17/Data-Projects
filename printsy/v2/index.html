@@ -441,9 +441,32 @@ footer .wm::after{color:var(--red)}
 
 @media (hover:hover){.lgal .lp{transition:outline-color .2s,opacity .3s,filter .35s}
 .lgal:has(.lp:hover) .lp:not(:hover){filter:brightness(.72) saturate(.85)}}
+
+/* ───── boeking in 4 stappen ───── */
+.book4{background:var(--cream);color:var(--ink);padding-bottom:30px}.book4 h2.big{color:var(--red)}
+.s4{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:s;position:relative}
+.s4::before{content:'';position:absolute;left:12%;right:12%;top:44px;border-top:2px dashed #E3C9CF;z-index:0}
+.s4 li{position:relative;z-index:1;background:#fff;border-radius:20px;padding:26px 22px 24px;box-shadow:0 1px 0 #E8DCD3;transition:transform .3s cubic-bezier(.3,1.5,.5,1)}
+.s4 li:hover{transform:translateY(-4px)}
+.s4 .ic{display:grid;place-items:center;width:56px;height:56px;border-radius:16px;background:#FCEFF2;color:var(--red);margin-bottom:16px}
+.s4 .ic svg{width:34px;height:34px;overflow:visible}
+.s4 b{font:700 12px 'Space Mono';color:var(--red);letter-spacing:.08em}
+.s4 h3{margin:4px 0 6px;font-size:19px}.s4 p{margin:0;color:#5E4C53;font-size:15px}
+.s4 li:hover .dt{animation:dot 1s infinite}.s4 li:hover .dt:nth-of-type(2){animation-delay:.15s}.s4 li:hover .dt:nth-of-type(3){animation-delay:.3s}
+@keyframes dot{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-3px)}}
+.s4 li:hover .wv{animation:wv 1.2s linear infinite}
+@keyframes wv{to{transform:translateX(-5px)}}
+.s4 li:hover .tr{animation:drive 1.1s ease-in-out infinite}
+@keyframes drive{0%,100%{transform:translateX(0)}50%{transform:translateX(4px)}}
+.s4 .kb{transform-box:view-box;transform-origin:24px 24px;transition:transform .6s cubic-bezier(.5,1.6,.4,1)}
+.s4 li:hover .kb{transform:rotate(180deg)}
+.dt{transform-box:fill-box}
+@media(max-width:820px){.s4{grid-template-columns:1fr;gap:10px}.s4::before{left:46px;right:auto;top:30px;bottom:30px;border-top:0;border-left:2px dashed #E3C9CF}
+ .s4 li{display:grid;grid-template-columns:56px 1fr;column-gap:16px;padding:16px}.s4 .ic{grid-row:span 3;margin:0}.s4 h3{font-size:17px;margin:2px 0 4px}}
+@media (prefers-reduced-motion:reduce){.s4 li:hover *{animation:none!important}}
 </style><script>document.documentElement.classList.add('js')</script></head><body>
 
-<header id="hd"><a class="wm" href="#">printsy.</a><button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false"><i></i><i></i></button><nav><a href="#voorwie">Voor wie</a><a href="#ervaring">De ervaring</a><a href="#yours">Eigen editie</a><a href="#formules">Formules</a><a href="#praktisch">Praktisch</a><span class="mono" style="opacity:.8"><b>NL</b> / EN</span><a class="btn" href="#offerte">Offerte aanvragen</a></nav></header>
+<header id="hd"><a class="wm" href="#">printsy.</a><button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false"><i></i><i></i></button><nav><a href="#stad">Plekken</a><a href="#ervaring">De ervaring</a><a href="#yours">Eigen editie</a><a href="#formules">Formules</a><a href="#praktisch">Praktisch</a><span class="mono" style="opacity:.8"><b>NL</b> / EN</span><a class="btn" href="#offerte">Offerte aanvragen</a></nav></header>
 
 <section class="hero" id="top" style="padding-bottom:0">
   <video class="bg" id="bgv" src="media/hero-bg.mp4?v=4" poster="media/hero-bg.jpg?v=4" autoplay muted loop playsinline preload="auto" disablepictureinpicture aria-hidden="true"></video>
@@ -453,7 +476,7 @@ footer .wm::after{color:var(--red)}
   <div class="ctas"><a class="btn" href="#offerte">Offerte aanvragen →</a><a class="btn ghost" href="#contact">Plan een call</a></div>
   <p class="tq">Waar wil je de machine zetten?</p>
   <div class="tabs" role="tablist" aria-label="Type event" id="tabs"></div>
-  <div class="tpanel" id="tpanel" role="tabpanel" aria-live="polite"><p class="tline" id="tline"></p><a class="tlink" id="tlink" href="#voorwie"></a></div>
+  <div class="tpanel" id="tpanel" role="tabpanel" aria-live="polite"><p class="tline" id="tline"></p><a class="tlink" id="tlink" href="#stad"></a></div>
 
   <div class="stage" id="ervaring"><div class="win" id="win">
     <div class="bar"><span class="wm">printsy.</span><span style="opacity:.75">De ervaring voor je bezoekers</span></div>
@@ -492,21 +515,6 @@ footer .wm::after{color:var(--red)}
 </section>
 
 
-<section class="who" id="voorwie"><div class="wrap">
-  <h2 class="big">Een machine die mensen doet stoppen.</h2>
-  <div class="who3">
-    <div class="reveal"><h3>Markten &amp; festivals</h3><p data-short="Bezoekers blijven staan en nemen iets mee naar huis.">Een plek waar bezoekers samenkomen, even blijven staan en iets meenemen naar huis. Goed voor sfeer en voor foto's op sociale media.</p></div>
-    <div class="reveal"><h3>Winkels &amp; vaste plekken</h3><p data-short="Een reden om binnen te lopen, en om terug te komen.">Een reden om binnen te lopen, en om terug te komen voor de volgende print van de reeks.</p></div>
-    <div class="reveal"><h3>Merken &amp; events</h3><p data-short="Openingen, lanceringen en feesten, in jouw stijl.">Lanceringen, openingen, bedrijfsfeesten en bruiloften, met een eigen editie in jouw stijl.</p></div>
-  </div>
-  <h3 class="sub2">Zo verloopt een boeking</h3>
-  <ol class="flow">
-    <li><b>1</b><span>Je vraagt een offerte aan of plant een call.</span></li>
-    <li><b>2</b><span>We kiezen samen een editie, of ontwerpen een eigen editie.</span></li>
-    <li><b>3</b><span>We brengen de machine en zetten ze klaar.</span></li>
-    <li><b>4</b><span>Jouw bezoekers draaien. Jij krijgt de buzz.</span></li>
-  </ol>
-</div></section>
 
 <section class="yours" id="yours">
   <div class="wrap ygrid">
@@ -552,6 +560,16 @@ footer .wm::after{color:var(--red)}
   <a class="src" href="https://www.gva.be/regio/antwerpen/regio-antwerpen/antwerpen/mysterieuze-verkoopautomaat-met-kleine-postkaartjes-van-de-stad-verplaatst-zich-door-antwerpen/166716574.html">Lees het artikel op gva.be →</a>
 </div></section>
 
+<section class="book4" id="boeking"><div class="wrap">
+  <h2 class="big">Zo verloopt een boeking.</h2>
+  <p class="lead" data-short="Vier stappen, wij doen het meeste werk.">Vier stappen van aanvraag tot draaiende bezoekers. Wij doen het meeste werk.</p>
+  <ol class="s4">
+    <li class="reveal"><span class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 12h32a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4H22l-8 7v-7H8a4 4 0 0 1-4-4V16a4 4 0 0 1 4-4z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><circle class="dt" cx="16" cy="23" r="2.2" fill="currentColor"/><circle class="dt" cx="24" cy="23" r="2.2" fill="currentColor"/><circle class="dt" cx="32" cy="23" r="2.2" fill="currentColor"/></svg></span><b>01</b><h3>Aanvraag of call</h3><p>Je vraagt een offerte aan of plant een korte call.</p></li>
+    <li class="reveal"><span class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="6" width="28" height="36" rx="3" fill="none" stroke="currentColor" stroke-width="2.6"/><path class="wv" d="M15 14q2.5-3 5 0t5 0t5 0t5 0" fill="none" stroke="currentColor" stroke-width="2.2"/><rect x="15" y="22" width="18" height="3" rx="1.5" fill="currentColor" opacity=".5"/><rect x="15" y="29" width="12" height="3" rx="1.5" fill="currentColor" opacity=".5"/></svg></span><b>02</b><h3>Editie kiezen</h3><p>We kiezen samen een bestaande editie, of ontwerpen een eigen editie.</p></li>
+    <li class="reveal"><span class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><g class="tr"><rect x="4" y="16" width="26" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M30 21h7l5 5v6H30z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><circle cx="12" cy="35" r="3.4" fill="var(--cream)" stroke="currentColor" stroke-width="2.4"/><circle cx="35" cy="35" r="3.4" fill="var(--cream)" stroke="currentColor" stroke-width="2.4"/></g></svg></span><b>03</b><h3>Wij plaatsen</h3><p>We brengen de machine, zetten ze klaar en vullen bij waar nodig.</p></li>
+    <li class="reveal"><span class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="16" fill="none" stroke="currentColor" stroke-width="2.6"/><g class="kb"><rect x="21.5" y="11" width="5" height="26" rx="2.5" fill="currentColor"/></g></svg></span><b>04</b><h3>Bezoekers draaien</h3><p>Jouw bezoekers draaien aan de knop. Jij krijgt de buzz.</p></li>
+  </ol>
+</div></section>
 <section class="quote" id="offerte"><div class="wrap qgrid">
   <div><h2 class="big">Vraag een offerte aan.</h2><p class="lead" data-short="Drie korte stappen, wij doen de rest.">Drie korte stappen. We komen snel terug met een voorstel op maat.</p></div>
   <div class="book" id="book">
@@ -576,7 +594,7 @@ footer .wm::after{color:var(--red)}
 </div></section>
 
 <a class="btn red mcta" href="#offerte">Offerte aanvragen →</a>
-<div class="mmenu" id="mmenu" hidden><a href="#voorwie">Voor wie</a><a href="#ervaring">De ervaring</a><a href="#yours">Eigen editie</a><a href="#formules">Formules</a><a href="#praktisch">Praktisch</a><a href="#contact">Contact</a><a class="btn red" href="#offerte">Offerte aanvragen →</a><p class="mlang">NL / EN</p></div>
+<div class="mmenu" id="mmenu" hidden><a href="#stad">Plekken</a><a href="#ervaring">De ervaring</a><a href="#yours">Eigen editie</a><a href="#formules">Formules</a><a href="#praktisch">Praktisch</a><a href="#contact">Contact</a><a class="btn red" href="#offerte">Offerte aanvragen →</a><p class="mlang">NL / EN</p></div>
 <div class="knobdial" id="knobdial" aria-hidden="true"><i></i></div>
 <footer><span class="wm">printsy.</span><span style="opacity:.7">One turn. One surprise. Something to keep.</span><a href="https://www.instagram.com/printsy.club/">@printsy.club</a></footer>
 
@@ -593,13 +611,13 @@ $('opts').innerHTML=TYPES.map((t,i)=>`<button class="opt" type="button" aria-pre
 const pick=i=>{document.querySelectorAll('#tabs button').forEach(b=>{b.setAttribute('aria-selected',b.dataset.i==i);b.classList.remove('turn');if(b.dataset.i==i){void b.offsetWidth;b.classList.add('turn')}});document.querySelectorAll('#opts .opt').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==i))};
 // ── hero-tabs: de hero past zich aan per type (CLIPS per type kan later een eigen achtergrondvideo geven) ──
 const HERO=[
- {subm:'Tussen de kraampjes blijven bezoekers staan en nemen ze een klein kunstwerk mee.',sub:'Op je markt staat de machine tussen de kraampjes. Bezoekers blijven staan, draaien aan de knop en nemen een klein kunstwerk mee naar huis.',line:'Meer volk dat blijft staan, en een souvenir dat aan jouw markt doet denken.',link:'Bekijk het aanbod voor markten',to:'#voorwie'},
- {subm:'Tussen twee optredens door draaien bezoekers voor een print om te houden.',sub:'Op je festival is de machine een plek om af te spreken. Tussen twee optredens door draaien bezoekers aan de knop voor een print om te houden.',line:'Een tastbare herinnering aan je festival, in een editie in jouw stijl.',link:'Bekijk het aanbod voor festivals',to:'#voorwie'},
+ {subm:'Tussen de kraampjes blijven bezoekers staan en nemen ze een klein kunstwerk mee.',sub:'Op je markt staat de machine tussen de kraampjes. Bezoekers blijven staan, draaien aan de knop en nemen een klein kunstwerk mee naar huis.',line:'Meer volk dat blijft staan, en een souvenir dat aan jouw markt doet denken.',link:'Bekijk waar we al stonden',to:'#stad'},
+ {subm:'Tussen twee optredens door draaien bezoekers voor een print om te houden.',sub:'Op je festival is de machine een plek om af te spreken. Tussen twee optredens door draaien bezoekers aan de knop voor een print om te houden.',line:'Een tastbare herinnering aan je festival, in een editie in jouw stijl.',link:'Bekijk waar we al stonden',to:'#stad'},
  {subm:'De machine trekt mensen binnen, en ze komen terug voor de volgende print.',sub:'In je winkel trekt de machine nieuwe mensen binnen. Ze komen terug voor de volgende print uit de reeks.',line:'Meer passage en terugkerende klanten, wij vullen bij en wisselen edities.',link:'Bekijk de formule Vaste plek',to:'#formules'},
  {subm:'Een machine in jullie huisstijl. Gasten nemen jullie merk mee naar huis.',sub:'Op je lancering of bedrijfsevent komt er een machine in jullie huisstijl. Gasten draaien aan de knop en nemen jullie merk mee naar huis.',line:'Een merkactivatie die mensen fotograferen en delen.',link:'Bekijk wat een eigen editie kan',to:'#yours'},
  {subm:'Gasten draaien voor een print met jullie namen en datum.',sub:'Op je trouw of feest draaien gasten aan de knop voor een print met jullie namen en datum. Een cadeautje dat ze echt houden.',line:'Een eigen editie met jullie namen, als bedankje voor je gasten.',link:'Bekijk wat een eigen editie kan',to:'#yours'}];
 const SUBEL=document.querySelector('.hero .sub'),SUB0=SUBEL.dataset.long||SUBEL.textContent,SUB0M=SUBEL.dataset.short;let cur=-1;
-const heroType=i=>{if(i===cur)i=-1;cur=i;const h=i<0?{sub:SUB0,subm:SUB0M,line:'',link:'',to:'#voorwie'}:HERO[i];document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.i==i));
+const heroType=i=>{if(i===cur)i=-1;cur=i;const h=i<0?{sub:SUB0,subm:SUB0M,line:'',link:'',to:'#stad'}:HERO[i];document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.i==i));
  const sub=document.querySelector('.hero .sub'),tp=$('tpanel');sub.classList.add('fade');tp.classList.add('fade');
  setTimeout(()=>{sub.textContent=(matchMedia('(max-width:760px)').matches&&h.subm)?h.subm:h.sub;$('tline').textContent=h.line;$('tlink').textContent=h.link+' →';$('tlink').href=h.to;tp.hidden=i<0;sub.classList.remove('fade');tp.classList.remove('fade')},180);
  if(i>=0)pick(i);};
