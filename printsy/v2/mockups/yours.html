@@ -48,6 +48,39 @@ img{display:block}
 .ba .l{position:absolute;bottom:12px;font:11px 'Space Mono';background:rgba(0,0,0,.55);color:#fff;padding:4px 8px;border-radius:999px}
 .ba .l1{left:12px}.ba .l2{right:12px}
 .btn{display:inline-block;margin-top:24px;background:var(--red);color:#fff;border-radius:999px;padding:12px 22px;font:700 14px 'DM Sans';text-decoration:none}
+
+/* B-varianten */
+.b2{display:grid;grid-template-columns:1fr 1.4fr;gap:50px;align-items:center}
+.flow3{position:relative;height:330px}
+.flow3>*{position:absolute;transition:transform .5s}
+.f1{left:0;top:40px;width:150px;height:200px;border:2px dashed #c9b4ad;border-radius:12px;display:grid;place-items:center;font:12px 'Space Mono';color:#a08d93;transform:rotate(-6deg);background:#fff}
+.f2{left:170px;top:10px;width:180px;border-radius:12px;box-shadow:0 14px 28px rgba(0,0,0,.2);transform:rotate(2deg)}
+.f3{left:380px;top:90px;display:flex;gap:6px}.f3 img{width:80px;border-radius:6px;box-shadow:0 8px 16px rgba(0,0,0,.2)}
+.f3 img:nth-child(1){transform:rotate(-8deg)}.f3 img:nth-child(2){transform:rotate(5deg) translateY(10px)}
+.arr{position:absolute;font:400 30px 'Bagel Fat One';color:var(--red)}
+.cap{position:absolute;font:12px 'Space Mono';color:#5E4C53}
+.steps2{list-style:none;padding:0;margin:24px 0 0;counter-reset:n}.steps2 li{counter-increment:n;padding:12px 0;border-top:1px solid #e6d9d4;display:flex;gap:12px}
+.steps2 li::before{content:'0' counter(n);font:700 12px 'Space Mono';color:var(--red);padding-top:3px}
+.steps2 b{display:block}.steps2 span{color:#5E4C53;font-size:14px}
+/* B3: tijdlijn met print-strook */
+.strip{display:flex;align-items:stretch;margin-top:34px;background:#fff;border-radius:22px;overflow:hidden}
+.strip>div{flex:1;padding:22px;position:relative}
+.strip>div+div{border-left:2px dashed #e6d9d4}
+.strip .n{font:700 12px 'Space Mono';color:var(--red)}.strip h3{margin:4px 0 4px;font-size:18px}.strip p{margin:0 0 14px;color:#5E4C53;font-size:14px}
+.strip .v{height:170px;display:grid;place-items:center}
+.strip .v img{height:160px;border-radius:8px;box-shadow:0 8px 18px rgba(0,0,0,.18)}
+.strip .sk{width:110px;height:150px}
+.strip>div:nth-child(2){background:#FCEFF2}
+.punch{position:absolute;top:-8px;left:-9px;width:16px;height:16px;border-radius:50%;background:var(--cream)}
+.punch.b{top:auto;bottom:-8px}
+/* B4: drie prints die uit een machine komen */
+.b4{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px}
+.pp{background:#fff;padding:12px 12px 18px;border-radius:6px;box-shadow:0 14px 28px rgba(43,15,22,.15);transform:rotate(var(--r));position:relative}
+.pp::before{content:'';position:absolute;top:-10px;left:50%;width:60px;height:18px;margin-left:-30px;background:rgba(255,238,200,.8);transform:rotate(-3deg)}
+.pp .v{height:200px;background:#F2E9E1;border-radius:4px;display:grid;place-items:center;overflow:hidden}
+.pp .v img{height:180px;border-radius:6px}
+.pp h3{font:400 20px 'Bagel Fat One';color:var(--red);margin:14px 0 2px}.pp p{margin:0;font-size:14px;color:#5E4C53}
+.pp .n{position:absolute;top:18px;right:18px;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font:700 12px 'DM Sans';display:grid;place-items:center}
 </style></head><body>
 
 <div class="lab">A · DE MACHINE WISSELT VAN PANEEL (kies een thema, de knoppen draaien)</div>
@@ -62,6 +95,24 @@ img{display:block}
 <div class="bs"><span class="n">02</span><h3>Wij ontwerpen het paneel</h3><div class="v"><img src="../media/panels/wedding.jpg" alt=""></div></div>
 <div class="bs"><span class="n">03</span><h3>Je gasten nemen het mee</h3><div class="v"><div class="mini"><img src="../media/panels/wedding.jpg" style="--r:-6deg" alt=""><img src="../media/panels/birthday.jpg" style="--r:4deg" alt=""></div></div></div></div></div></div>
 
+
+<div class="lab">B2 · DRIE BEELDEN IN ÉÉN COMPOSITIE, STAPPEN ERNAAST</div>
+<div class="sec"><div class="w b2"><div><h2>Make it yours.</h2><p class="lead">Van jouw logo of thema tot een machine vol eigen prints.</p>
+<ol class="steps2"><li><div><b>Jij geeft je idee</b><span>Een logo, een thema, een datum of een sfeer.</span></div></li><li><div><b>Wij ontwerpen het paneel</b><span>En de prints, stickers of tattoos die erbij horen.</span></div></li><li><div><b>Je gasten nemen het mee</b><span>Een souvenir in jouw stijl, om te houden.</span></div></li></ol><a class="btn" href="#">Vraag een eigen editie aan →</a></div>
+<div class="flow3"><div class="f1">jouw logo,<br>thema of<br>datum</div><span class="arr" style="left:148px;top:120px">→</span><img class="f2" src="../media/panels/wedding.jpg" alt=""><span class="arr" style="left:352px;top:150px">→</span><div class="f3"><img src="../media/panels/wedding.jpg" alt=""><img src="../media/panels/wedding.jpg" alt=""></div>
+<span class="cap" style="left:20px;top:280px">01 idee</span><span class="cap" style="left:220px;top:300px">02 paneel</span><span class="cap" style="left:400px;top:280px">03 prints</span></div></div></div>
+
+<div class="lab">B3 · ÉÉN STROOK MET PERFORATIE (als een rij prints)</div>
+<div class="sec"><div class="w"><h2>Make it yours.</h2><p class="lead">Van jouw logo of thema tot een machine vol eigen prints.</p>
+<div class="strip"><div><span class="n">01</span><h3>Jij geeft je idee</h3><p>Logo, thema of datum.</p><div class="v"><div class="sk">jouw logo,<br>thema of<br>datum</div></div></div>
+<div><span class="punch"></span><span class="punch b"></span><span class="n">02</span><h3>Wij ontwerpen</h3><p>Het paneel en de prints.</p><div class="v"><img src="../media/panels/opening.jpg" alt=""></div></div>
+<div><span class="punch"></span><span class="punch b"></span><span class="n">03</span><h3>Je gasten nemen het mee</h3><p>Een souvenir om te houden.</p><div class="v"><div class="mini"><img src="../media/panels/opening.jpg" style="--r:-6deg" alt=""><img src="../media/panels/opening.jpg" style="--r:5deg" alt=""></div></div></div></div></div></div>
+
+<div class="lab">B4 · DRIE GETAPETE PRINTS</div>
+<div class="sec"><div class="w"><h2>Make it yours.</h2><p class="lead">Van jouw logo of thema tot een machine vol eigen prints.</p>
+<div class="b4"><div class="pp" style="--r:-2deg"><span class="n">1</span><div class="v"><div class="sk">jouw logo,<br>thema of<br>datum</div></div><h3>Jouw idee</h3><p>Een logo, thema of datum.</p></div>
+<div class="pp" style="--r:1.5deg"><span class="n">2</span><div class="v"><img src="../media/panels/brand.jpg" alt=""></div><h3>Ons ontwerp</h3><p>Het paneel en alles wat eruit komt.</p></div>
+<div class="pp" style="--r:-1deg"><span class="n">3</span><div class="v"><div class="mini"><img src="../media/panels/brand.jpg" style="--r:-6deg" alt=""><img src="../media/panels/brand.jpg" style="--r:5deg" alt=""></div></div><h3>Hun souvenir</h3><p>Je gasten nemen het mee naar huis.</p></div></div></div></div>
 <div class="lab">C · WAAIER VAN EDITIES (gaat open bij hover)</div>
 <div class="sec"><div class="w"><div class="ctext"><h2>Make it yours.</h2><p class="lead">Elke editie is anders: jouw thema op de machine en in elke print.</p></div>
 <div class="c"><img src="../media/panels/opening.jpg" style="--r:-30deg" alt=""><img src="../media/panels/birthday.jpg" style="--r:-12deg" alt=""><img src="../media/panels/brand.jpg" style="--r:6deg" alt=""><img src="../media/panels/wedding.jpg" style="--r:24deg" alt=""></div>
