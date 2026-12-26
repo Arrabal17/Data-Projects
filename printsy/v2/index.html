@@ -698,7 +698,7 @@ footer .wm::after{color:var(--red)}
       <div class="mkchips" id="mkchips"><button type="button" data-p="brand">Jouw logo</button><button type="button" data-p="wedding" class="on">Namen + datum</button><button type="button" data-p="opening">Een thema</button><button type="button" data-p="birthday">Een feest</button></div></div>
     <div class="ost o3"><b>03</b><h3>Wij plaatsen</h3><p>We brengen de machine en zetten ze klaar.</p></div>
     <div class="ost o4"><b>04</b><h3>Bezoekers draaien</h3><p>Ze nemen een print in jouw stijl mee naar huis.</p></div>
-    <div class="mkmach real" id="mkm" aria-hidden="true"><img class="mbody" src="media/machine-cutout.png" alt=""><div class="pan"><img id="mkp" src="media/panels/wedding.jpg" alt=""></div><span class="kn k1"></span><span class="kn k2"></span><img class="mkprint" id="mkpr" src="media/panels/wedding.jpg" alt=""></div>
+    <div class="mkmach real" id="mkm" aria-hidden="true"><img class="mbody" src="media/machine-cutout.png" alt=""><div class="pan"><img id="mkp" src="media/panels/wedding.jpg" alt=""></div><span class="kn k1"></span><span class="kn k2"></span><img class="mkprint" id="mkpr" src="media/print-mas.jpg" alt=""></div>
   </div>
   <p class="mkcta"><a class="btn red" href="#offerte">Vraag een eigen editie aan →</a></p>
 </div></section>
@@ -928,7 +928,7 @@ requestAnimationFrame(()=>{const w=document.querySelector('.h1wrap');if(!w)retur
  const fire=()=>{m.classList.remove('out');void m.offsetWidth;setTimeout(()=>m.classList.add('out'),350)};
  $('mkchips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   $('mkchips').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
-  const src='media/panels/'+b.dataset.p+'.jpg';m.classList.toggle('go');img.src=src;img.classList.remove('in');void img.offsetWidth;img.classList.add('in');pr.src=src;fire()});
+  const src='media/panels/'+b.dataset.p+'.jpg';m.classList.toggle('go');img.src=src;img.classList.remove('in');void img.offsetWidth;img.classList.add('in');fire()});
  new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){fire();o.disconnect()}},{threshold:.4}).observe(m)})();
 }</script>
 </body></html>
