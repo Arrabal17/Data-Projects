@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Printsy · kaart en galerij gecombineerd</title>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=DM+Sans:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--red:#B10439;--hot:#E0164F;--wine:#2B0F16;--wine2:#3A1620;--cream:#F7F1E8;--ink:#2A1A20}
+*{box-sizing:border-box}body{margin:0;background:var(--wine);color:#fff;font:16px/1.5 'DM Sans',sans-serif}
+.lbl{max-width:1180px;margin:0 auto;padding:60px 24px 0;font-weight:700;font-size:20px}.lbl span{display:block;font-weight:400;opacity:.7;font-size:15px}
+section{padding:40px 24px 90px;border-bottom:1px dashed rgba(255,255,255,.15)}
+.wrap{max-width:1180px;margin:0 auto}
+h2{font-family:'Bagel Fat One';font-weight:400;font-size:clamp(34px,5vw,60px);line-height:1;margin:0 0 14px}h2 em{font-style:normal;color:var(--hot)}
+.lead{max-width:600px;opacity:.85;margin:0}.note{font:12px 'Space Mono';opacity:.5;margin-top:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0}
+.chips button{border:1px solid rgba(255,255,255,.3);background:none;color:#fff;border-radius:999px;padding:7px 13px;font:500 14px 'DM Sans';cursor:pointer}
+.chips button[aria-pressed=true]{background:#fff;color:var(--ink);border-color:#fff}.chips button span{opacity:.55;margin-left:4px}
+.stats{display:flex;gap:30px;flex-wrap:wrap}.stats b{display:block;font-family:'Bagel Fat One';font-weight:400;font-size:38px;line-height:1;color:var(--hot)}.stats small{opacity:.7;font-size:14px}
+.map{position:relative;background:var(--wine2);border-radius:22px;aspect-ratio:1.25;overflow:hidden}
+.map svg{position:absolute;inset:0;width:100%;height:100%}.land{fill:#4a2029;stroke:#6b3440;stroke-width:1.2}
+.pin{position:absolute;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--hot);border:2px solid #fff;transition:transform .2s,opacity .3s;cursor:pointer}
+.pin.off{opacity:.12;pointer-events:none}.pin.on{transform:scale(1.7);z-index:4;box-shadow:0 0 0 8px rgba(224,22,79,.3)}
+.ph{margin:0;position:relative;border-radius:14px;overflow:hidden;background:#000;cursor:pointer;transition:opacity .3s,outline-color .2s;outline:3px solid transparent;outline-offset:-3px}
+.ph img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s}.ph:hover img{transform:scale(1.05)}
+.ph.on{outline-color:var(--hot)}.ph.hide{display:none}
+.ph .cap{position:absolute;left:0;right:0;bottom:0;padding:34px 12px 10px;background:linear-gradient(transparent,rgba(0,0,0,.72));font-size:13px}.ph .cap b{display:block}.ph .cap small{opacity:.8;font:11px 'Space Mono'}
+.ph .ty{position:absolute;top:8px;left:8px;background:var(--red);font:10px 'Space Mono';padding:2px 7px;border-radius:999px}
+
+/* G1 · kaart blijft staan, galerij scrolt */
+.g1{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px;margin-top:26px;align-items:start}
+.g1 .side{position:sticky;top:20px}
+.g1 .side .stats{margin:18px 0 0}
+.g1 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-height:720px;overflow:auto;padding-right:4px}
+.g1 .grid .ph{aspect-ratio:4/5}.g1 .grid .ph:nth-child(3n+1){grid-row:span 1}
+
+/* G2 · galerij met mini-kaart */
+.g2top{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-top:22px}
+.g2wrap{position:relative;margin-top:22px}
+.g2grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.g2grid .ph{aspect-ratio:3/4}.g2grid .ph:nth-child(5n+1){grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
+.mini{position:absolute;right:-12px;top:-120px;width:250px;padding:12px;background:#fff;color:var(--ink);border-radius:18px;box-shadow:0 20px 50px rgba(0,0,0,.45);transform:rotate(2deg);z-index:5}
+.mini .map{aspect-ratio:1.25;background:var(--cream)}.mini .land{fill:#efe4d8;stroke:#d6c6b6}
+.mini .pin{width:12px;height:12px;margin:-6px 0 0 -6px}
+.mini p{margin:8px 2px 0;font:11px 'Space Mono';display:flex;justify-content:space-between}
+.mini p b{color:var(--red);font-weight:700}
+.city{display:inline-flex;align-items:center;gap:8px;font:13px 'Space Mono';opacity:.8}
+.city button{border:0;background:var(--hot);color:#fff;border-radius:999px;padding:3px 10px;font:12px 'DM Sans';cursor:pointer}
+
+/* G3 · foto's als pins */
+.g3{margin-top:26px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.6fr);gap:24px;align-items:stretch}
+.g3 .map{aspect-ratio:auto;min-height:640px}
+.cl{position:absolute;transform:translate(-50%,-100%);cursor:pointer;transition:transform .25s,opacity .3s;z-index:2}
+.cl:hover,.cl.on{transform:translate(-50%,-100%) scale(1.12);z-index:5}
+.cl .fr{width:74px;height:90px;border:4px solid #fff;border-radius:10px;overflow:hidden;box-shadow:0 10px 24px rgba(0,0,0,.5);background:#000}
+.cl .fr img{width:100%;height:100%;object-fit:cover}
+.cl::after{content:'';position:absolute;left:50%;bottom:-8px;margin-left:-7px;border:7px solid transparent;border-top-color:#fff;border-bottom:0}
+.cl .n{position:absolute;top:-9px;right:-9px;min-width:24px;height:24px;border-radius:12px;background:var(--hot);font:700 12px 'DM Sans';display:grid;place-items:center;padding:0 6px;border:2px solid var(--wine2)}
+.cl .nm{position:absolute;left:50%;top:100%;margin-top:12px;transform:translateX(-50%);font:11px 'Space Mono';white-space:nowrap;opacity:.85}
+.cl.off{opacity:.15;pointer-events:none}
+.drawer{background:var(--wine2);border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.drawer h3{font-family:'Bagel Fat One';font-weight:400;font-size:28px;margin:0;line-height:1}
+.drawer .sub{font:12px 'Space Mono';opacity:.7;margin:0}
+.drawer .strip{display:flex;flex-direction:column;gap:10px;overflow:auto;max-height:470px}
+.drawer .ph{aspect-ratio:16/10;flex:none}
+@media(max-width:860px){.g1,.g3{grid-template-columns:1fr}.g1 .side{position:static}.g2grid{grid-template-columns:repeat(2,1fr)}.mini{position:relative;right:auto;top:auto;margin:0 0 16px auto}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+
+<p class="lbl">G1 · Kaart blijft staan, foto's scrollen<span>Links de kaart met tellers en filters, die blijft staan. Rechts scrol je door de foto's. Ga over een foto en de pin op de kaart licht op; klik een pin en de foto's van die plek komen bovenaan.</span></p>
+<section><div class="wrap">
+  <h2>Gemaakt om <em>gevonden</em> te worden.</h2>
+  <div class="g1">
+    <div class="side"><p class="lead">Van markten tot winkels: hier stond de machine al.</p><div class="stats sD"></div><div class="chips" data-g="1"></div><div class="map" id="m1" style="margin-top:18px"><svg viewBox="0 0 500 400"><path class="land" d="M70 120 L130 70 L210 60 L270 40 L330 70 L380 60 L430 110 L450 170 L420 210 L440 260 L400 300 L350 290 L320 340 L260 350 L230 310 L170 300 L120 250 L80 230 L50 180 Z"/></svg></div></div>
+    <div class="grid" id="gr1"></div>
+  </div>
+  <p class="note">Voorbeeldlocaties naast de echte Antwerpse stops, ter illustratie.</p>
+</div></section>
+
+<p class="lbl">G2 · Galerij met mini-kaart<span>De foto's staan centraal, in een speels raster met grote en kleine tegels. Rechtsboven ligt een kleine kaart als een wit kaartje. Klik een pin en de galerij toont alleen die stad.</span></p>
+<section><div class="wrap">
+  <div class="g2top"><div><h2>Overal <em>gespot.</em></h2><p class="lead">Elke foto is een echte plek waar de machine stond.</p></div></div>
+  <div class="chips" data-g="2"></div>
+  <div class="g2wrap">
+    <div class="mini"><div class="map" id="m2"><svg viewBox="0 0 500 400"><path class="land" d="M70 120 L130 70 L210 60 L270 40 L330 70 L380 60 L430 110 L450 170 L420 210 L440 260 L400 300 L350 290 L320 340 L260 350 L230 310 L170 300 L120 250 L80 230 L50 180 Z"/></svg></div><p><span id="m2c">Heel België</span><b id="m2n"></b></p></div>
+    <p class="city" id="cityf" hidden>Alleen <strong id="cityn"></strong><button type="button" id="cityx">× toon alles</button></p>
+    <div class="g2grid" id="gr2" style="margin-top:14px"></div>
+  </div>
+  <p class="note">Voorbeeldlocaties naast de echte Antwerpse stops, ter illustratie.</p>
+</div></section>
+
+<p class="lbl">G3 · Foto's als pins<span>De kaart is de galerij: elke stad krijgt een kleine polaroid met het aantal plekken erbij. Klik een stad en rechts schuiven alle foto's van die stad open.</span></p>
+<section><div class="wrap">
+  <h2>Gemaakt om <em>gevonden</em> te worden.</h2><p class="lead">Klik een stad om te zien waar de machine er stond.</p>
+  <div class="chips" data-g="3"></div>
+  <div class="g3">
+    <div class="map" id="m3"><svg viewBox="0 0 500 400" preserveAspectRatio="none"><path class="land" d="M70 120 L130 70 L210 60 L270 40 L330 70 L380 60 L430 110 L450 170 L420 210 L440 260 L400 300 L350 290 L320 340 L260 350 L230 310 L170 300 L120 250 L80 230 L50 180 Z"/></svg></div>
+    <div class="drawer"><h3 id="dh">Antwerpen</h3><p class="sub" id="ds"></p><div class="strip" id="dstrip"></div></div>
+  </div>
+  <p class="note">Voorbeeldlocaties naast de echte Antwerpse stops, ter illustratie.</p>
+</div></section>
+
+<script>
+const P=[
+ {n:'KMSKA',c:'Antwerpen',t:'Pop-up',d:'12/12',img:'kmska',x:56,y:30},
+ {n:'M HKA',c:'Antwerpen',t:'Pop-up',d:'12/12',img:'wagen',x:54,y:33},
+ {n:'De kaaien',c:'Antwerpen',t:'Pop-up',d:'13/12',img:'schelde',x:53,y:29},
+ {n:'Zuidpark',c:'Antwerpen',t:'Pop-up',d:'13/12',img:'park',x:57,y:34},
+ {n:'Kerstmarkt',c:'Gent',t:'Markt',d:'20/12',img:'handprints',x:36,y:40},
+ {n:'Concept store',c:'Leuven',t:'Winkel',d:'03/01',img:'kaartje',x:63,y:50},
+ {n:'Winterfestival',c:'Hasselt',t:'Festival',d:'18/01',img:'draai',x:78,y:45},
+ {n:'Merklancering',c:'Brussel',t:'Event',d:'25/01',img:'envelop',x:52,y:55},
+ {n:'Braderie',c:'Brugge',t:'Markt',d:'08/02',img:'kmska',x:20,y:33},
+ {n:'Bruiloft E&A',c:'Mechelen',t:'Event',d:'14/02',img:'handprints',x:55,y:42}];
+const IMG=n=>'../media/'+n+'.jpg',TY=['Alles',...new Set(P.map(p=>p.t))];
+const ph=(p,i,cls='')=>`<figure class="ph ${cls}" data-i="${i}" data-t="${p.t}" data-c="${p.c}"><img src="${IMG(p.img)}" alt="" loading="lazy"><span class="ty">${p.t}</span><div class="cap"><b>${p.n}</b><small>${p.c} · ${p.d}</small></div></figure>`;
+const filters={};
+document.querySelectorAll('.chips').forEach(ch=>{ch.innerHTML=TY.map((t,i)=>`<button aria-pressed="${!i}" data-t="${t}">${t}<span>${t==='Alles'?P.length:P.filter(p=>p.t===t).length}</span></button>`).join('');
+ ch.onclick=e=>{const b=e.target.closest('button');if(!b)return;ch.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));filters[ch.dataset.g](b.dataset.t)}});
+document.querySelectorAll('.sD').forEach(s=>s.innerHTML=`<div><b>${P.length}</b><small>plekken</small></div><div><b>${new Set(P.map(p=>p.c)).size}</b><small>steden</small></div><div><b>${TY.length-1}</b><small>soorten events</small></div>`);
+const pins=(m)=>P.forEach((p,i)=>m.insertAdjacentHTML('beforeend',`<span class="pin" data-i="${i}" style="left:${p.x}%;top:${p.y}%" title="${p.n}, ${p.c}"></span>`));
+
+// G1
+const m1=document.getElementById('m1'),g1=document.getElementById('gr1');pins(m1);g1.innerHTML=P.map((p,i)=>ph(p,i)).join('');
+const hl1=i=>{m1.querySelectorAll('.pin').forEach(x=>x.classList.toggle('on',x.dataset.i==i));g1.querySelectorAll('.ph').forEach(x=>x.classList.toggle('on',x.dataset.i==i))};
+g1.addEventListener('pointerover',e=>{const f=e.target.closest('.ph');if(f)hl1(f.dataset.i)});
+m1.onclick=e=>{const p=e.target.closest('.pin');if(!p)return;const f=g1.querySelector(`.ph[data-i="${p.dataset.i}"]`);g1.prepend(f);g1.scrollTo({top:0,behavior:'smooth'});hl1(p.dataset.i)};
+filters[1]=t=>{P.forEach((p,i)=>{const ok=t==='Alles'||p.t===t;m1.querySelector(`.pin[data-i="${i}"]`).classList.toggle('off',!ok);g1.querySelector(`.ph[data-i="${i}"]`).classList.toggle('hide',!ok)})};
+
+// G2
+const m2=document.getElementById('m2'),g2=document.getElementById('gr2');pins(m2);g2.innerHTML=P.map((p,i)=>ph(p,i)).join('');
+let t2='Alles',c2=null;
+const ap2=()=>{let k=0;g2.querySelectorAll('.ph').forEach(f=>{const ok=(t2==='Alles'||f.dataset.t===t2)&&(!c2||f.dataset.c===c2);f.classList.toggle('hide',!ok);if(ok)k++});
+ m2.querySelectorAll('.pin').forEach(x=>{const p=P[x.dataset.i];x.classList.toggle('off',!(t2==='Alles'||p.t===t2));x.classList.toggle('on',!!c2&&p.c===c2)});
+ document.getElementById('m2c').textContent=c2||'Heel België';document.getElementById('m2n').textContent=k+' plekken';
+ document.getElementById('cityf').hidden=!c2;document.getElementById('cityn').textContent=c2||''};
+m2.onclick=e=>{const p=e.target.closest('.pin');if(!p)return;c2=P[p.dataset.i].c;ap2()};
+document.getElementById('cityx').onclick=()=>{c2=null;ap2()};filters[2]=t=>{t2=t;ap2()};ap2();
+
+// G3
+const m3=document.getElementById('m3'),cities=[...new Set(P.map(p=>p.c))];
+const CPOS={Antwerpen:[55,26],Gent:[33,40],Leuven:[72,56],Hasselt:[86,44],Brussel:[49,64],Brugge:[17,32],Mechelen:[57,45]};
+cities.forEach(c=>{const ps=P.filter(p=>p.c===c),[x,y]=CPOS[c]||[50,50];
+ m3.insertAdjacentHTML('beforeend',`<div class="cl" data-c="${c}" style="left:${x}%;top:${y}%"><div class="fr"><img src="${IMG(ps[0].img)}" alt=""></div>${ps.length>1?`<span class="n">${ps.length}</span>`:''}<span class="nm">${c}</span></div>`)});
+let t3='Alles';
+const open3=c=>{m3.querySelectorAll('.cl').forEach(x=>x.classList.toggle('on',x.dataset.c===c));const ps=P.filter(p=>p.c===c&&(t3==='Alles'||p.t===t3));
+ document.getElementById('dh').textContent=c;document.getElementById('ds').textContent=ps.length+(ps.length===1?' plek':' plekken');
+ document.getElementById('dstrip').innerHTML=ps.map(p=>ph(p,P.indexOf(p))).join('')};
+m3.onclick=e=>{const c=e.target.closest('.cl');if(c)open3(c.dataset.c)};
+filters[3]=t=>{t3=t;m3.querySelectorAll('.cl').forEach(x=>x.classList.toggle('off',!P.some(p=>p.c===x.dataset.c&&(t==='Alles'||p.t===t))));open3(document.getElementById('dh').textContent)};
+open3('Antwerpen');
+</script>
+</body></html>
