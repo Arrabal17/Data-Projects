@@ -236,9 +236,93 @@ section{padding:120px 24px}
 .tile .curl{position:absolute;left:auto;top:auto;right:0;bottom:0;width:var(--c,0px);height:var(--c,0px);z-index:3;pointer-events:none;
  background:linear-gradient(315deg,transparent 50%,#efe7dc 50%,#fffaf3 70%,#d9cfc2 100%);box-shadow:-3px -3px 8px rgba(0,0,0,.25);border-top-left-radius:6px;transition:width .25s ease,height .25s ease}
 @media (prefers-reduced-motion:reduce){.btn.coinbtn:hover .coin,.btn.coinbtn:hover .arr{animation:none}.tile .curl{display:none}}
+
+/* ───── mobiel ───── */
+.burger,.mmenu,.rot,.stxt,.tapz,.dots{display:none}
+@media(max-width:760px){
+ section{padding:64px 18px}
+ h2.big{font-size:34px;margin-bottom:12px}
+ .lead{font-size:16px}
+ /* header + menu */
+ header nav{display:none!important}.burger{margin-left:auto}
+ .burger{display:flex;flex-direction:column;justify-content:center;gap:6px;width:44px;height:44px;border:0;background:rgba(255,255,255,.14);border-radius:50%;align-items:center;cursor:pointer}
+ .burger i{display:block;width:18px;height:2px;background:#fff;border-radius:2px;transition:transform .25s}
+ .burger[aria-expanded=true] i:first-child{transform:translateY(4px) rotate(45deg)}.burger[aria-expanded=true] i:last-child{transform:translateY(-4px) rotate(-45deg)}
+ header{display:flex;justify-content:space-between;align-items:center}
+ .mmenu:not([hidden]){display:flex;position:fixed;inset:0;z-index:55;background:var(--wine);flex-direction:column;justify-content:center;gap:4px;padding:90px 28px 40px}
+ .mmenu a:not(.btn){font-family:'Bagel Fat One';font-size:34px;color:#fff;text-decoration:none;padding:6px 0;opacity:0;transform:translateY(14px);animation:mi .35s forwards}
+ .mmenu a:nth-child(2){animation-delay:.04s}.mmenu a:nth-child(3){animation-delay:.08s}.mmenu a:nth-child(4){animation-delay:.12s}.mmenu a:nth-child(5){animation-delay:.16s}.mmenu a:nth-child(6){animation-delay:.2s}
+ .mmenu .btn{margin-top:24px;align-self:flex-start}.mlang{opacity:.6;margin-top:18px}
+ @keyframes mi{to{opacity:1;transform:none}}
+ header{z-index:58}
+ /* rode knop pas na de hero */
+ .mcta{transform:translateY(160%);transition:transform .3s}.mcta.on{transform:none}
+ body.menu .mcta{transform:translateY(160%)}
+ /* hero */
+ .hero{padding-top:110px}
+ .hero h1{font-size:46px}
+ .hero .sub{font-size:16px}
+ .ctas{flex-wrap:nowrap;gap:8px}.ctas .btn{flex:1 1 auto;justify-content:center;padding-left:12px;padding-right:12px;font-size:14px;white-space:nowrap}.btn.coinbtn .coin{display:none}
+ .tabs{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;max-width:calc(100vw - 36px);scrollbar-width:none;-webkit-mask:linear-gradient(90deg,#000 85%,transparent)}
+ .tabs::-webkit-scrollbar{display:none}.tabs button{flex:none}
+ .tq{margin-top:24px}
+ /* venster: story op volle hoogte, tekst over de video */
+ .stage{margin-top:36px;padding:0}
+ .win .bar{display:none}
+ .win .body{display:block;min-height:0}
+ .story .film{aspect-ratio:9/14;position:relative}
+ .story .side{display:none}
+ .stxt{display:block;position:absolute;left:0;right:0;bottom:0;z-index:3;padding:60px 18px 20px;background:linear-gradient(transparent,rgba(20,6,10,.85));color:#fff;text-align:left;pointer-events:none}
+ .stxt b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--red);font-size:13px;margin-bottom:8px}
+ .stxt strong{display:block;font-family:'Bagel Fat One';font-weight:400;font-size:26px;line-height:1.05}
+ .stxt small{display:block;opacity:.85;font-size:14px;margin-top:6px}
+ .tapz{display:block;position:absolute;top:0;bottom:0;width:40%;z-index:4;border:0;background:transparent;cursor:pointer}.tapz.l{left:0}.tapz.r{right:0}
+ /* veegrijen */
+ .swipe{display:flex!important;grid-template-columns:none!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px!important;margin-left:-18px;margin-right:-18px;padding:4px 18px 6px;scroll-padding:0 18px;scrollbar-width:none}
+ .swipe::-webkit-scrollbar{display:none}
+ .swipe>*{flex:0 0 82%;scroll-snap-align:start;grid-column:auto!important;min-height:0!important}
+ .dots{display:flex;justify-content:center;gap:6px;margin-top:14px}.dots i{width:6px;height:6px;border-radius:3px;background:currentColor;opacity:.25;transition:width .25s,opacity .25s}.dots i.on{width:18px;opacity:.8}
+ /* stad: verticale reels */
+ .tiles.swipe{margin-top:26px}.tiles.swipe>.tile{flex-basis:64%;aspect-ratio:9/15;min-height:0!important}
+ .tile .ui{left:14px;bottom:14px}
+ /* voor wie */
+ .who3.swipe>div{flex-basis:78%}
+ .sub2{margin-top:40px}
+ .flow{display:block;position:relative;padding-left:0}
+ .flow li{display:flex!important;flex-direction:row!important;gap:14px;align-items:flex-start;text-align:left;background:none!important;box-shadow:none!important;padding:0 0 18px!important;position:relative}
+ .flow li::before{content:'';position:absolute;left:13px;top:28px;bottom:0;width:2px;background:#E3D6CF}
+ .flow li:last-child::before{display:none}
+ .flow li b{flex:none;width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-size:13px;margin:0!important}
+ .flow li span{padding-top:3px}
+ /* make it yours */
+ .ylist{display:flex;flex-wrap:wrap;gap:8px;border:0}
+ .ylist li{border:1px solid #E3D6CF!important;border-radius:999px;padding:7px 12px!important;font-size:14px;background:#fff}
+ .panels.swipe{margin-top:26px}.panels.swipe>figure{flex-basis:56%;margin:0}
+ /* any excuse: één wisselende regel */
+ .excuse{padding-top:20px;padding-bottom:40px}
+ .excuse .occ{display:none}
+ .excuse h3{font-size:26px;line-height:1.15}
+ .rot{display:block;font-family:'Space Mono',monospace;font-size:22px;font-weight:400;margin-top:8px;transition:opacity .25s,transform .25s}
+ .rot.out{opacity:0;transform:translateY(-8px)}
+ /* formules */
+ .plans.swipe{margin-top:26px;padding-top:18px}.plans.swipe>.plan{flex-basis:84%}
+ /* praktisch */
+ .fq{gap:6px}.qs summary{padding:16px 36px 16px 0;font-size:16px}
+ /* offerte */
+ .quote .qgrid{gap:18px}.quote .lead{margin:0}
+ .quote .book{padding:22px 18px;min-height:0}
+ .opts{grid-template-columns:1fr!important}
+ .opt{padding:14px 16px!important}
+ /* contact */
+ .cgrid>img{display:none}
+ .contact .ctas{flex-wrap:nowrap}
+ .clist li{padding:14px 0}
+ .press blockquote{font-size:26px}
+ footer{flex-direction:column;gap:8px;text-align:center}
+}
 </style></head><body>
 
-<header id="hd"><a class="wm" href="#">printsy.</a><nav><a href="#voorwie">Voor wie</a><a href="#ervaring">De ervaring</a><a href="#yours">Eigen editie</a><a href="#formules">Formules</a><a href="#praktisch">Praktisch</a><span class="mono" style="opacity:.8"><b>NL</b> / EN</span><a class="btn" href="#offerte">Offerte aanvragen</a></nav></header>
+<header id="hd"><a class="wm" href="#">printsy.</a><button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false"><i></i><i></i></button><nav><a href="#voorwie">Voor wie</a><a href="#ervaring">De ervaring</a><a href="#yours">Eigen editie</a><a href="#formules">Formules</a><a href="#praktisch">Praktisch</a><span class="mono" style="opacity:.8"><b>NL</b> / EN</span><a class="btn" href="#offerte">Offerte aanvragen</a></nav></header>
 
 <section class="hero" id="top" style="padding-bottom:0">
   <video class="bg" src="media/antwerp-loop.mp4" poster="media/poster.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
@@ -253,7 +337,7 @@ section{padding:120px 24px}
   <div class="stage" id="ervaring"><div class="win" id="win">
     <div class="bar"><span class="wm">printsy.</span><span style="opacity:.75">De ervaring voor je bezoekers</span></div>
     <div class="body story">
-      <div class="film"><video class="sv on" src="media/step-draai.mp4" poster="media/draai.jpg" muted playsinline autoplay aria-label="Iemand draait aan de knop van de machine"></video><video class="sv" src="media/step-print.mp4" poster="media/kaartje.jpg" muted playsinline preload="auto" aria-label="Een kaartje komt uit de machine"></video><video class="sv" src="media/opening.mp4" poster="media/envelop.jpg" muted playsinline preload="auto" aria-label="Iemand opent een Printsy-verpakking"></video><div class="prog"><i><b></b></i><i><b></b></i><i><b></b></i></div></div>
+      <div class="film"><div class="stxt" id="stxt" aria-hidden="true"></div><button class="tapz l" type="button" aria-label="Vorige stap"></button><button class="tapz r" type="button" aria-label="Volgende stap"></button><video class="sv on" src="media/step-draai.mp4" poster="media/draai.jpg" muted playsinline autoplay aria-label="Iemand draait aan de knop van de machine"></video><video class="sv" src="media/step-print.mp4" poster="media/kaartje.jpg" muted playsinline preload="auto" aria-label="Een kaartje komt uit de machine"></video><video class="sv" src="media/opening.mp4" poster="media/envelop.jpg" muted playsinline preload="auto" aria-label="Iemand opent een Printsy-verpakking"></video><div class="prog"><i><b></b></i><i><b></b></i><i><b></b></i></div></div>
       <div class="side"><h2>Eén munt. Eén draai. Iets om te houden.</h2>
         <button class="st" data-i="0" type="button"><b>1</b><span><strong>Draai aan de knop</strong><small>Munt erin en draaien: het ritueel is al de helft van de pret.</small></span></button>
         <button class="st" data-i="1" type="button"><b>2</b><span><strong>Je print komt eruit</strong><small>Verpakt, zodat niemand weet welke van de reeks hij krijgt.</small></span></button>
@@ -307,7 +391,7 @@ section{padding:120px 24px}
   </div>
 </section>
 
-<section class="excuse"><div class="wrap"><h3>Any excuse for a little surprise.</h3><ul class="occ"><li>weddings</li><li>brand launches</li><li>store openings</li><li>corporate events</li><li>pop-ups</li><li>festivals</li></ul></div></section>
+<section class="excuse"><div class="wrap"><h3>Any excuse for a little surprise.<span class="rot" id="rot" aria-hidden="true">weddings</span></h3><ul class="occ"><li>weddings</li><li>brand launches</li><li>store openings</li><li>corporate events</li><li>pop-ups</li><li>festivals</li></ul></div></section>
 <section class="price" id="formules"><div class="wrap">
   <h2 class="big">Formules</h2>
   <p class="lead">Elke formule is aan te passen. Een eigen editie kan bij elke formule.</p>
@@ -362,6 +446,7 @@ section{padding:120px 24px}
 </div></section>
 
 <a class="btn red mcta" href="#offerte">Offerte aanvragen →</a>
+<div class="mmenu" id="mmenu" hidden><a href="#voorwie">Voor wie</a><a href="#ervaring">De ervaring</a><a href="#yours">Eigen editie</a><a href="#formules">Formules</a><a href="#praktisch">Praktisch</a><a href="#contact">Contact</a><a class="btn red" href="#offerte">Offerte aanvragen →</a><p class="mlang">NL / EN</p></div>
 <div class="knobdial" id="knobdial" aria-hidden="true"><i></i></div>
 <footer><span class="wm">printsy.</span><span style="opacity:.7">One turn. One surprise. Something to keep.</span><a href="https://www.instagram.com/printsy.club/">@printsy.club</a></footer>
 
@@ -430,5 +515,32 @@ document.querySelectorAll('a.btn[href="#offerte"]').forEach(a=>{if(!a.textConten
 document.querySelectorAll('.tile').forEach(t=>{t.insertAdjacentHTML('beforeend','<span class="curl" aria-hidden="true"></span>');t.addEventListener('pointermove',e=>{const r=t.getBoundingClientRect(),dx=(r.right-e.clientX)/r.width,dy=(r.bottom-e.clientY)/r.height,d=Math.min(1,Math.hypot(dx,dy));t.style.setProperty('--c',Math.round(14+(1-d)*34)+'px')});
  t.addEventListener('pointerleave',()=>t.style.setProperty('--c','0px'))});
 document.querySelectorAll('.tile .curl').forEach(c=>c.style.cssText='');
+
+// ── mobiel ──
+(()=>{const mq=matchMedia('(max-width:760px)');
+ // menu
+ const bg=$('burger'),mm=$('mmenu');const close=()=>{mm.hidden=true;bg.setAttribute('aria-expanded','false');document.body.classList.remove('menu')};
+ bg.onclick=()=>{const o=mm.hidden;mm.hidden=!o;bg.setAttribute('aria-expanded',o);document.body.classList.toggle('menu',o)};
+ mm.addEventListener('click',e=>{if(e.target.closest('a'))close()});addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+ // rode knop pas na de hero
+ const mc=document.querySelector('.mcta'),hero=document.querySelector('.hero .ctas');
+ const f=()=>{const r=hero.getBoundingClientRect();const off=$('offerte').getBoundingClientRect();mc.classList.toggle('on',r.bottom<0&&!(off.top<innerHeight&&off.bottom>0))};addEventListener('scroll',f,{passive:true});f();
+ // veegrijen met bolletjes
+ [['.tiles'],['.who3'],['.panels'],['.plans']].forEach(([sel])=>{const el=document.querySelector(sel);if(!el)return;
+  const d=document.createElement('div');d.className='dots';d.setAttribute('aria-hidden','true');d.innerHTML=[...el.children].map(()=>'<i></i>').join('');el.after(d);
+  const upd=()=>{const w=el.firstElementChild.getBoundingClientRect().width+12;const i=Math.round(el.scrollLeft/w);[...d.children].forEach((x,k)=>x.classList.toggle('on',k===i))};
+  el.addEventListener('scroll',upd,{passive:true});
+  const apply=()=>{el.classList.toggle('swipe',mq.matches);d.style.display=mq.matches?'':'none';upd()};mq.addEventListener('change',apply);apply();
+  if(sel==='.plans'&&mq.matches){const hot=el.querySelector('.hot');requestAnimationFrame(()=>{el.scrollLeft=hot.offsetLeft-18;upd()})}});
+ // any excuse: wisselend woord
+ const W=[...document.querySelectorAll('.excuse .occ li')].map(x=>x.textContent),rot=$('rot');let wi=0;
+ setInterval(()=>{if(!mq.matches)return;rot.classList.add('out');setTimeout(()=>{wi=(wi+1)%W.length;rot.textContent=W[wi];rot.style.color=wi%2?'#6E8FC4':'var(--red)';rot.classList.remove('out')},250)},2000);
+ // story: tekst over de video + tikken links/rechts
+ const st=[...document.querySelectorAll('.st')],tx=$('stxt');
+ const sync=()=>{const on=st.find(x=>x.classList.contains('on'));if(!on)return;tx.innerHTML='<b>'+on.querySelector('b').textContent+'</b>'+on.querySelector('strong').outerHTML+on.querySelector('small').outerHTML};
+ new MutationObserver(sync).observe(document.querySelector('.story .side'),{subtree:true,attributes:true,attributeFilter:['class']});sync();
+ document.querySelector('.tapz.r').onclick=()=>{const i=st.findIndex(x=>x.classList.contains('on'));st[(i+1)%3].click()};
+ document.querySelector('.tapz.l').onclick=()=>{const i=st.findIndex(x=>x.classList.contains('on'));st[(i+2)%3].click()};
+})();
 }</script>
 </body></html>
