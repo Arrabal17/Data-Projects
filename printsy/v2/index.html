@@ -177,9 +177,24 @@ section{padding:120px 24px}
 .qs details[open] summary::after{transform:rotate(45deg)}
 .qs details p{margin:0 0 20px;color:#4A3A40;max-width:60ch}
 @media(max-width:820px){.plans,.fq{grid-template-columns:1fr}}
+
+.story .film img,.story .film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .4s}
+.story .film video{opacity:0}.story .film.v video{opacity:1}.story .film.v img{opacity:0}
+.prog{position:absolute;top:14px;left:14px;right:14px;display:flex;gap:6px;z-index:2}.prog i{flex:1;height:3px;background:rgba(255,255,255,.4);border-radius:2px;overflow:hidden}.prog i b{display:block;height:100%;width:0;background:#fff}
+.prog i.on b{animation:fill 4.5s linear forwards}.prog i.done b{width:100%}@keyframes fill{to{width:100%}}
+.side{background:var(--cream);color:var(--ink);padding:32px;display:flex;flex-direction:column;gap:12px;text-align:left}
+.side h2{font-family:'Bagel Fat One';font-weight:400;color:var(--red);font-size:30px;line-height:1.05;margin:0 0 6px}
+.st{display:flex;gap:14px;padding:14px;border-radius:14px;cursor:pointer;opacity:.5;transition:.3s;border:0;background:transparent;text-align:left;font:inherit;color:inherit}
+.st.on{opacity:1;background:#fff;box-shadow:0 1px 0 #E8DCD3}
+.st>b{width:32px;height:32px;flex:none;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center}
+.st strong{display:block;font-size:17px}.st small{display:block;color:#6E5C63;font-size:14px;margin-top:2px}
+.quote{background:var(--cream);color:var(--ink)}.quote h2.big{color:var(--red)}
+.qgrid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:50px;align-items:start}
+.quote .book{border-radius:20px;min-height:440px;background:#fff}
+@media(max-width:820px){.qgrid{grid-template-columns:1fr}}
 </style></head><body>
 
-<header id="hd"><a class="wm" href="#">printsy.</a><nav><a href="#voorwie">Voor wie</a><a href="#werkt">De ervaring</a><a href="#yours">Eigen editie</a><a href="#formules">Formules</a><a href="#praktisch">Praktisch</a><span class="mono" style="opacity:.8"><b>NL</b> / EN</span><a class="btn" href="#offerte">Offerte aanvragen</a></nav></header>
+<header id="hd"><a class="wm" href="#">printsy.</a><nav><a href="#voorwie">Voor wie</a><a href="#ervaring">De ervaring</a><a href="#yours">Eigen editie</a><a href="#formules">Formules</a><a href="#praktisch">Praktisch</a><span class="mono" style="opacity:.8"><b>NL</b> / EN</span><a class="btn" href="#offerte">Offerte aanvragen</a></nav></header>
 
 <section class="hero" id="top" style="padding-bottom:0">
   <video class="bg" src="media/antwerp-loop.mp4" poster="media/poster.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
@@ -189,22 +204,14 @@ section{padding:120px 24px}
   <div class="ctas"><a class="btn" href="#offerte">Offerte aanvragen →</a><a class="btn ghost" href="#contact">Plan een call</a></div>
   <div class="tabs" role="tablist" aria-label="Type event" id="tabs"></div>
 
-  <div class="stage" id="offerte"><div class="win" id="win">
-    <div class="bar"><span class="wm">printsy.</span><span style="opacity:.75">Offerte aanvragen · 3 stappen</span></div>
-    <div class="body">
-      <div class="film"><video src="media/antwerp-loop.mp4" poster="media/kmska.jpg" autoplay muted loop playsinline aria-label="De Printsy-machine op straat in Antwerpen"></video></div>
-      <div class="book" id="book">
-        <div class="steps"><i class="on"></i><i></i><i></i></div>
-        <div class="pane on" data-p="0"><h2>Waar zet je de machine?</h2><div class="opts" id="opts"></div></div>
-        <div class="pane" data-p="1"><h2>Wanneer?</h2>
-          <label>Startdatum<input type="date" id="bdate"></label>
-          <label>Hoe lang<select id="blen"><option>Eén dag</option><option>Een weekend</option><option>Een week of langer</option><option>Vaste plek</option></select></label>
-          <label>Eigen ontwerp?<select id="bdesign"><option>Ja, met ons logo of thema</option><option>Nee, jullie edities zijn top</option><option>Weet ik nog niet</option></select></label></div>
-        <div class="pane" data-p="2"><h2>Hoe bereiken we je?</h2>
-          <label>Naam en bedrijf<input id="bname" autocomplete="organization"></label>
-          <label>E-mail<input type="email" id="bmail" autocomplete="email"></label></div>
-        <div class="pane" data-p="3"><p class="done">Bedankt! Dit is een voorbeeld: er is nog niets verzonden.</p><p>Op de echte site komt je aanvraag hier bij ons binnen.</p></div>
-        <div class="nav"><button class="back" id="back" type="button">← Terug</button><button class="btn red" id="next" type="button">Volgende →</button></div>
+  <div class="stage" id="ervaring"><div class="win" id="win">
+    <div class="bar"><span class="wm">printsy.</span><span style="opacity:.75">De ervaring voor je bezoekers</span></div>
+    <div class="body story">
+      <div class="film"><img id="simg" src="media/draai.jpg" alt="Iemand draait aan de knop van de machine"><video id="svid" src="media/opening.mp4" muted loop playsinline aria-hidden="true"></video><div class="prog"><i><b></b></i><i><b></b></i><i><b></b></i></div></div>
+      <div class="side"><h2>Eén munt. Eén draai. Iets om te houden.</h2>
+        <button class="st" data-i="0" type="button"><b>1</b><span><strong>Draai aan de knop</strong><small>Munt erin en draaien: het ritueel is al de helft van de pret.</small></span></button>
+        <button class="st" data-i="1" type="button"><b>2</b><span><strong>Je print komt eruit</strong><small>Verpakt, zodat niemand weet welke van de reeks hij krijgt.</small></span></button>
+        <button class="st" data-i="2" type="button"><b>3</b><span><strong>Een souvenir om te houden</strong><small>Een klein kunstwerk dat mee naar huis gaat, en vaak meteen online.</small></span></button>
       </div>
     </div>
   </div></div>
@@ -240,16 +247,6 @@ section{padding:120px 24px}
     <li><b>4</b><span>Jouw bezoekers draaien. Jij krijgt de buzz.</span></li>
   </ol>
 </div></section>
-<section class="how" id="werkt">
-  <div class="wrap">
-    <h2 class="big">De ervaring voor je bezoekers.</h2><p class="lead">Eén munt, één draai, iets om te houden.</p>
-    <div class="cards">
-      <div class="card reveal"><div class="ph"><img src="media/draai.jpg" alt="Iemand draait aan de knop van de machine" loading="lazy"><span class="no">1</span></div><h3>Draai aan de knop</h3><p>Munt erin en draaien. Het ritueel zelf is al de helft van de pret.</p></div>
-      <div class="card reveal"><div class="ph"><img src="media/kaartje.jpg" alt="Een kaartje komt uit de machine" loading="lazy"><span class="no">2</span></div><h3>Je print komt eruit</h3><p>Verpakt, zodat niemand weet welke van de reeks hij krijgt.</p></div>
-      <div class="card reveal"><div class="ph"><video src="media/opening.mp4" poster="media/envelop.jpg" autoplay muted loop playsinline aria-label="Iemand opent een Printsy-verpakking met een mini print"></video><span class="no">3</span></div><h3>Een souvenir om te houden</h3><p>Een klein kunstwerk dat mee naar huis gaat, en vaak meteen online.</p></div>
-    </div>
-  </div>
-</section>
 
 <section class="yours" id="yours">
   <div class="wrap ygrid">
@@ -295,6 +292,22 @@ section{padding:120px 24px}
   <a class="src" href="https://www.gva.be/regio/antwerpen/regio-antwerpen/antwerpen/mysterieuze-verkoopautomaat-met-kleine-postkaartjes-van-de-stad-verplaatst-zich-door-antwerpen/166716574.html">Lees het artikel op gva.be →</a>
 </div></section>
 
+<section class="quote" id="offerte"><div class="wrap qgrid">
+  <div><h2 class="big">Vraag een offerte aan.</h2><p class="lead">Drie korte stappen. We komen snel terug met een voorstel op maat.</p></div>
+  <div class="book" id="book">
+        <div class="steps"><i class="on"></i><i></i><i></i></div>
+        <div class="pane on" data-p="0"><h2>Waar zet je de machine?</h2><div class="opts" id="opts"></div></div>
+        <div class="pane" data-p="1"><h2>Wanneer?</h2>
+          <label>Startdatum<input type="date" id="bdate"></label>
+          <label>Hoe lang<select id="blen"><option>Eén dag</option><option>Een weekend</option><option>Een week of langer</option><option>Vaste plek</option></select></label>
+          <label>Eigen ontwerp?<select id="bdesign"><option>Ja, met ons logo of thema</option><option>Nee, jullie edities zijn top</option><option>Weet ik nog niet</option></select></label></div>
+        <div class="pane" data-p="2"><h2>Hoe bereiken we je?</h2>
+          <label>Naam en bedrijf<input id="bname" autocomplete="organization"></label>
+          <label>E-mail<input type="email" id="bmail" autocomplete="email"></label></div>
+        <div class="pane" data-p="3"><p class="done">Bedankt! Dit is een voorbeeld: er is nog niets verzonden.</p><p>Op de echte site komt je aanvraag hier bij ons binnen.</p></div>
+        <div class="nav"><button class="back" id="back" type="button">← Terug</button><button class="btn red" id="next" type="button">Volgende →</button></div>
+      </div>
+</div></section>
 <section class="contact" id="contact"><div class="wrap cgrid">
   <div><h2 class="big">Liever eerst even praten?</h2><p class="lead">Vertel ons over je event, je winkel of je merk. We denken graag mee over de juiste editie.</p>
     <div class="ctas" style="justify-content:flex-start"><a class="btn red" href="#offerte">Offerte aanvragen →</a><a class="btn ghost dark" href="#contact" id="callbtn">Plan een call</a></div>
@@ -311,7 +324,7 @@ const TYPES=[['Markten','Markt of braderie'],['Festivals','Festival of concert']
 $('tabs').innerHTML=TYPES.map((t,i)=>`<button role="tab" aria-selected="${i?'false':'true'}" data-i="${i}">${t[0]}</button>`).join('');
 $('opts').innerHTML=TYPES.map((t,i)=>`<button class="opt" type="button" aria-pressed="${i?'false':'true'}" data-i="${i}">${t[0]}<small>${t[1]}</small></button>`).join('');
 const pick=i=>{document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.i==i));document.querySelectorAll('#opts .opt').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==i))};
-$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){pick(b.dataset.i);step(0);$('win').scrollIntoView({behavior:'smooth',block:'center'})}});
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){pick(b.dataset.i);step(0);$('offerte').scrollIntoView({behavior:'smooth'})}});
 $('opts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(b)pick(b.dataset.i)});
 let p=0;const panes=[...document.querySelectorAll('.pane')],bars=[...document.querySelectorAll('.steps i')];
 function step(n){p=n;panes.forEach((x,i)=>x.classList.toggle('on',i===n));bars.forEach((x,i)=>x.classList.toggle('on',i<=Math.min(n,2)));$('back').style.visibility=n&&n<3?'visible':'hidden';$('next').textContent=n===2?'Verstuur →':n===3?'Opnieuw':'Volgende →'}
@@ -325,5 +338,12 @@ function onScroll(){const y=scrollY;hd.classList.toggle('solid',y>40);
  if(!reduce){const r=win.getBoundingClientRect(),k=Math.min(1,Math.max(0,1-(r.top-innerHeight*.15)/(innerHeight*.75)));win.style.transform=`translateY(${(1-k)*60}px) scale(${.88+.12*k}) rotateX(${(1-k)*10}deg)`}
  rs.forEach(el=>{if(el.getBoundingClientRect().top<innerHeight*.9)el.classList.add('in')})}
 addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+
+// ── venster: de ervaring als story ──
+(()=>{const IM=['media/draai.jpg','media/kaartje.jpg'],f=document.querySelector('.story .film'),im=$('simg'),v=$('svid'),st=[...document.querySelectorAll('.st')],pr=[...document.querySelectorAll('.prog i')];let a=0,t;
+ function go(i){a=i;st.forEach((x,k)=>x.classList.toggle('on',k===i));pr.forEach((x,k)=>{x.className=k<i?'done':'';if(k===i){void x.offsetWidth;x.className='on'}});
+  if(i<2){im.src=IM[i];f.classList.remove('v');v.pause()}else{f.classList.add('v');v.currentTime=0;v.play().catch(()=>{})}
+  clearTimeout(t);t=setTimeout(()=>go((a+1)%3),4500)}
+ st.forEach(x=>x.onclick=()=>go(+x.dataset.i));go(0)})();
 }</script>
 </body></html>
