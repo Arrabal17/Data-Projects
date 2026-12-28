@@ -822,6 +822,16 @@ video::-webkit-media-controls-start-playback-button,video::-webkit-media-control
 @media(max-width:760px){.tsteps{display:none!important}
  .tix-sec .fine,#offerte .fine{font-size:11.5px!important;opacity:.6;line-height:1.4;margin-top:14px!important}}
 @media(max-width:760px){.stadlead{display:none!important}}
+/* voorbeeld-notities weg */
+.lnote,.ifine,#offerte .fine,.faq .ex{display:none!important}
+@media(max-width:760px){
+ .mhide{display:none!important}
+ body{padding-bottom:0!important}footer{padding-bottom:96px!important}
+ .lmap{aspect-ratio:500/330}
+ .lmap .lzoom{position:absolute;inset:0;transform:scale(1.25);transform-origin:42% 8%}
+ .lmap .lzoom .mm{scale:.78}
+}
+.lmap .lzoom{position:absolute;inset:0}
 </style><script>document.documentElement.classList.add('js')</script><link rel="stylesheet" href="cms/themes.css">
 </head><body>
 
@@ -891,7 +901,7 @@ video::-webkit-media-controls-start-playback-button,video::-webkit-media-control
   <a class="btn red" href="https://www.instagram.com/printsy.club/" target="_blank" rel="noopener"><i class="igi" aria-hidden="true"></i>Meer op @printsy.club</a>
 </div></section>
 <section class="mk" id="yours"><div class="wrap">
-  <div class="mkhead"><h2 class="big">Make it yours.</h2><p class="lead" data-short="Van jouw idee tot een machine vol eigen prints.">Van jouw idee tot een machine vol eigen prints, in vier stappen.</p></div>
+  <div class="mkhead"><h2 class="big">Make it yours.</h2><p class="lead mhide" data-short="Van jouw idee tot een machine vol eigen prints.">Van jouw idee tot een machine vol eigen prints, in vier stappen.</p></div>
   <div class="orb pre">
     <svg class="orbl" viewBox="0 0 1100 600" preserveAspectRatio="none" aria-hidden="true"><path d="M300 90 C 370 90, 390 140, 425 170"/><path d="M800 90 C 730 90, 710 140, 675 170"/><path d="M300 380 C 370 380, 390 360, 425 340"/><path d="M800 380 C 730 380, 710 360, 675 340"/></svg>
     <div class="ost o1"><b>01</b><h3>Aanvraag of call</h3><p>Vraag een offerte aan of plan een korte call.</p></div>
@@ -906,7 +916,7 @@ video::-webkit-media-controls-start-playback-button,video::-webkit-media-control
 </div></section>
 <section class="tix-sec" id="offerte"><div class="wrap" id="formules">
   <h2 class="big">Kies je formule.</h2>
-  <p class="lead" data-short="Kies een formule en vraag een offerte.">Kies een formule en vul je gegevens in. Een eigen editie kan altijd.</p>
+  <p class="lead mhide" data-short="Kies een formule en vraag een offerte.">Kies een formule en vul je gegevens in. Een eigen editie kan altijd.</p>
   <div class="tix">
     <button type="button" class="tk" data-f="Eén dag" data-p="€350" aria-pressed="false"><span class="tst"></span><span class="th">Eén dag</span><span class="tl"><span>levering</span><span>✓</span></span><span class="tl"><span>150 prints</span><span>✓</span></span><span class="tl"><span>ophalen</span><span>✓</span></span><span class="tt"><span>VANAF</span><span>€350</span></span><span class="tbc"></span></button>
     <button type="button" class="tk on" data-f="Weekend" data-p="€600" aria-pressed="true"><span class="tst"></span><span class="pop">★ meest gekozen</span><span class="th">Weekend</span><span class="tl"><span>2-3 dagen</span><span>✓</span></span><span class="tl"><span>300 prints</span><span>✓</span></span><span class="tl"><span>eigen paneel</span><span>✓</span></span><span class="tt"><span>VANAF</span><span>€600</span></span><span class="tbc"></span></button>
@@ -932,7 +942,7 @@ video::-webkit-media-controls-start-playback-button,video::-webkit-media-control
   <p class="cline2">Of volg ons op Instagram: <a href="https://www.instagram.com/printsy.club/">@printsy.club</a></p>
 </div></section>
 <section class="faq" id="praktisch"><div class="wrap fq">
-  <div><h2 class="big">Praktisch</h2><p class="lead">De vragen die we het vaakst krijgen.</p><p class="ex">Voorbeeldantwoorden, nog te bevestigen door Printsy.</p></div>
+  <div><h2 class="big">Praktisch</h2><p class="lead mhide">De vragen die we het vaakst krijgen.</p><p class="ex">Voorbeeldantwoorden, nog te bevestigen door Printsy.</p></div>
   <div class="qs">
     <details><summary>Heeft de machine stroom nodig?</summary><p>Nee. De machine werkt volledig mechanisch, met een munt en een draaiknop. Je hebt dus geen stopcontact nodig.</p></details>
     <details><summary>Hoeveel plaats neemt de machine in?</summary><p>Ongeveer 50 bij 50 cm, en zo'n 1,60 m hoog met voet. Een hoekje naast de kassa of de ingang volstaat.</p></details>
@@ -1185,4 +1195,5 @@ const kick=()=>{document.querySelectorAll('video.bg,video.sv.on').forEach(v=>{if
 const fq=document.querySelector('.faq');if(fq){const ds=fq.querySelectorAll('details');if(ds.length>4){fq.classList.add('cut');const b=document.createElement('button');b.type='button';b.className='faqmore';b.textContent='Toon meer vragen';ds[ds.length-1].after(b);b.onclick=()=>{fq.classList.remove('cut');b.remove()}}}
 document.querySelectorAll('input.dmy').forEach(i=>i.addEventListener('input',()=>{let v=i.value.replace(/\D/g,'').slice(0,8);if(v.length>4)v=v.slice(0,2)+'/'+v.slice(2,4)+'/'+v.slice(4);else if(v.length>2)v=v.slice(0,2)+'/'+v.slice(2);i.value=v}));})();</script>
 <script>(()=>{const t=document.querySelector('.talk'),b=t&&t.querySelector('.tkmsg');if(b)b.onclick=()=>{t.classList.toggle('mopen');if(t.classList.contains('mopen'))t.querySelector('.msg input').focus({preventScroll:true})}})();</script>
+<script>(()=>{const m=document.getElementById('lmap');if(!m||m.querySelector('.lzoom'))return;const z=document.createElement('div');z.className='lzoom';while(m.firstChild)z.appendChild(m.firstChild);m.appendChild(z)})();</script>
 </body></html>
