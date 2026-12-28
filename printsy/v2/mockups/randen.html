@@ -1,0 +1,35 @@
+<!doctype html><html lang="nl"><head><meta charset="utf-8"><title>Overgangen met randen</title>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=DM+Sans:wght@400;500;700&family=Space+Mono&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'DM Sans';background:#e9e1d6;padding:24px}
+.lab{font:12px 'Space Mono';opacity:.75;margin:28px 0 8px}.lab b{font-weight:700}
+.c{border-radius:16px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.12);background:#ACCBF9}
+.pr{padding:40px 60px 50px;color:#B10439;font:400 24px 'Bagel Fat One'}.pr small{display:block;font:14px 'DM Sans';color:#2A1A20;opacity:.75;margin-top:6px}
+.dk{background:#2B0F16;color:#fff;padding:60px 60px 70px}.dk h2{font:400 44px 'Bagel Fat One';margin:0}.dk h2 em{font-style:normal;color:#E0164F}
+/* A kaart in kader */
+.A .dk{margin:0 16px 16px;border-radius:30px}
+/* B afgeronde bovenhoeken */
+.B .dk{border-radius:44px 44px 0 0}
+/* C golfrand */
+.C .dk{position:relative}.C .dk::before{content:"";position:absolute;left:0;right:0;top:-17px;height:18px;background:radial-gradient(circle at 18px 18px,#2B0F16 13px,transparent 13.5px) 0 0/36px 18px repeat-x}
+/* D printsy-golf zoals panelen */
+.D .dk{position:relative}.D .dk::before{content:"";position:absolute;left:0;right:0;top:-15px;height:16px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='16' viewBox='0 0 48 16'%3E%3Cpath d='M0 16V8 Q12 0 24 8 T48 8V16Z' fill='%232B0F16'/%3E%3C/svg%3E") 0 0/48px 16px repeat-x}
+/* E perforatie (scheurlijn van een print) */
+.E .dk{position:relative}.E .dk::before{content:"";position:absolute;left:0;right:0;top:-8px;height:9px;background:radial-gradient(circle at 10px 0,transparent 6px,#2B0F16 6.5px) 0 0/20px 9px repeat-x}
+.E .dk::after{content:"";position:absolute;left:0;right:0;top:14px;border-top:2px dashed rgba(255,255,255,.18)}
+/* F gebogen vlak (boog) */
+.F .dk{border-radius:50% 50% 0 0/60px 60px 0 0;padding-top:80px}
+</style></head><body>
+<div class="lab"><b>A · KAART IN KADER</b> · DE DONKERE SECTIE WORDT EEN AFGERONDE KAART MET BLAUWE RAND, NET ALS DE HERO</div>
+<div class="c A"><div class="pr">"Mysterieuze verkoopautomaat verplaatst zich door Antwerpen"<small>Gazet van Antwerpen, december 2026 · lees het artikel →</small></div><div class="dk"><h2>Gemaakt om <em>gevonden</em> te worden.</h2></div></div>
+<div class="lab"><b>B · AFGERONDE BOVENHOEKEN</b> · ALSOF ELKE SECTIE ALS EEN VEL OVER DE VORIGE SCHUIFT</div>
+<div class="c B"><div class="pr">"Mysterieuze verkoopautomaat verplaatst zich door Antwerpen"<small>Gazet van Antwerpen, december 2026 · lees het artikel →</small></div><div class="dk"><h2>Gemaakt om <em>gevonden</em> te worden.</h2></div></div>
+<div class="lab"><b>C · KARTELRAND</b> · RONDE BOGEN, ZOALS DE RAND VAN DE BONNETJES</div>
+<div class="c C"><div class="pr">"Mysterieuze verkoopautomaat verplaatst zich door Antwerpen"<small>Gazet van Antwerpen, december 2026 · lees het artikel →</small></div><div class="dk"><h2>Gemaakt om <em>gevonden</em> te worden.</h2></div></div>
+<div class="lab"><b>D · PRINTSY-GOLF</b> · DE GOLFLIJN VAN DE PANELEN EN DE ONDERSTREPING, ALS RAND</div>
+<div class="c D"><div class="pr">"Mysterieuze verkoopautomaat verplaatst zich door Antwerpen"<small>Gazet van Antwerpen, december 2026 · lees het artikel →</small></div><div class="dk"><h2>Gemaakt om <em>gevonden</em> te worden.</h2></div></div>
+<div class="lab"><b>E · SCHEURRAND</b> · KLEINE HALVE CIRKELS EN EEN STIPPELLIJN, ALS EEN PRINT DIE JE AFSCHEURT</div>
+<div class="c E"><div class="pr">"Mysterieuze verkoopautomaat verplaatst zich door Antwerpen"<small>Gazet van Antwerpen, december 2026 · lees het artikel →</small></div><div class="dk"><h2>Gemaakt om <em>gevonden</em> te worden.</h2></div></div>
+<div class="lab"><b>F · BOOG</b> · ÉÉN ZACHTE BOOG OVER DE VOLLE BREEDTE</div>
+<div class="c F"><div class="pr">"Mysterieuze verkoopautomaat verplaatst zich door Antwerpen"<small>Gazet van Antwerpen, december 2026 · lees het artikel →</small></div><div class="dk"><h2>Gemaakt om <em>gevonden</em> te worden.</h2></div></div>
+</body></html>
