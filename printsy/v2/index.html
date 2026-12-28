@@ -1051,7 +1051,7 @@ function under(){const y=hd.offsetHeight/2;
  const secs=[...document.querySelectorAll('section, footer')].filter(x=>!x.parentElement.closest('section,footer')).reverse();
  for(const sec of secs){const r=sec.getBoundingClientRect();if(r.top<=y&&r.bottom>y){
   if(sec.classList.contains('hero')){const th=document.documentElement.dataset.theme||'kader';
-   if(th==='kader'){const f=parseFloat(getComputedStyle(sec).getPropertyValue('--f'))||0;return (y-r.top<f||r.bottom-y<f)?lum(bgOf(sec)):0.1}
+   if(th==='kader')return 0.1;
    return 1}
   return lum(bgOf(sec))}}
  return lum(bgOf(document.elementFromPoint(innerWidth/2,y)))}

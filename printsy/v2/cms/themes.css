@@ -60,5 +60,5 @@ header.on-light .burger{background:#B10439!important}
 header.on-dark a.btn{background:#fff!important;color:#2A1A20!important}
 /* bovenaan in het kader: menubalk iets verder van de rand */
 header{transition:color .25s,padding .3s}
-html:not([data-theme]) header.in-frame,html[data-theme=kader] header.in-frame{padding:32px 46px}
-@media(max-width:760px){html:not([data-theme]) header.in-frame,html[data-theme=kader] header.in-frame{padding:24px 26px}}
+html:not([data-theme]) header:not(.solid),html[data-theme=kader] header:not(.solid){padding:34px 50px}
+@media(max-width:760px){html:not([data-theme]) header:not(.solid),html[data-theme=kader] header:not(.solid){padding:26px 28px}}
