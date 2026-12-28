@@ -837,6 +837,7 @@ video::-webkit-media-controls-start-playback-button,video::-webkit-media-control
 @media(max-width:760px){#opts{display:flex!important;flex-wrap:nowrap!important;gap:4px!important;overflow-x:auto;scrollbar-width:none;background:#F3ECE6;border-radius:999px;padding:4px!important;margin-left:0;margin-right:0}#opts::-webkit-scrollbar{display:none}#opts{-webkit-mask:linear-gradient(90deg,#000 85%,transparent);mask:linear-gradient(90deg,#000 85%,transparent)}#opts.end{-webkit-mask:none;mask:none}
  #opts .opt{flex:none;border:0!important;background:none!important;box-shadow:none!important;padding:8px 11px!important;font-size:13.5px!important;border-radius:999px!important;color:#5E4C53;white-space:nowrap}
  #opts .opt small{display:none!important}#opts .opt[aria-pressed=true]{background:#B10439!important;color:#fff!important}}
+.frow2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.frow2 label{min-width:0}.frow2 input{width:100%}
 </style><script>document.documentElement.classList.add('js')</script><link rel="stylesheet" href="cms/themes.css">
 </head><body>
 
@@ -929,7 +930,7 @@ video::-webkit-media-controls-start-playback-button,video::-webkit-media-control
     <form class="tform" id="tform" onsubmit="return false">
       <div class="tfa"><span class="tchip" id="tchip">Weekend · vanaf €600</span><h3>Jouw aanvraag</h3>
       <div class="opts" id="opts"></div>
-      <label>Startdatum<input type="text" inputmode="numeric" placeholder="dd/mm/jjjj" pattern="\d{2}/\d{2}/\d{4}" maxlength="10" class="dmy"></label><label>Naam en bedrijf<input autocomplete="organization"></label><label>E-mail<input type="email" id="tmail" autocomplete="email" placeholder="jij@bedrijf.be"></label>
+      <label>Startdatum<input type="text" inputmode="numeric" placeholder="dd/mm/jjjj" pattern="\d{2}/\d{2}/\d{4}" maxlength="10" class="dmy"></label><div class="frow2"><label>Naam<input autocomplete="name"></label><label>Bedrijf<input autocomplete="organization"></label></div><label>E-mail<input type="email" id="tmail" autocomplete="email" placeholder="jij@bedrijf.be"></label>
       <button class="btn red" type="submit" id="tsend">Verstuur aanvraag →</button></div>
       <div class="tfb"><span class="tok">✓</span><h3>Bedankt!</h3><p>We sturen binnen twee werkdagen een voorstel op maat.</p></div>
     </form>
