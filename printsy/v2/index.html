@@ -834,6 +834,9 @@ video::-webkit-media-controls-start-playback-button,video::-webkit-media-control
 .lmap .lzoom{position:absolute;inset:0}
 @media(max-width:760px){.lmap .seal{display:none!important}.insta .dots{color:#B10439;margin:-18px 0 26px}}
 @media(max-width:760px){.insta .prow{padding-top:14px!important;padding-bottom:30px!important;margin-bottom:6px!important}.insta .pol{box-shadow:0 8px 18px rgba(43,15,22,.14)!important}.insta .dots{margin:-14px 0 26px!important}}
+@media(max-width:760px){#opts{display:flex!important;flex-wrap:nowrap!important;gap:4px!important;overflow-x:auto;scrollbar-width:none;background:#F3ECE6;border-radius:999px;padding:4px!important;margin-left:0;margin-right:0}#opts::-webkit-scrollbar{display:none}#opts{-webkit-mask:linear-gradient(90deg,#000 85%,transparent);mask:linear-gradient(90deg,#000 85%,transparent)}#opts.end{-webkit-mask:none;mask:none}
+ #opts .opt{flex:none;border:0!important;background:none!important;box-shadow:none!important;padding:8px 11px!important;font-size:13.5px!important;border-radius:999px!important;color:#5E4C53;white-space:nowrap}
+ #opts .opt small{display:none!important}#opts .opt[aria-pressed=true]{background:#B10439!important;color:#fff!important}}
 </style><script>document.documentElement.classList.add('js')</script><link rel="stylesheet" href="cms/themes.css">
 </head><body>
 
@@ -1198,4 +1201,5 @@ const fq=document.querySelector('.faq');if(fq){const ds=fq.querySelectorAll('det
 document.querySelectorAll('input.dmy').forEach(i=>i.addEventListener('input',()=>{let v=i.value.replace(/\D/g,'').slice(0,8);if(v.length>4)v=v.slice(0,2)+'/'+v.slice(2,4)+'/'+v.slice(4);else if(v.length>2)v=v.slice(0,2)+'/'+v.slice(2);i.value=v}));})();</script>
 <script>(()=>{const t=document.querySelector('.talk'),b=t&&t.querySelector('.tkmsg');if(b)b.onclick=()=>{t.classList.toggle('mopen');if(t.classList.contains('mopen'))t.querySelector('.msg input').focus({preventScroll:true})}})();</script>
 <script>(()=>{const m=document.getElementById('lmap');if(!m||m.querySelector('.lzoom'))return;const z=document.createElement('div');z.className='lzoom';while(m.firstChild)z.appendChild(m.firstChild);m.appendChild(z)})();</script>
+<script>(()=>{const o=document.getElementById('opts');if(!o)return;const f=()=>o.classList.toggle('end',o.scrollLeft+o.clientWidth>=o.scrollWidth-4);o.addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f()})();</script>
 </body></html>
