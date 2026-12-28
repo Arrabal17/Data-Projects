@@ -736,7 +736,7 @@ footer a,footer .wm,footer .logo{color:var(--red)!important}footer{padding-top:6
 .hero .sub .nw{white-space:nowrap}
 .swu{text-decoration:none;border-bottom:2px solid #E0164F;padding-bottom:1px}
 .hero .sub{line-height:1.5!important}.swu{display:inline-block;vertical-align:top;line-height:1.5}.slot2{display:inline-grid;vertical-align:top;overflow:hidden;height:1.5em;line-height:1.5;text-align:left}
-.slot2 span{grid-area:1/1;font-weight:700;color:#fff;transition:transform .55s cubic-bezier(.22,1,.36,1),opacity .4s}
+.slot2{transition:width .55s cubic-bezier(.22,1,.36,1)}.slot2 span{grid-area:1/1;white-space:nowrap;justify-self:center;font-weight:700;color:#fff;transition:transform .55s cubic-bezier(.22,1,.36,1),opacity .4s}
 .slot2 span.out{transform:translateY(-100%);opacity:0}.slot2 span.in{transform:translateY(100%);opacity:0}
 @media(max-width:760px){.hero .sub{font-size:18px!important}.hero .sub .nw{display:block}}
 </style><script>document.documentElement.classList.add('js')</script><link rel="stylesheet" href="cms/themes.css">
@@ -1083,6 +1083,6 @@ new MutationObserver(q).observe(document.documentElement,{attributes:true,attrib
 </script>
 
 <script>(()=>{const s=document.getElementById('slot2');if(!s||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-const W=['event.','winkel.','merk.','festival.','bruiloft.'];let k=0;
-setTimeout(()=>setInterval(()=>{if(document.hidden)return;k=(k+1)%W.length;const o=s.lastElementChild;const n=document.createElement('span');n.className='in';n.textContent=W[k];s.appendChild(n);n.offsetWidth;o.className='out';n.className='';setTimeout(()=>o.remove(),600)},1900),1500)})();</script>
+const W=['event.','winkel.','merk.','festival.','bruiloft.'];let k=0;s.style.width=s.firstElementChild.getBoundingClientRect().width+'px';
+setTimeout(()=>setInterval(()=>{if(document.hidden)return;k=(k+1)%W.length;const o=s.lastElementChild;const n=document.createElement('span');n.className='in';n.textContent=W[k];s.appendChild(n);s.style.width=n.getBoundingClientRect().width+'px';o.className='out';n.className='';setTimeout(()=>o.remove(),600)},1900),1500)})();</script>
 </body></html>
