@@ -1,0 +1,47 @@
+<!doctype html><html lang="nl"><head><meta charset="utf-8"><title>Knop-animaties</title>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=DM+Sans:wght@400;500;700&family=Space+Mono&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'DM Sans';background:#e9e1d6;padding:24px}
+.lab{font:12px 'Space Mono';opacity:.75;margin:22px 0 8px}.lab b{font-weight:700}
+.row{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.h{position:relative;height:190px;border-radius:18px;background:url(hero-bg.jpg) center/cover;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;overflow:hidden}
+.h::before{content:"";position:absolute;inset:0;background:rgba(20,10,14,.55)}.h>*{position:relative}
+.h p{margin:0;color:#fff;font:12px 'Space Mono';opacity:.8}
+.ctas{display:flex;gap:10px}
+.b{position:relative;display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:13px 22px;font-weight:700;font-size:15px;color:#fff;background:#E0164F;cursor:pointer;border:0;font-family:inherit;text-decoration:none;overflow:visible}
+.g{background:none;border:1.5px solid rgba(255,255,255,.75)}
+.ar{display:inline-block;transition:transform .3s cubic-bezier(.22,1,.36,1)}
+/* A pijl schuift + glans */
+.A .b{overflow:hidden;transition:transform .3s}.A .b:not(.g)::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg)}
+.A .b:hover .ar{transform:translateX(5px)}.A .b:not(.g):hover::after{left:130%;transition:left .7s}
+.A .g{transition:background .3s,color .3s}.A .g:hover{background:#fff;color:#2A1A20}
+/* B printje komt eruit */
+.B .ctas{isolation:isolate}
+.B .b:not(.g)::before{content:"";position:absolute;left:50%;top:6px;width:46px;height:56px;margin-left:-23px;background:#fff url(../media/print-mas.jpg) center/cover;border:3px solid #fff;border-radius:3px;box-shadow:0 6px 14px rgba(0,0,0,.3);z-index:-1;transform:translateY(0) rotate(0);transition:transform .45s cubic-bezier(.3,1.5,.5,1)}
+.B .b:not(.g):hover::before{transform:translateY(-50px) rotate(-8deg)}
+.B .g{transition:background .3s,color .3s}.B .g:hover{background:#fff;color:#2A1A20}
+/* C indrukken als muntknop */
+.C .b{box-shadow:0 5px 0 #8f0a33;transition:transform .12s,box-shadow .12s}.C .g{box-shadow:0 5px 0 rgba(255,255,255,.35)}
+.C .b:hover{transform:translateY(-2px);box-shadow:0 7px 0 #8f0a33}.C .g:hover{box-shadow:0 7px 0 rgba(255,255,255,.35)}
+.C .b:active{transform:translateY(5px);box-shadow:0 0 0 #8f0a33}
+/* D draaiende knop-icoon */
+.D .kn{width:18px;height:18px;border-radius:50%;background:#fff;position:relative;transition:transform .5s cubic-bezier(.4,1.6,.5,1)}.D .kn::after{content:"";position:absolute;left:50%;top:3px;bottom:3px;width:4px;margin-left:-2px;border-radius:2px;background:#E0164F}
+.D .b:hover .kn{transform:rotate(90deg)}.D .g{transition:background .3s,color .3s}.D .g:hover{background:#fff;color:#2A1A20}
+/* E magnetisch */
+.E .b{transition:transform .25s cubic-bezier(.22,1,.36,1)}
+/* F golfrand verschijnt */
+.F .b{transition:transform .3s}.F .b:hover{transform:scale(1.04)}
+.F .b:not(.g)::after{content:"";position:absolute;left:18px;right:18px;bottom:6px;height:6px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='6' viewBox='0 0 12 6'%3E%3Cpath d='M0 3 Q3 0 6 3 T12 3' fill='none' stroke='white' stroke-width='1.5'/%3E%3C/svg%3E") 0 0/12px 6px repeat-x;clip-path:inset(0 100% 0 0);transition:clip-path .45s}
+.F .b:not(.g):hover::after{clip-path:inset(0 0 0 0)}
+.F .g:hover{border-color:#fff;background:rgba(255,255,255,.12)}
+</style></head><body>
+<div class="row">
+<div><div class="lab"><b>A · PIJL + GLANS</b> · PIJL SCHUIFT, LICHTSTREEP OVER DE KNOP</div><div class="h A"><div class="ctas"><a class="b">Offerte aanvragen <span class="ar">→</span></a><a class="b g">Plan een call</a></div><p>hover over de knoppen</p></div></div>
+<div><div class="lab"><b>B · PRINTJE</b> · ER SCHUIFT EEN MINI PRINT UIT DE KNOP</div><div class="h B"><div class="ctas"><a class="b">Offerte aanvragen <span class="ar">→</span></a><a class="b g">Plan een call</a></div><p>hover over de knoppen</p></div></div>
+<div><div class="lab"><b>C · INDRUKKEN</b> · KNOP MET DIKTE, ZAKT IN ALS JE KLIKT</div><div class="h C"><div class="ctas"><a class="b">Offerte aanvragen <span class="ar">→</span></a><a class="b g">Plan een call</a></div><p>hover en klik</p></div></div>
+<div><div class="lab"><b>D · DRAAIKNOP</b> · ICOONTJE VAN DE MACHINEKNOP DRAAIT</div><div class="h D"><div class="ctas"><a class="b"><span class="kn"></span>Offerte aanvragen</a><a class="b g">Plan een call</a></div><p>hover over de knoppen</p></div></div>
+<div><div class="lab"><b>E · MAGNETISCH</b> · KNOP VOLGT JE MUIS EEN BEETJE</div><div class="h E"><div class="ctas"><a class="b mg">Offerte aanvragen <span class="ar">→</span></a><a class="b g mg">Plan een call</a></div><p>beweeg je muis rond de knoppen</p></div></div>
+<div><div class="lab"><b>F · GOLFJE</b> · DE PRINTSY-GOLF TEKENT ZICH ONDER DE TEKST</div><div class="h F"><div class="ctas"><a class="b">Offerte aanvragen <span class="ar">→</span></a><a class="b g">Plan een call</a></div><p>hover over de knoppen</p></div></div>
+</div>
+<script>document.querySelectorAll('.mg').forEach(b=>{b.parentElement.parentElement.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect(),x=e.clientX-(r.left+r.width/2),y=e.clientY-(r.top+r.height/2),d=Math.hypot(x,y);b.style.transform=d<130?`translate(${x*.25}px,${y*.3}px)`:''});b.parentElement.parentElement.addEventListener('mouseleave',()=>b.style.transform='')})</script>
+</body></html>
