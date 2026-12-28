@@ -760,6 +760,10 @@ footer a,footer .wm,footer .logo{color:var(--red)!important}footer{padding-top:6
 /* hover op de machine: groter, trillen, printje */
 @media(hover:hover){#mkm{cursor:pointer;transition:scale .35s cubic-bezier(.22,1,.36,1)}#mkm.hv{scale:1.05}#mkm.hv .mbody{animation:mkhv .45s}}
 @keyframes mkhv{0%,100%{translate:0;rotate:0}20%{translate:-3px 0;rotate:-1deg}40%{translate:3px 0;rotate:1deg}60%{translate:-2px 0;rotate:-.6deg}80%{translate:2px 0;rotate:.4deg}}
+/* donkere sectie als kaart in blauw kader (zoals de hero) */
+.stadk{background:var(--blue,#ACCBF9);padding:0 16px}
+.stadk>#stad{border-radius:30px;overflow:hidden;background:#2B0F16}
+@media(max-width:760px){.stadk{padding:0 12px}.stadk>#stad{border-radius:24px}}
 </style><script>document.documentElement.classList.add('js')</script><link rel="stylesheet" href="cms/themes.css">
 </head><body>
 
@@ -795,7 +799,7 @@ footer a,footer .wm,footer .logo{color:var(--red)!important}footer{padding-top:6
   <p>Gazet van Antwerpen, december 2026 · <a class="src" href="https://www.gva.be/regio/antwerpen/regio-antwerpen/antwerpen/mysterieuze-verkoopautomaat-met-kleine-postkaartjes-van-de-stad-verplaatst-zich-door-antwerpen/166716574.html" target="_blank" rel="noopener">lees het artikel →</a></p></div>
   <a class="pstack" href="https://www.gva.be/regio/antwerpen/regio-antwerpen/antwerpen/mysterieuze-verkoopautomaat-met-kleine-postkaartjes-van-de-stad-verplaatst-zich-door-antwerpen/166716574.html" target="_blank" rel="noopener" aria-label="Lees het artikel in Gazet van Antwerpen"><span class="pph"><img src="media/kmska.jpg" alt="" loading="lazy"></span><span class="pclip"><b>GAZET VAN ANTWERPEN</b><strong>Mysterieuze verkoopautomaat met kleine postkaartjes</strong><i></i><i></i><i></i></span></a>
 </div></section>
-<section id="stad">
+<div class="stadk"><section id="stad">
   <div class="wrap">
     <h2 class="big">Gemaakt om <em class="rw">gevonden</em> te worden.</h2>
     <p class="lead" data-short="Hier stond de machine al. Tik op een machine voor meer.">Van het KMSKA tot markten, winkels en events: hier stond de machine al. Klik op een machine om te zien hoe het was.</p>
@@ -816,7 +820,7 @@ footer a,footer .wm,footer .logo{color:var(--red)!important}footer{padding-top:6
       </div>
     </div>
   </div>
-</section>
+</section></div>
 <section class="excuse"><div class="wrap">
   <h2 class="exl">Any excuse for a little <span class="slotw"><span class="sw" id="sw">wedding</span><span class="sgap" aria-hidden="true"></span></span>.</h2>
   <p class="sr-only">Voor bruiloften, merklanceringen, winkelopeningen, festivals, pop-ups, bedrijfsfeesten en verjaardagen.</p>
