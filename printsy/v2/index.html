@@ -739,6 +739,22 @@ footer a,footer .wm,footer .logo{color:var(--red)!important}footer{padding-top:6
 .slot2{transition:width .55s cubic-bezier(.22,1,.36,1)}.slot2 span{grid-area:1/1;white-space:nowrap;justify-self:center;font-weight:700;color:#fff;transition:transform .55s cubic-bezier(.22,1,.36,1),opacity .4s}
 .slot2 span.out{transform:translateY(-100%);opacity:0}.slot2 span.in{transform:translateY(100%);opacity:0}
 @media(max-width:760px){.hero .sub{font-size:18px!important}.hero .sub .nw{display:block}}
+/* instagram-strook (vervangt Any excuse) */
+.excuse{display:none!important}
+.insta{background:var(--blue,#ACCBF9);color:#B10439;text-align:center;padding:72px 0 80px}
+.insta h2{font:400 clamp(34px,4vw,48px)/1 'Bagel Fat One';margin:0;color:#B10439}
+.insta .isub{color:#2A1A20;font-size:18px;margin:12px 0 0}
+.insta .prow{display:flex;justify-content:center;margin:36px 0 32px;padding:0 20px}
+.insta .pol{display:block;background:#fff;padding:9px 9px 34px;border-radius:4px;box-shadow:0 12px 26px rgba(43,15,22,.18);margin:0 -10px;position:relative;transform:rotate(var(--r)) translateY(var(--y));transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s;flex:none}
+.insta .pol img{width:180px;height:180px;object-fit:cover;display:block}
+.insta .pol span{position:absolute;bottom:8px;left:11px;font:400 15px 'Bagel Fat One';color:#B10439}
+@media(hover:hover){.insta .pol:hover{transform:rotate(0) translateY(-10px) scale(1.04);z-index:3;box-shadow:0 20px 36px rgba(43,15,22,.25)}}
+.insta .btn{display:inline-flex;align-items:center;gap:9px}
+.igi{width:18px;height:18px;border:2px solid currentColor;border-radius:6px;position:relative;display:inline-block}.igi::after{content:"";position:absolute;inset:3px;border:2px solid currentColor;border-radius:50%}
+@media(max-width:1100px){.insta .pol img{width:140px;height:140px}}
+@media(max-width:760px){.insta{padding:56px 0 60px}.insta .isub{font-size:16px;padding:0 24px}.insta .isub .dk{display:none}
+ .insta .prow{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px 30px 18px;margin:22px 0 20px;scrollbar-width:none}.insta .prow::-webkit-scrollbar{display:none}
+ .insta .pol{scroll-snap-align:center;margin:0 -6px}.insta .pol img{width:150px;height:150px}}
 </style><script>document.documentElement.classList.add('js')</script><link rel="stylesheet" href="cms/themes.css">
 </head><body>
 
@@ -799,6 +815,12 @@ footer a,footer .wm,footer .logo{color:var(--red)!important}footer{padding-top:6
 <section class="excuse"><div class="wrap">
   <h2 class="exl">Any excuse for a little <span class="slotw"><span class="sw" id="sw">wedding</span><span class="sgap" aria-hidden="true"></span></span>.</h2>
   <p class="sr-only">Voor bruiloften, merklanceringen, winkelopeningen, festivals, pop-ups, bedrijfsfeesten en verjaardagen.</p>
+</div></section>
+<section class="insta" id="instagram"><div class="wrap">
+  <h2>Gespot op Instagram.</h2>
+  <p class="isub">Van bruiloft tot winkelopening<span class="dk">: zo ziet Printsy eruit</span>.</p>
+  <div class="prow"><a class="pol" href="https://www.instagram.com/printsy.club/" target="_blank" rel="noopener" style="--r:-6deg;--y:0px"><img src="media/kmska.jpg" alt="Printsy: Museum" loading="lazy"><span>Museum</span></a><a class="pol" href="https://www.instagram.com/printsy.club/" target="_blank" rel="noopener" style="--r:3deg;--y:10px"><img src="media/print-mas.jpg" alt="Printsy: Pop-up" loading="lazy"><span>Pop-up</span></a><a class="pol" href="https://www.instagram.com/printsy.club/" target="_blank" rel="noopener" style="--r:-2deg;--y:0px"><img src="media/handprints.jpg" alt="Printsy: Markt" loading="lazy"><span>Markt</span></a><a class="pol" href="https://www.instagram.com/printsy.club/" target="_blank" rel="noopener" style="--r:5deg;--y:6px"><img src="media/panels/wedding.jpg" alt="Printsy: Bruiloft" loading="lazy"><span>Bruiloft</span></a><a class="pol" href="https://www.instagram.com/printsy.club/" target="_blank" rel="noopener" style="--r:-4deg;--y:0px"><img src="media/park.jpg" alt="Printsy: Event" loading="lazy"><span>Event</span></a><a class="pol" href="https://www.instagram.com/printsy.club/" target="_blank" rel="noopener" style="--r:2deg;--y:8px"><img src="media/kaartje.jpg" alt="Printsy: Winkel" loading="lazy"><span>Winkel</span></a></div>
+  <a class="btn red" href="https://www.instagram.com/printsy.club/" target="_blank" rel="noopener"><i class="igi" aria-hidden="true"></i>Volg @printsy.club</a>
 </div></section>
 <section class="mk" id="yours"><div class="wrap">
   <div class="mkhead"><h2 class="big">Make it yours.</h2><p class="lead" data-short="Van jouw idee tot een machine vol eigen prints.">Van jouw idee tot een machine vol eigen prints, in vier stappen.</p></div>
