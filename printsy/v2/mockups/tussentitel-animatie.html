@@ -1,0 +1,54 @@
+<!doctype html><html lang="nl"><head><meta charset="utf-8"><title>Tussentitel animaties</title>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=DM+Sans:wght@400;500;700&family=Space+Mono&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'DM Sans';background:#e9e1d6;padding:24px}
+.lab{font:12px 'Space Mono';opacity:.75;margin:26px 0 8px;display:flex;justify-content:space-between}.lab b{font-weight:700}
+.lab button{font:12px 'Space Mono';border:1px solid #2A1A20;background:none;border-radius:999px;padding:3px 10px;cursor:pointer}
+.f{background:#ACCBF9;padding:10px;border-radius:18px}
+.h{position:relative;height:300px;border-radius:22px;overflow:hidden;color:#fff;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;background:url(hero-bg.jpg) center/cover}
+.h::before{content:"";position:absolute;inset:0;background:rgba(20,10,14,.55)}.h>*{position:relative}
+h1{font:400 64px/.95 'Bagel Fat One';margin:0}h1 em{font-style:normal;color:#E0164F}
+.sub{font-size:19px;margin:22px 0 0;min-height:1.5em}
+/* A woord voor woord */
+.A .w{display:inline-block;opacity:0;transform:translateY(12px);filter:blur(6px);animation:wa .6s cubic-bezier(.22,1,.36,1) forwards}
+@keyframes wa{to{opacity:1;transform:none;filter:blur(0)}}
+/* B printer */
+.B .sub{font-family:'DM Sans'}.B .cur{display:inline-block;width:2px;height:1.05em;background:#E0164F;vertical-align:-3px;margin-left:2px;animation:bl .8s steps(1) infinite}@keyframes bl{50%{opacity:0}}
+/* C wisselend woord */
+.C .slot{display:inline-grid;vertical-align:bottom;overflow:hidden;height:1.5em;color:#fff;text-align:left}
+.C .slot span{grid-area:1/1;transition:transform .55s cubic-bezier(.22,1,.36,1),opacity .4s;font-weight:700}
+.C .slot span.out{transform:translateY(-100%);opacity:0}.C .slot span.in{transform:translateY(100%);opacity:0}
+.C u{text-decoration:none;border-bottom:2px solid #E0164F;padding-bottom:1px}
+/* D markeerstift */
+.D mark{background:none;color:#fff;position:relative;white-space:nowrap}
+.D mark::after{content:"";position:absolute;left:-3px;right:-3px;bottom:0;height:.5em;background:#E0164F;opacity:.85;z-index:-1;border-radius:3px;transform:scaleX(0);transform-origin:left;transition:transform .7s cubic-bezier(.22,1,.36,1) .5s}
+.D.go mark::after{transform:scaleX(1)}.D mark{z-index:0;display:inline-block}
+.D .sub{opacity:0;transform:translateY(8px);transition:.6s}.D.go .sub{opacity:1;transform:none}
+/* E bonnetje uit de gleuf */
+.E .slotbar{width:600px;height:4px;border-radius:4px;background:rgba(0,0,0,.6);margin:22px auto 0;box-shadow:0 1px 0 rgba(255,255,255,.15)}
+.E .clipw{overflow:hidden;width:620px}
+.E .tick{background:#F7F1E8;color:#B10439;font:500 16px 'DM Sans';padding:10px 18px;border-radius:0 0 6px 6px;width:600px;white-space:nowrap;margin:0 auto;transform:translateY(-110%);transition:transform 1.1s cubic-bezier(.3,1.2,.4,1) .3s;-webkit-mask:radial-gradient(circle at 8px 100%,transparent 5px,#000 5.5px) 0 0/16px 100% repeat-x}
+.E.go .tick{transform:none}
+</style></head><body>
+<div class="lab"><span><b>A · WOORD VOOR WOORD</b> · ELK WOORD KOMT SCHERP IN BEELD, NA DE TITEL</span><button data-r="A">↻ opnieuw</button></div>
+<div class="f"><div class="h A" id="A"><h1>Small prints.<br><em>Big surprises.</em></h1><p class="sub"></p></div></div>
+<div class="lab"><span><b>B · GEPRINT</b> · DE ZIN WORDT LETTER VOOR LETTER UITGEPRINT, MET EEN RODE CURSOR</span><button data-r="B">↻ opnieuw</button></div>
+<div class="f"><div class="h B" id="B"><h1>Small prints.<br><em>Big surprises.</em></h1><p class="sub"></p></div></div>
+<div class="lab"><span><b>C · WISSELEND WOORD</b> · "VOOR JE ___" ROLT DOOR: EVENT, WINKEL, MERK, FESTIVAL, BRUILOFT</span><button data-r="C">↻ opnieuw</button></div>
+<div class="f"><div class="h C" id="C"><h1>Small prints.<br><em>Big surprises.</em></h1><p class="sub">Een vending machine vol mini prints. Voor je <u><span class="slot"><span>event.</span></span></u></p></div></div>
+<div class="lab"><span><b>D · MARKEERSTIFT</b> · ZIN VERSCHIJNT, DAN TREKT EEN RODE STREEP ONDER "MINI PRINTS"</span><button data-r="D">↻ opnieuw</button></div>
+<div class="f"><div class="h D" id="D"><h1>Small prints.<br><em>Big surprises.</em></h1><p class="sub">Een vending machine vol <mark>mini prints</mark>. Voor je event, winkel of merk.</p></div></div>
+<div class="lab"><span><b>E · BONNETJE UIT DE GLEUF</b> · DE ZIN SCHUIFT ALS EEN PRINTJE ONDER EEN GLEUF UIT</span><button data-r="E">↻ opnieuw</button></div>
+<div class="f"><div class="h E" id="E"><h1>Small prints.<br><em>Big surprises.</em></h1><div class="slotbar"></div><div class="clipw"><div class="tick">Een vending machine vol mini prints. Voor je event, winkel of merk.</div></div></div></div>
+<script>
+const T='Een vending machine vol mini prints. Voor je event, winkel of merk.';
+const run={
+A(){const p=A.querySelector('.sub');p.innerHTML=T.split(' ').map((w,i)=>`<span class="w" style="animation-delay:${.3+i*.07}s">${w}</span>`).join(' ')},
+B(){const p=B.querySelector('.sub');clearInterval(B._t);let i=0;p.innerHTML='<span class="cur"></span>';setTimeout(()=>{B._t=setInterval(()=>{i++;p.innerHTML=T.slice(0,i)+'<span class="cur"></span>';if(i>=T.length){clearInterval(B._t);setTimeout(()=>p.innerHTML=T,1400)}},28)},400)},
+C(){clearInterval(C._t);const s=C.querySelector('.slot');const W=['event.','winkel.','merk.','festival.','bruiloft.'];let k=0;s.innerHTML='<span>event.</span>';
+ C._t=setInterval(()=>{k=(k+1)%W.length;const o=s.lastElementChild;const n=document.createElement('span');n.className='in';n.textContent=W[k];s.appendChild(n);n.offsetWidth;o.className='out';n.className='';setTimeout(()=>o.remove(),600)},1800)},
+D(){D.classList.remove('go');D.offsetWidth;setTimeout(()=>D.classList.add('go'),300)},
+E(){E.classList.remove('go');E.offsetWidth;setTimeout(()=>E.classList.add('go'),200)}};
+const A=document.getElementById('A'),B=document.getElementById('B'),C=document.getElementById('C'),D=document.getElementById('D'),E=document.getElementById('E');
+Object.values(run).forEach(f=>f());document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>run[b.dataset.r]());
+</script></body></html>
