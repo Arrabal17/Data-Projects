@@ -757,6 +757,9 @@ footer a,footer .wm,footer .logo{color:var(--red)!important}footer{padding-top:6
 @media(max-width:760px){.insta{padding:56px 0 60px}.insta .isub{font-size:16px;padding:0 24px}.insta .isub .dk{display:none}
  .insta .prow{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px 30px 18px;margin:22px 0 20px;scrollbar-width:none}.insta .prow::-webkit-scrollbar{display:none}
  .insta .pol{scroll-snap-align:center;margin:0 -6px}.insta .pol img{width:150px;height:150px}}
+/* hover op de machine: groter, trillen, printje */
+@media(hover:hover){#mkm{cursor:pointer;transition:scale .35s cubic-bezier(.22,1,.36,1)}#mkm.hv{scale:1.05}#mkm.hv .mbody{animation:mkhv .45s}}
+@keyframes mkhv{0%,100%{translate:0;rotate:0}20%{translate:-3px 0;rotate:-1deg}40%{translate:3px 0;rotate:1deg}60%{translate:-2px 0;rotate:-.6deg}80%{translate:2px 0;rotate:.4deg}}
 </style><script>document.documentElement.classList.add('js')</script><link rel="stylesheet" href="cms/themes.css">
 </head><body>
 
@@ -1109,4 +1112,7 @@ new MutationObserver(q).observe(document.documentElement,{attributes:true,attrib
 <script>(()=>{const s=document.getElementById('slot2');if(!s||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
 const W=['event.','winkel.','merk.','festival.','bruiloft.'];let k=0;s.style.width=s.firstElementChild.getBoundingClientRect().width+'px';
 setTimeout(()=>setInterval(()=>{if(document.hidden)return;k=(k+1)%W.length;const o=s.lastElementChild;const n=document.createElement('span');n.className='in';n.textContent=W[k];s.appendChild(n);s.style.width=n.getBoundingClientRect().width+'px';o.className='out';n.className='';setTimeout(()=>o.remove(),600)},1900),1500)})();</script>
+<script>(()=>{const m=document.getElementById('mkm');if(!m||!matchMedia('(hover:hover)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+let busy=0;m.addEventListener('mouseenter',()=>{m.classList.add('hv');if(busy)return;busy=1;m.classList.remove('out');void m.offsetWidth;m.classList.add('out');setTimeout(()=>busy=0,900)});
+m.addEventListener('mouseleave',()=>m.classList.remove('hv'))})();</script>
 </body></html>
