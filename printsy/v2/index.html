@@ -1046,13 +1046,15 @@ new IntersectionObserver(e=>{if(e[0].isIntersecting){if(!t){bs[i++%bs.length].cl
 (()=>{const hd=document.getElementById('hd');if(!hd)return;
 const rgb=c=>{const m=c.match(/[\d.]+/g);return m?m.map(Number):null};
 const lum=([r,g,b])=>(.2126*r+.7152*g+.0722*b)/255;
-function under(){const y=hd.offsetHeight+2,xs=[innerWidth*.2,innerWidth*.5,innerWidth*.8];let L=0,n=0;
- for(const x of xs){const els=document.elementsFromPoint(x,y);for(const e of els){if(hd.contains(e)||e.closest('#cms-bar,#cms-panel'))continue;
-  const hero=e.closest('.hero');if(hero){const th=document.documentElement.dataset.theme;
-   if(!th||th==='kader'){const r=hero.getBoundingClientRect();const f=parseFloat(getComputedStyle(hero).getPropertyValue('--f'))||0;L+=(y-r.top<f)?lum(rgb(getComputedStyle(hero).backgroundColor)):0.15;n++;break}}
-  if(e.tagName==='VIDEO'||e.tagName==='IMG'){L+=.3;n++;break}
-  const c=rgb(getComputedStyle(e).backgroundColor);if(c&&(c.length<4||c[3]>.5)){L+=lum(c);n++;break}}}
- return n?L/n:1}
+function bgOf(e){for(;e&&e!==document.documentElement;e=e.parentElement){const c=rgb(getComputedStyle(e).backgroundColor);if(c&&(c.length<4||c[3]>.5))return c}return rgb(getComputedStyle(document.body).backgroundColor)||[255,255,255]}
+function under(){const y=hd.offsetHeight/2;
+ const secs=[...document.querySelectorAll('section, footer')].filter(x=>!x.parentElement.closest('section,footer')).reverse();
+ for(const sec of secs){const r=sec.getBoundingClientRect();if(r.top<=y&&r.bottom>y){
+  if(sec.classList.contains('hero')){const th=document.documentElement.dataset.theme||'kader';
+   if(th==='kader'){const f=parseFloat(getComputedStyle(sec).getPropertyValue('--f'))||0;return (y-r.top<f||r.bottom-y<f)?lum(bgOf(sec)):0.1}
+   return 1}
+  return lum(bgOf(sec))}}
+ return lum(bgOf(document.elementFromPoint(innerWidth/2,y)))}
 let raf=0;const upd=()=>{raf=0;hd.classList.toggle('in-frame',scrollY<40);const light=under()>.55;hd.classList.toggle('on-light',light);hd.classList.toggle('on-dark',!light)};
 const q=()=>{if(!raf)raf=requestAnimationFrame(upd)};addEventListener('scroll',q,{passive:true});addEventListener('resize',q);
 new MutationObserver(q).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});setTimeout(upd,60);setInterval(q,1500)})();
