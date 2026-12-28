@@ -687,6 +687,10 @@ footer .wm::after{color:var(--red)}
 .hero .ctas .btn:not(.ghost){background:#E0164F;color:#fff}
 .hero .ctas .btn:not(.ghost):hover{background:#fff;color:var(--red)}
 .hero .tabs button[aria-selected=true]{background:#E0164F;color:#fff}
+@media(max-width:760px){
+ .hero .tabs{flex-wrap:wrap;justify-content:center;overflow:visible;width:auto;max-width:100%;background:none;backdrop-filter:none;padding:0;gap:8px;-webkit-mask:none;mask:none}
+ .hero .tabs button{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);min-height:38px;padding:8px 15px;font-size:14px}
+ .hero .tabs button[aria-selected=true]{border-color:#E0164F}}
 </style><script>document.documentElement.classList.add('js')</script></head><body>
 
 <header id="hd"><a class="wm" href="#">printsy.</a><button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false"><i></i><i></i></button><nav><a href="#ervaring">De ervaring</a><a href="#stad">Plekken</a><a href="#yours">Eigen editie</a><a href="#formules">Formules</a><a href="#praktisch">Praktisch</a><span class="mono" style="opacity:.8"><b>NL</b> / EN</span><a class="btn" href="#offerte">Offerte aanvragen</a></nav></header>
