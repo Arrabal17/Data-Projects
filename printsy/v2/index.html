@@ -711,11 +711,19 @@ footer a,footer .wm,footer .logo{color:var(--red)!important}footer{padding-top:6
 .hero .tabs button[aria-selected=true]{background:var(--blue)!important;color:var(--red)!important;border-color:var(--blue)!important}
 .tk{position:relative}.tk .pop{display:table;position:relative;margin:4px 0 10px;background:var(--blue);color:var(--red);font:12px 'Space Mono';padding:5px 11px;border-radius:999px;white-space:nowrap;box-shadow:0 4px 10px rgba(43,15,22,.12)}
 .tk.on .pop{background:var(--red);color:#fff}
+
+/* hero 10: wazige video in een kader op blauw */
+.hero{background:var(--blue);--f:16px}
+.hero video.bg{clip-path:inset(calc(var(--f) + 40px) calc(var(--f) + 40px) calc(var(--f) + 40px) calc(var(--f) + 40px) round 30px)}
+.hero::after{inset:var(--f)!important;border-radius:30px;background:linear-gradient(180deg,rgba(20,10,14,.5),rgba(20,10,14,.45) 55%,rgba(20,10,14,.75))!important}
+.hero h1 em.hot{color:#E0164F}
+.hero h1{white-space:nowrap}
+@media(max-width:760px){.hero{--f:12px;padding-left:26px;padding-right:26px}.hero h1{font-size:min(46px,9.6vw)!important}}
 </style><script>document.documentElement.classList.add('js')</script></head><body>
 
 <header id="hd"><a class="wm" href="#">printsy.</a><button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false"><i></i><i></i></button><nav><a href="#ervaring">De ervaring</a><a href="#stad">Plekken</a><a href="#yours">Eigen editie</a><a href="#formules">Formules</a><a href="#praktisch">Praktisch</a><span class="mono" style="opacity:.8"><b>NL</b> / EN</span><a class="btn" href="#offerte">Offerte aanvragen</a></nav></header>
 
-<section class="hero" id="top" style="padding-bottom:0">
+<section class="hero" id="top" style="padding-bottom:56px">
   <video class="bg" id="bgv" src="media/hero-bg.mp4?v=4" poster="media/hero-bg.jpg?v=4" autoplay muted loop playsinline preload="auto" disablepictureinpicture aria-hidden="true"></video>
   <p class="mono eyebrow" data-short="Mini print vending machine">Mini print vending machine voor events, winkels en merken</p>
   <div class="h1wrap"><div class="h1clip"><h1>Small prints.<br><em class="hot">Big surprises.</em></h1></div><span class="hslot" aria-hidden="true"></span></div>
