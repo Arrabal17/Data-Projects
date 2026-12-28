@@ -34,6 +34,29 @@
 .F .b:not(.g)::after{content:"";position:absolute;left:18px;right:18px;bottom:6px;height:6px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='6' viewBox='0 0 12 6'%3E%3Cpath d='M0 3 Q3 0 6 3 T12 3' fill='none' stroke='white' stroke-width='1.5'/%3E%3C/svg%3E") 0 0/12px 6px repeat-x;clip-path:inset(0 100% 0 0);transition:clip-path .45s}
 .F .b:not(.g):hover::after{clip-path:inset(0 0 0 0)}
 .F .g:hover{border-color:#fff;background:rgba(255,255,255,.12)}
+
+/* G munt valt in */
+.G .b:not(.g)::before{content:"€";position:absolute;right:16px;top:-30px;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3b0,#e6b422 70%,#b8860b);color:#7a5200;font:700 12px/22px 'DM Sans';text-align:center;opacity:0;box-shadow:0 2px 4px rgba(0,0,0,.3)}
+.G .b:not(.g):hover::before{animation:coin .6s cubic-bezier(.5,0,.8,.6) forwards}
+@keyframes coin{0%{top:-30px;opacity:1}80%{top:8px;opacity:1}100%{top:14px;opacity:0;transform:scaleY(.3)}}
+.G .b:not(.g):hover{animation:bump .25s .5s}@keyframes bump{50%{transform:translateY(2px)}}
+.G .g:hover{background:#fff;color:#2A1A20;transition:.3s}
+/* H tekst rolt */
+.H .roll{display:inline-grid;overflow:hidden;height:1.2em;line-height:1.2em}.H .roll span{grid-area:1/1;transition:transform .4s cubic-bezier(.22,1,.36,1)}
+.H .roll span+span{transform:translateY(100%)}.H .b:hover .roll span:first-child{transform:translateY(-100%)}.H .b:hover .roll span+span{transform:none}
+.H .g:hover{background:rgba(255,255,255,.14)}
+/* I stickers bij klik */
+.I .b{transition:transform .2s}.I .b:hover{transform:scale(1.04)}.I .st{position:absolute;left:50%;top:50%;font-size:18px;pointer-events:none;animation:pop .8s cubic-bezier(.2,.8,.3,1) forwards}
+@keyframes pop{0%{transform:translate(-50%,-50%) scale(.3);opacity:1}100%{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(1) rotate(var(--rt));opacity:0}}
+/* J rand tekent zich */
+.J .g{border-color:rgba(255,255,255,.3)}.J .g::after{content:"";position:absolute;inset:-1.5px;border-radius:999px;border:1.5px solid #fff;clip-path:inset(0 100% 0 0);transition:clip-path .5s cubic-bezier(.22,1,.36,1)}.J .g:hover::after{clip-path:inset(0 0 0 0)}
+.J .b:not(.g){transition:background .3s,transform .3s}.J .b:not(.g):hover{background:#B10439;transform:translateY(-2px)}.J .b:hover .ar{transform:translateX(5px)}
+/* K bonnetje-rand */
+.K .b:not(.g){transition:border-radius .35s,padding .35s}.K .b:not(.g):hover{border-radius:8px;-webkit-mask:radial-gradient(circle at 8px 100%,transparent 4px,#000 4.5px) 0 0/16px 100% repeat-x;padding-bottom:16px}
+.K .g:hover{background:#fff;color:#2A1A20;transition:.3s}
+/* L wiebel */
+.L .b:hover{animation:wb .5s}@keyframes wb{20%{transform:rotate(-3deg)}40%{transform:rotate(3deg)}60%{transform:rotate(-2deg)}80%{transform:rotate(1deg)}}
+.L .b:not(.g):hover{background:#B10439}
 </style></head><body>
 <div class="row">
 <div><div class="lab"><b>A · PIJL + GLANS</b> · PIJL SCHUIFT, LICHTSTREEP OVER DE KNOP</div><div class="h A"><div class="ctas"><a class="b">Offerte aanvragen <span class="ar">→</span></a><a class="b g">Plan een call</a></div><p>hover over de knoppen</p></div></div>
@@ -43,5 +66,6 @@
 <div><div class="lab"><b>E · MAGNETISCH</b> · KNOP VOLGT JE MUIS EEN BEETJE</div><div class="h E"><div class="ctas"><a class="b mg">Offerte aanvragen <span class="ar">→</span></a><a class="b g mg">Plan een call</a></div><p>beweeg je muis rond de knoppen</p></div></div>
 <div><div class="lab"><b>F · GOLFJE</b> · DE PRINTSY-GOLF TEKENT ZICH ONDER DE TEKST</div><div class="h F"><div class="ctas"><a class="b">Offerte aanvragen <span class="ar">→</span></a><a class="b g">Plan een call</a></div><p>hover over de knoppen</p></div></div>
 </div>
-<script>document.querySelectorAll('.mg').forEach(b=>{b.parentElement.parentElement.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect(),x=e.clientX-(r.left+r.width/2),y=e.clientY-(r.top+r.height/2),d=Math.hypot(x,y);b.style.transform=d<130?`translate(${x*.25}px,${y*.3}px)`:''});b.parentElement.parentElement.addEventListener('mouseleave',()=>b.style.transform='')})</script>
+<div class="row"><div><div class="lab"><b>G · MUNT</b> · ER VALT EEN MUNTJE IN DE KNOP, DIE KNIKT EVEN</div><div class="h G"><div class="ctas"><a class="b">Offerte aanvragen <span class="ar">→</span></a><a class="b g">Plan een call</a></div><p>hover over de knoppen</p></div></div><div><div class="lab"><b>H · TEKST ROLT</b> · DE TEKST ROLT OMHOOG, ALS DE ROL IN DE MACHINE</div><div class="h H"><div class="ctas"><a class="b"><span class="roll"><span>Offerte aanvragen →</span><span>Offerte aanvragen →</span></span></a><a class="b g"><span class="roll"><span>Plan een call</span><span>Plan een call</span></span></a></div><p>hover over de knoppen</p></div></div><div><div class="lab"><b>I · STICKERS</b> · BIJ KLIKKEN SPRINGEN ER KLEINE STICKERS UIT</div><div class="h I"><div class="ctas"><a class="b">Offerte aanvragen <span class="ar">→</span></a><a class="b g">Plan een call</a></div><p>klik op de knoppen</p></div></div><div><div class="lab"><b>J · RAND TEKENT</b> · RODE KNOP WORDT DIEPER ROOD, RAND VAN DE TWEEDE TEKENT ZICH</div><div class="h J"><div class="ctas"><a class="b">Offerte aanvragen <span class="ar">→</span></a><a class="b g">Plan een call</a></div><p>hover over de knoppen</p></div></div><div><div class="lab"><b>K · BONNETJE</b> · DE KNOP KRIJGT EEN KARTELRAND, ALS EEN BONNETJE</div><div class="h K"><div class="ctas"><a class="b">Offerte aanvragen <span class="ar">→</span></a><a class="b g">Plan een call</a></div><p>hover over de knoppen</p></div></div><div><div class="lab"><b>L · WIEBEL</b> · KORTE WIEBEL, ALSOF DE MACHINE TRILT</div><div class="h L"><div class="ctas"><a class="b">Offerte aanvragen <span class="ar">→</span></a><a class="b g">Plan een call</a></div><p>hover over de knoppen</p></div></div></div>
+<script>document.querySelectorAll('.mg').forEach(b=>{b.parentElement.parentElement.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect(),x=e.clientX-(r.left+r.width/2),y=e.clientY-(r.top+r.height/2),d=Math.hypot(x,y);b.style.transform=d<130?`translate(${x*.25}px,${y*.3}px)`:''});b.parentElement.parentElement.addEventListener('mouseleave',()=>b.style.transform='')});document.querySelectorAll('.I .b').forEach(b=>b.addEventListener('click',()=>{for(let i=0;i<7;i++){const e=document.createElement('span');e.className='st';e.textContent=['★','♥','✳','●','✿'][i%5];e.style.color=['#ACCBF9','#fff','#F7F1E8','#ACCBF9','#fff'][i%5];const a=Math.PI*2*i/7;e.style.setProperty('--x',Math.cos(a)*80+'px');e.style.setProperty('--y',Math.sin(a)*50-20+'px');e.style.setProperty('--rt',(i*40)+'deg');b.appendChild(e);setTimeout(()=>e.remove(),900)}}));</script>
 </body></html>
