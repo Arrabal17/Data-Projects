@@ -11,11 +11,11 @@ h3{font:400 44px/1 'Bagel Fat One';margin:0}
 .ph{object-fit:cover;display:block}
 /* A raster */
 .A{padding:44px 50px;display:grid;grid-template-columns:300px 1fr;gap:40px;align-items:center}
-.A p{color:#2A1A20;margin:12px 0 22px;font-size:16px}.A .g{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.A .g img{width:100%;aspect-ratio:1;border-radius:12px}
+.A p{color:#2A1A20;margin:12px 0 22px;font-size:16px}.A .g{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.A .g img{width:100%;aspect-ratio:1;border-radius:12px}.A .g figure{margin:0;position:relative}.A .g figcaption{position:absolute;left:8px;bottom:8px;background:#fff;color:#B10439;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700}
 /* B polaroids */
 .B{padding:46px 0 54px;text-align:center}.B .row{display:flex;justify-content:center;margin:30px 0 26px}
 .B .pol{background:#fff;padding:8px 8px 30px;border-radius:4px;box-shadow:0 12px 26px rgba(43,15,22,.18);margin:0 -10px;position:relative}
-.B .pol img{width:170px;height:170px}.B .pol span{position:absolute;bottom:8px;left:10px;font:11px 'Space Mono';color:#5E4C53}
+.B .pol img{width:170px;height:170px}.B .pol .lb{position:absolute;bottom:7px;left:10px;font:400 14px 'Bagel Fat One';color:#B10439}.B .bs{color:#2A1A20;font-size:17px;margin:10px 0 0}
 /* C telefoon */
 .C{padding:40px 60px;display:grid;grid-template-columns:1fr 300px;gap:40px;align-items:center}
 .C p{color:#2A1A20;font-size:17px;margin:14px 0 24px;max-width:420px}
@@ -30,17 +30,17 @@ h3{font:400 44px/1 'Bagel Fat One';margin:0}
 .tag{font:12px 'Space Mono';color:#2A1A20;opacity:.7}
 </style></head><body>
 <div class="lab"><b>A · RASTER</b> · TEKST LINKS, VIJF FOTO'S RECHTS. RUSTIG EN DUIDELIJK</div>
-<div class="c blue A"><div><h3>Gespot op Instagram.</h3><p>Volg de machine op haar tocht, en zie wat mensen eruit draaien.</p><span class="btn"><i class="ig"></i>@printsy.club</span></div>
-<div class="g"><img class="ph" src="../media/print-mas.jpg"><img class="ph" src="../media/kmska.jpg"><img class="ph" src="../media/handprints.jpg"><img class="ph" src="../media/panels/opening.jpg"><img class="ph" src="../media/schelde.jpg"></div></div>
+<div class="c blue A"><div><h3>Gespot op Instagram.</h3><p>Bruiloften, winkelopenings, festivals, events: zo ziet Printsy eruit.</p><span class="btn"><i class="ig"></i>@printsy.club</span></div>
+<div class="g"><figure><img class="ph" src="../media/print-mas.jpg"><figcaption>Pop-up</figcaption></figure><figure><img class="ph" src="../media/kmska.jpg"><figcaption>Museum</figcaption></figure><figure><img class="ph" src="../media/handprints.jpg"><figcaption>Markt</figcaption></figure><figure><img class="ph" src="../media/panels/opening.jpg"><figcaption>Winkel</figcaption></figure><figure><img class="ph" src="../media/schelde.jpg"><figcaption>Event</figcaption></figure></div></div>
 
 <div class="lab"><b>B · POLAROIDS</b> · ZES FOTO'S ALS PRINTJES OVER ELKAAR, IETS SCHEEF. KNOP ERONDER</div>
-<div class="c blue B"><h3>Gespot op Instagram.</h3><div class="row">
-<div class="pol" style="transform:rotate(-6deg)"><img class="ph" src="../media/kmska.jpg"><span>@printsy.club</span></div>
-<div class="pol" style="transform:rotate(3deg) translateY(10px)"><img class="ph" src="../media/print-mas.jpg"><span>@printsy.club</span></div>
-<div class="pol" style="transform:rotate(-2deg)"><img class="ph" src="../media/handprints.jpg"><span>@printsy.club</span></div>
-<div class="pol" style="transform:rotate(5deg) translateY(6px)"><img class="ph" src="../media/panels/wedding.jpg"><span>@printsy.club</span></div>
-<div class="pol" style="transform:rotate(-4deg)"><img class="ph" src="../media/park.jpg"><span>@printsy.club</span></div>
-<div class="pol" style="transform:rotate(2deg) translateY(8px)"><img class="ph" src="../media/kaartje.jpg"><span>@printsy.club</span></div></div>
+<div class="c blue B"><h3>Gespot op Instagram.</h3><p class="bs">Van bruiloft tot winkelopening: zo ziet Printsy eruit.</p><div class="row">
+<div class="pol" style="transform:rotate(-6deg)"><img class="ph" src="../media/kmska.jpg"><span class="lb">Museum</span></div>
+<div class="pol" style="transform:rotate(3deg) translateY(10px)"><img class="ph" src="../media/print-mas.jpg"><span class="lb">Pop-up</span></div>
+<div class="pol" style="transform:rotate(-2deg)"><img class="ph" src="../media/handprints.jpg"><span class="lb">Markt</span></div>
+<div class="pol" style="transform:rotate(5deg) translateY(6px)"><img class="ph" src="../media/panels/wedding.jpg"><span class="lb">Bruiloft</span></div>
+<div class="pol" style="transform:rotate(-4deg)"><img class="ph" src="../media/park.jpg"><span class="lb">Event</span></div>
+<div class="pol" style="transform:rotate(2deg) translateY(8px)"><img class="ph" src="../media/kaartje.jpg"><span class="lb">Winkel</span></div></div>
 <span class="btn"><i class="ig"></i>Volg @printsy.club</span></div>
 
 <div class="lab"><b>C · TELEFOON</b> · EEN SCHUINE GSM MET HET PRINTSY-PROFIEL. VOELT ALS ECHT INSTAGRAM</div>
