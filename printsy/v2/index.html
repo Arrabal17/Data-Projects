@@ -692,6 +692,25 @@ footer .wm::after{color:var(--red)}
  .hero .tabs button{flex:1 1 0;min-width:0;padding:9px 0;min-height:36px;font-size:12.5px;white-space:nowrap;letter-spacing:-.01em}}
 @media(max-width:370px){.hero .tabs button{font-size:11px;letter-spacing:-.02em}}
 #mkchips{display:none!important}
+/* === PRINTSY-BLAUW  === */
+:root{--blue:#ACCBF9}
+.excuse{background:var(--blue)!important;color:var(--red)!important}
+.excuse *{color:inherit}
+.press{background:#fff}
+.tk.on{background:var(--blue)!important}
+.tk.on .tst{border-color:var(--red)}
+.ost b{background:var(--blue);color:var(--red)}
+.mtl b,.mtl .n{background:var(--blue)!important;color:var(--red)!important}
+.lp figcaption,.lp .tag{background:var(--blue);color:var(--red)}
+.faq summary::marker,.faq summary::after{color:var(--red)}
+.faq details[open]{background:#EEF4FE}
+.mk .wavy,.mk h2+svg path{stroke:var(--blue)}
+footer{background:var(--blue);color:var(--red);border-top:0}
+footer a,footer .wm,footer .logo{color:var(--red)!important}footer{padding-top:60px;padding-bottom:60px}
+.excuse .sw,.excuse .slotw{color:#fff!important}.excuse .sw::after,.excuse .slotw::after{background:var(--red)!important}
+.hero .tabs button[aria-selected=true]{background:var(--blue)!important;color:var(--red)!important;border-color:var(--blue)!important}
+.tk{position:relative}.tk .pop{display:table;position:relative;margin:4px 0 10px;background:var(--blue);color:var(--red);font:12px 'Space Mono';padding:5px 11px;border-radius:999px;white-space:nowrap;box-shadow:0 4px 10px rgba(43,15,22,.12)}
+.tk.on .pop{background:var(--red);color:#fff}
 </style><script>document.documentElement.classList.add('js')</script></head><body>
 
 <header id="hd"><a class="wm" href="#">printsy.</a><button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false"><i></i><i></i></button><nav><a href="#ervaring">De ervaring</a><a href="#stad">Plekken</a><a href="#yours">Eigen editie</a><a href="#formules">Formules</a><a href="#praktisch">Praktisch</a><span class="mono" style="opacity:.8"><b>NL</b> / EN</span><a class="btn" href="#offerte">Offerte aanvragen</a></nav></header>
@@ -769,7 +788,7 @@ footer .wm::after{color:var(--red)}
   <p class="lead" data-short="Kies een formule en vraag een offerte.">Kies een formule en vul je gegevens in. Een eigen editie kan altijd.</p>
   <div class="tix">
     <button type="button" class="tk" data-f="Eén dag" data-p="€350" aria-pressed="false"><span class="tst"></span><span class="th">Eén dag</span><span class="tl"><span>levering</span><span>✓</span></span><span class="tl"><span>150 prints</span><span>✓</span></span><span class="tl"><span>ophalen</span><span>✓</span></span><span class="tt"><span>VANAF</span><span>€350</span></span><span class="tbc"></span></button>
-    <button type="button" class="tk on" data-f="Weekend" data-p="€600" aria-pressed="true"><span class="tst"></span><span class="th">Weekend</span><span class="tl"><span>2-3 dagen</span><span>✓</span></span><span class="tl"><span>300 prints</span><span>✓</span></span><span class="tl"><span>eigen paneel</span><span>✓</span></span><span class="tt"><span>VANAF</span><span>€600</span></span><span class="tbc"></span></button>
+    <button type="button" class="tk on" data-f="Weekend" data-p="€600" aria-pressed="true"><span class="tst"></span><span class="pop">★ meest gekozen</span><span class="th">Weekend</span><span class="tl"><span>2-3 dagen</span><span>✓</span></span><span class="tl"><span>300 prints</span><span>✓</span></span><span class="tl"><span>eigen paneel</span><span>✓</span></span><span class="tt"><span>VANAF</span><span>€600</span></span><span class="tbc"></span></button>
     <button type="button" class="tk" data-f="Vaste plek" data-p="€150/m" aria-pressed="false"><span class="tst"></span><span class="th">Vaste plek</span><span class="tl"><span>blijft staan</span><span>✓</span></span><span class="tl"><span>wij vullen bij</span><span>✓</span></span><span class="tl"><span>per maand</span><span>✓</span></span><span class="tt"><span>VANAF</span><span>€150/m</span></span><span class="tbc"></span></button>
     <form class="tform" id="tform" onsubmit="return false">
       <div class="tfa"><span class="tchip" id="tchip">Weekend · vanaf €600</span><h3>Jouw aanvraag</h3>
