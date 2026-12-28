@@ -806,6 +806,19 @@ video::-webkit-media-controls-start-playback-button,video::-webkit-media-control
  .faqmore{display:block;margin:18px auto 0;background:none;border:1.5px solid var(--red,#B10439);color:var(--red,#B10439);border-radius:999px;padding:10px 20px;font:700 14px 'DM Sans'}}
 /* 6 · footer compacter */
 @media(max-width:760px){footer{padding-top:36px!important;padding-bottom:30px!important}}
+/* Twijfel je nog: compact op mobiel */
+.talk .tkm,.talk .tkmsg,.talk #callbtn .mb{display:none}
+@media(max-width:760px){
+ .talk{display:grid!important;grid-template-columns:1fr 1fr;gap:10px!important;padding:26px 20px!important}
+ .talk .tkh{grid-column:1/-1}.talk .tkh>p:not(.tkm){display:none}.talk .tkm{display:block;margin-top:6px}
+ .talk .tko:not(.msg){display:contents}.talk .tko:not(.msg)>*:not(#callbtn){display:none}
+ .talk #callbtn,.talk .tkmsg{display:flex;justify-content:center;width:100%;padding:13px 10px;font-size:15px;margin:0;white-space:nowrap}
+ .talk #callbtn .dl{display:none}.talk #callbtn .mb{display:inline}
+ .talk .tkmsg{background:transparent;border:1.5px solid rgba(255,255,255,.6);color:#fff;font-family:'DM Sans',sans-serif;font-weight:700;cursor:pointer}
+ .talk .msg{grid-column:1/-1;display:none!important}.talk.mopen .msg{display:block!important}
+ .talk.mopen .tkmsg{background:#fff;color:#2A1A20}
+ .talk .msg .tic,.talk .msg h4{display:none}
+}
 </style><script>document.documentElement.classList.add('js')</script><link rel="stylesheet" href="cms/themes.css">
 </head><body>
 
@@ -906,8 +919,8 @@ video::-webkit-media-controls-start-playback-button,video::-webkit-media-control
   <ol class="tsteps"><li><b>1</b><span class="dl">Kies een formule</span><span class="mb">Kies</span></li><li><b>2</b><span class="dl">Binnen 2 werkdagen een offerte</span><span class="mb">Offerte</span></li><li><b>3</b><span class="dl">De machine staat klaar op jouw datum</span><span class="mb">Klaar!</span></li></ol>
   <p class="fine">Voorbeeldprijzen en -inhoud, nog te bevestigen door Printsy. Excl. btw.</p>
   <div class="talk" id="contact">
-    <div class="tkh"><h3>Twijfel je nog?</h3><p>Plan een korte call of stuur een berichtje. We helpen je graag kiezen.</p></div>
-    <div class="tko"><span class="tic">☎</span><h4>Plan een call</h4><p>15 minuten, vrijblijvend. We denken mee over je event.</p><a class="btn" href="#contact" id="callbtn">Kies een moment →</a></div>
+    <div class="tkh"><h3>Twijfel je nog?</h3><p>Plan een korte call of stuur een berichtje. We helpen je graag kiezen.</p><p class="tkm">We helpen je graag kiezen.</p></div>
+    <div class="tko"><span class="tic">☎</span><h4>Plan een call</h4><p>15 minuten, vrijblijvend. We denken mee over je event.</p><a class="btn" href="#contact" id="callbtn"><span class="dl">Kies een moment →</span><span class="mb">☎ Plan een call</span></a></div><button type="button" class="btn tkmsg">✉ Berichtje</button>
     <form class="tko msg" id="msgf" onsubmit="return false"><div class="mfa"><span class="tic">✉</span><h4>Stuur een berichtje</h4>
       <div class="mrow"><input placeholder="Naam" autocomplete="name"><input type="email" id="mmail" placeholder="E-mail" autocomplete="email"></div>
       <textarea id="mtxt" rows="3" placeholder="Je vraag of idee…"></textarea><button class="btn" type="submit">Verstuur →</button></div>
@@ -1168,4 +1181,5 @@ const kick=()=>{document.querySelectorAll('video.bg,video.sv.on').forEach(v=>{if
 <script>(()=>{const h=document.querySelector('header');const f=()=>h&&h.classList.toggle('scr',scrollY>40);addEventListener('scroll',f,{passive:true});f();
 const fq=document.querySelector('.faq');if(fq){const ds=fq.querySelectorAll('details');if(ds.length>4){fq.classList.add('cut');const b=document.createElement('button');b.type='button';b.className='faqmore';b.textContent='Toon meer vragen';ds[ds.length-1].after(b);b.onclick=()=>{fq.classList.remove('cut');b.remove()}}}
 document.querySelectorAll('input.dmy').forEach(i=>i.addEventListener('input',()=>{let v=i.value.replace(/\D/g,'').slice(0,8);if(v.length>4)v=v.slice(0,2)+'/'+v.slice(2,4)+'/'+v.slice(4);else if(v.length>2)v=v.slice(0,2)+'/'+v.slice(2);i.value=v}));})();</script>
+<script>(()=>{const t=document.querySelector('.talk'),b=t&&t.querySelector('.tkmsg');if(b)b.onclick=()=>{t.classList.toggle('mopen');if(t.classList.contains('mopen'))t.querySelector('.msg input').focus({preventScroll:true})}})();</script>
 </body></html>
