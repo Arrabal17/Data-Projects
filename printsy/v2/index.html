@@ -1059,4 +1059,12 @@ let raf=0;const upd=()=>{raf=0;hd.classList.toggle('in-frame',scrollY<40);const 
 const q=()=>{if(!raf)raf=requestAnimationFrame(upd)};addEventListener('scroll',q,{passive:true});addEventListener('resize',q);
 new MutationObserver(q).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});setTimeout(upd,60);setInterval(q,1500)})();
 </script>
+<style>/* zwevende pil + verbergen bij scrollen */
+header{transition:color .25s,padding .3s,transform .35s cubic-bezier(.2,.8,.2,1),background .3s,top .3s,left .3s,right .3s,border-radius .3s!important}
+header.solid{top:12px!important;left:16px!important;right:16px!important;border-radius:999px;padding:10px 12px 10px 22px!important;backdrop-filter:blur(14px) saturate(1.2)!important;-webkit-backdrop-filter:blur(14px) saturate(1.2)!important}
+header.solid.on-light{background:rgba(247,241,232,.78)!important;box-shadow:0 8px 24px rgba(43,15,22,.10)!important}
+header.solid.on-dark{background:rgba(30,14,20,.62)!important;box-shadow:0 8px 24px rgba(0,0,0,.25)!important}
+header.hide{transform:translateY(-140%)}
+</style>
+<script>(()=>{const hd=document.getElementById('hd');let last=scrollY;addEventListener('scroll',()=>{const y=scrollY,d=y-last;if(Math.abs(d)<6)return;hd.classList.toggle('hide',d>0&&y>300);last=y},{passive:true})})();</script>
 </body></html>
