@@ -782,6 +782,20 @@ footer a,footer .wm,footer .logo{color:var(--red)!important}footer{padding-top:6
 }
 /* iOS: nooit de grote playknop tonen */
 video::-webkit-media-controls-start-playback-button,video::-webkit-media-controls,video::-webkit-media-controls-panel{display:none!important;-webkit-appearance:none;opacity:0}
+.press .pbig,.press .pmeta,.press .pmeta2,.press .ppol{display:none}
+@media(max-width:760px){
+ .press{padding:30px 0 34px!important}
+ .press .pc3{position:relative;display:flex!important;gap:12px;align-items:flex-start}
+ .press .pstack{display:none!important}
+ .press .pt{position:relative;padding-top:20px;flex:1;min-width:0}
+ .press .pbig{display:block;position:absolute;left:-8px;top:-24px;font:400 90px/1 'Bagel Fat One';color:#fff;opacity:.55;pointer-events:none}
+ .press blockquote{position:relative;font-size:19px!important;line-height:1.15!important;margin:0!important}
+ .press p{font:11px 'Space Mono'!important;margin-top:8px!important;opacity:.8!important}
+ .press .dl{display:none}.press .pmeta,.press .pmeta2{display:inline}
+ .press .ppol{display:block;flex:none;width:64px;height:64px;background:#fff;padding:3px;transform:rotate(5deg);box-shadow:0 6px 12px rgba(43,15,22,.2);margin:6px 4px 0 0}
+ .press{overflow:hidden}
+ .press .ppol img{width:100%;height:100%;object-fit:cover;display:block}
+}
 </style><script>document.documentElement.classList.add('js')</script><link rel="stylesheet" href="cms/themes.css">
 </head><body>
 
@@ -813,8 +827,8 @@ video::-webkit-media-controls-start-playback-button,video::-webkit-media-control
 </section>
 
 <section class="press" id="pers"><div class="wrap pc3">
-  <div class="pt"><blockquote>"Mysterieuze verkoopautomaat verplaatst zich door Antwerpen"</blockquote>
-  <p>Gazet van Antwerpen, december 2026 · <a class="src" href="https://www.gva.be/regio/antwerpen/regio-antwerpen/antwerpen/mysterieuze-verkoopautomaat-met-kleine-postkaartjes-van-de-stad-verplaatst-zich-door-antwerpen/166716574.html" target="_blank" rel="noopener">lees het artikel →</a></p></div>
+  <div class="pt"><span class="pbig" aria-hidden="true">“</span><blockquote>"Mysterieuze verkoopautomaat verplaatst zich door Antwerpen"</blockquote>
+  <p><span class="dl">Gazet van Antwerpen, december 2026</span><span class="pmeta">GAZET VAN ANTWERPEN</span> · <a class="src" href="https://www.gva.be/regio/antwerpen/regio-antwerpen/antwerpen/mysterieuze-verkoopautomaat-met-kleine-postkaartjes-van-de-stad-verplaatst-zich-door-antwerpen/166716574.html" target="_blank" rel="noopener"><span class="dl">lees het artikel </span><span class="pmeta2">lees </span>→</a></p></div><span class="ppol" aria-hidden="true"><img src="media/kmska.jpg" alt=""></span>
   <a class="pstack" href="https://www.gva.be/regio/antwerpen/regio-antwerpen/antwerpen/mysterieuze-verkoopautomaat-met-kleine-postkaartjes-van-de-stad-verplaatst-zich-door-antwerpen/166716574.html" target="_blank" rel="noopener" aria-label="Lees het artikel in Gazet van Antwerpen"><span class="pph"><img src="media/kmska.jpg" alt="" loading="lazy"></span><span class="pclip"><b>GAZET VAN ANTWERPEN</b><strong>Mysterieuze verkoopautomaat met kleine postkaartjes</strong><i></i><i></i><i></i></span></a>
 </div></section>
 <div class="stadk"><section id="stad">
