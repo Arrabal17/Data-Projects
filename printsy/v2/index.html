@@ -745,18 +745,20 @@ footer a,footer .wm,footer .logo{color:var(--red)!important}footer{padding-top:6
 .insta h2{font:400 clamp(34px,4vw,48px)/1 'Bagel Fat One';margin:0;color:#B10439}
 .insta .isub{color:#2A1A20;font-size:18px;margin:12px 0 0}
 .insta .prow{display:flex;justify-content:center;margin:52px 0 34px;padding:0 20px}
-.insta .pol{display:block;background:#fff;padding:9px 9px 34px;border-radius:4px;box-shadow:0 12px 26px rgba(43,15,22,.18);margin:0 -10px;position:relative;transform:rotate(var(--r)) translateY(var(--y));transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s;flex:none}
+.insta .pol{display:block;background:#fff;padding:9px 9px 12px;width:198px;text-align:left;text-decoration:none;border-radius:4px;box-shadow:0 12px 26px rgba(43,15,22,.18);margin:0 -2px;position:relative;transform:rotate(var(--r)) translateY(var(--y));transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s;flex:none}
 .insta .pol img{width:180px;height:180px;object-fit:cover;display:block}
-.insta .pol span{position:absolute;bottom:8px;left:11px;font:400 15px 'Bagel Fat One';color:#B10439}
+.insta .pol q{display:block;font:500 13.5px/1.3 'DM Sans';color:#2A1A20;margin:10px 3px 6px;quotes:'“' '”';min-height:2.6em}
+.insta .pol span{display:block;font:11px 'Space Mono';color:#B10439;margin:0 3px}
+.insta .ifine{font:12px 'Space Mono';color:#2A1A20;opacity:.6;margin:0 0 18px}
 @media(hover:hover){.insta .pol{transition:transform .28s cubic-bezier(.22,1,.36,1),box-shadow .28s}
 .insta .pol:hover{transform:rotate(0) translateY(-20px) scale(1.12);z-index:3;box-shadow:0 24px 40px rgba(43,15,22,.28)}
 .insta .pol:hover+.pol,.insta .pol:has(+.pol:hover){transform:rotate(calc(var(--r)*.5)) translateY(calc(var(--y) - 7px)) scale(1.04);z-index:2}}
 .insta .btn{display:inline-flex;align-items:center;gap:9px}
 .igi{width:18px;height:18px;border:2px solid currentColor;border-radius:6px;position:relative;display:inline-block}.igi::after{content:"";position:absolute;inset:3px;border:2px solid currentColor;border-radius:50%}
-@media(max-width:1100px){.insta .pol img{width:140px;height:140px}}
+@media(max-width:1100px){.insta .pol{width:158px}.insta .pol img{width:140px;height:140px}}
 @media(max-width:760px){.insta{padding:56px 0 60px}.insta .isub{font-size:16px;padding:0 24px}.insta .isub .dk{display:none}
  .insta .prow{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px 30px 18px;margin:22px 0 20px;scrollbar-width:none}.insta .prow::-webkit-scrollbar{display:none}
- .insta .pol{scroll-snap-align:center;margin:0 -6px}.insta .pol img{width:150px;height:150px}}
+ .insta .pol{scroll-snap-align:center;margin:0 -6px;width:168px}.insta .pol img{width:150px;height:150px}}
 /* hover op de machine: groter, trillen, printje */
 @media(hover:hover){#mkm{cursor:pointer;transition:scale .35s cubic-bezier(.22,1,.36,1)}#mkm.hv{scale:1.05}#mkm.hv .mbody{animation:mkhv .45s}}
 @keyframes mkhv{0%,100%{translate:0;rotate:0}20%{translate:-3px 0;rotate:-1deg}40%{translate:3px 0;rotate:1deg}60%{translate:-2px 0;rotate:-.6deg}80%{translate:2px 0;rotate:.4deg}}
@@ -764,6 +766,10 @@ footer a,footer .wm,footer .logo{color:var(--red)!important}footer{padding-top:6
 .stadk{background:var(--blue,#ACCBF9);padding:0 16px}
 .stadk>#stad{border-radius:30px;overflow:hidden;background:#2B0F16}
 @media(max-width:760px){.stadk{padding:0 12px}.stadk>#stad{border-radius:24px}}
+/* blauw vlak sluit af met ronde onderhoeken boven het crème */
+.insta{position:relative;z-index:2;border-radius:0 0 44px 44px}
+#yours{position:relative;z-index:1;margin-top:-44px!important;padding-top:164px!important}
+@media(max-width:760px){.insta{border-radius:0 0 30px 30px}#yours{margin-top:-30px!important;padding-top:82px!important}}
 </style><script>document.documentElement.classList.add('js')</script><link rel="stylesheet" href="cms/themes.css">
 </head><body>
 
@@ -826,10 +832,11 @@ footer a,footer .wm,footer .logo{color:var(--red)!important}footer{padding-top:6
   <p class="sr-only">Voor bruiloften, merklanceringen, winkelopeningen, festivals, pop-ups, bedrijfsfeesten en verjaardagen.</p>
 </div></section>
 <section class="insta" id="instagram"><div class="wrap">
-  <h2>Gespot op Instagram.</h2>
-  <p class="isub">Van bruiloft tot winkelopening<span class="dk">: zo ziet Printsy eruit</span>.</p>
-  <div class="prow"><a class="pol" href="https://www.instagram.com/printsy.club/" target="_blank" rel="noopener" style="--r:-6deg;--y:0px"><img src="media/kmska.jpg" alt="Printsy: Museum" loading="lazy"><span>Museum</span></a><a class="pol" href="https://www.instagram.com/printsy.club/" target="_blank" rel="noopener" style="--r:3deg;--y:10px"><img src="media/print-mas.jpg" alt="Printsy: Pop-up" loading="lazy"><span>Pop-up</span></a><a class="pol" href="https://www.instagram.com/printsy.club/" target="_blank" rel="noopener" style="--r:-2deg;--y:0px"><img src="media/handprints.jpg" alt="Printsy: Markt" loading="lazy"><span>Markt</span></a><a class="pol" href="https://www.instagram.com/printsy.club/" target="_blank" rel="noopener" style="--r:5deg;--y:6px"><img src="media/panels/wedding.jpg" alt="Printsy: Bruiloft" loading="lazy"><span>Bruiloft</span></a><a class="pol" href="https://www.instagram.com/printsy.club/" target="_blank" rel="noopener" style="--r:-4deg;--y:0px"><img src="media/park.jpg" alt="Printsy: Event" loading="lazy"><span>Event</span></a><a class="pol" href="https://www.instagram.com/printsy.club/" target="_blank" rel="noopener" style="--r:2deg;--y:8px"><img src="media/kaartje.jpg" alt="Printsy: Winkel" loading="lazy"><span>Winkel</span></a></div>
-  <a class="btn red" href="https://www.instagram.com/printsy.club/" target="_blank" rel="noopener"><i class="igi" aria-hidden="true"></i>Volg @printsy.club</a>
+  <h2>Wat mensen eruit draaien.</h2>
+  <p class="isub">Elke draai een andere print<span class="dk">, en ze delen het meteen</span>.</p>
+  <div class="prow"><a class="pol" href="https://www.instagram.com/printsy.club/" target="_blank" rel="noopener" style="--r:-6deg;--y:0px"><img src="media/print-mas.jpg" alt="Een Printsy-print" loading="lazy"><q>Het MAS, maar dan in het klein 😍</q><span>@lotte.vb</span></a><a class="pol" href="https://www.instagram.com/printsy.club/" target="_blank" rel="noopener" style="--r:3deg;--y:10px"><img src="media/panels/wedding.jpg" alt="Een Printsy-print" loading="lazy"><q>Iedere gast nam er een mee naar huis.</q><span>@emma.en.arne</span></a><a class="pol" href="https://www.instagram.com/printsy.club/" target="_blank" rel="noopener" style="--r:-2deg;--y:0px"><img src="media/handprints.jpg" alt="Een Printsy-print" loading="lazy"><q>Twee keer gedraaid, twee keer prijs.</q><span>@jonas_antw</span></a><a class="pol" href="https://www.instagram.com/printsy.club/" target="_blank" rel="noopener" style="--r:5deg;--y:6px"><img src="media/envelop.jpg" alt="Een Printsy-print" loading="lazy"><q>Je weet nooit wat je krijgt, dat is net het leuke.</q><span>@sara.prints</span></a><a class="pol" href="https://www.instagram.com/printsy.club/" target="_blank" rel="noopener" style="--r:-4deg;--y:0px"><img src="media/panels/opening.jpg" alt="Een Printsy-print" loading="lazy"><q>Onze opening, onze eigen prints.</q><span>@koffiebar.noord</span></a><a class="pol" href="https://www.instagram.com/printsy.club/" target="_blank" rel="noopener" style="--r:2deg;--y:8px"><img src="media/kaartje.jpg" alt="Een Printsy-print" loading="lazy"><q>Hangt nu op mijn koelkast.</q><span>@mila.d</span></a></div>
+  <p class="ifine">Voorbeeldreacties, nog te vervangen door echte posts.</p>
+  <a class="btn red" href="https://www.instagram.com/printsy.club/" target="_blank" rel="noopener"><i class="igi" aria-hidden="true"></i>Meer op @printsy.club</a>
 </div></section>
 <section class="mk" id="yours"><div class="wrap">
   <div class="mkhead"><h2 class="big">Make it yours.</h2><p class="lead" data-short="Van jouw idee tot een machine vol eigen prints.">Van jouw idee tot een machine vol eigen prints, in vier stappen.</p></div>
