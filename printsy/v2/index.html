@@ -1059,9 +1059,5 @@ let raf=0;const upd=()=>{raf=0;hd.classList.toggle('in-frame',scrollY<40);const 
 const q=()=>{if(!raf)raf=requestAnimationFrame(upd)};addEventListener('scroll',q,{passive:true});addEventListener('resize',q);
 new MutationObserver(q).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});setTimeout(upd,60);setInterval(q,1500)})();
 </script>
-<style>/* menu schuift weg bij scrollen */
-header{transition:color .25s,padding .3s,transform .35s cubic-bezier(.2,.8,.2,1)!important}
-header.hide{transform:translateY(-140%)}
-</style>
-<script>(()=>{const hd=document.getElementById('hd');let last=scrollY;addEventListener('scroll',()=>{const y=scrollY,d=y-last;if(Math.abs(d)<6)return;hd.classList.toggle('hide',d>0&&y>300);last=y},{passive:true})})();</script>
+
 </body></html>
