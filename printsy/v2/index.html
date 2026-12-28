@@ -699,7 +699,7 @@ footer .wm::after{color:var(--red)}
 .tk.on{background:var(--blue)!important}
 .tk.on .tst{border-color:var(--red)}
 .ost b{background:var(--blue);color:var(--red)}
-.mtl b,.mtl .n{background:var(--blue)!important;color:var(--red)!important}
+.mtl .n{background:var(--blue)!important;color:var(--red)!important}.mtl b{color:var(--red)!important}
 .lp figcaption,.lp .tag{background:var(--blue);color:var(--red)}
 .faq summary::marker,.faq summary::after{color:var(--red)}
 .faq details[open]{background:#EEF4FE}
@@ -775,6 +775,11 @@ footer a,footer .wm,footer .logo{color:var(--red)!important}footer{padding-top:6
 .hero .ctas .btn:hover .ar{transform:translateX(4px)}
 .hero .ctas .btn.ghost{transition:border-color .3s}.hero .ctas .btn.ghost:hover{border-color:#fff!important}
 #knobdial{display:none!important}
+@media(max-width:760px){
+ .tk .pop{font-size:0!important;padding:4px 9px!important;white-space:nowrap;position:static!important;transform:none!important;margin:0 0 8px!important;display:inline-block!important;max-width:100%;left:auto!important;right:auto!important}
+ .tk .pop::after{content:"★ populair";font-size:10.5px}
+ .tk .tst{display:none!important}
+}
 </style><script>document.documentElement.classList.add('js')</script><link rel="stylesheet" href="cms/themes.css">
 </head><body>
 
