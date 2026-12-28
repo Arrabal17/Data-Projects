@@ -796,6 +796,16 @@ video::-webkit-media-controls-start-playback-button,video::-webkit-media-control
  .press{overflow:hidden}
  .press .ppol img{width:100%;height:100%;object-fit:cover;display:block}
 }
+/* 1 · menubalk krijgt waas zodra je scrolt (mobiel) */
+@media(max-width:760px){header{transition:background .3s,backdrop-filter .3s}
+ html body header.scr{background:rgba(247,241,232,.82)!important;-webkit-backdrop-filter:blur(12px)!important;backdrop-filter:blur(12px)!important}
+ html body header.scr.on-dark{background:rgba(43,15,22,.7)!important}}
+/* 3 · FAQ: eerst 4 vragen */
+.faqmore{display:none}
+@media(max-width:760px){.faq.cut details:nth-of-type(n+5){display:none}
+ .faqmore{display:block;margin:18px auto 0;background:none;border:1.5px solid var(--red,#B10439);color:var(--red,#B10439);border-radius:999px;padding:10px 20px;font:700 14px 'DM Sans'}}
+/* 6 · footer compacter */
+@media(max-width:760px){footer{padding-top:36px!important;padding-bottom:30px!important}}
 </style><script>document.documentElement.classList.add('js')</script><link rel="stylesheet" href="cms/themes.css">
 </head><body>
 
@@ -888,7 +898,7 @@ video::-webkit-media-controls-start-playback-button,video::-webkit-media-control
     <form class="tform" id="tform" onsubmit="return false">
       <div class="tfa"><span class="tchip" id="tchip">Weekend · vanaf €600</span><h3>Jouw aanvraag</h3>
       <div class="opts" id="opts"></div>
-      <label>Startdatum<input type="date"></label><label>Naam en bedrijf<input autocomplete="organization"></label><label>E-mail<input type="email" id="tmail" autocomplete="email" placeholder="jij@bedrijf.be"></label>
+      <label>Startdatum<input type="text" inputmode="numeric" placeholder="dd/mm/jjjj" pattern="\d{2}/\d{2}/\d{4}" maxlength="10" class="dmy"></label><label>Naam en bedrijf<input autocomplete="organization"></label><label>E-mail<input type="email" id="tmail" autocomplete="email" placeholder="jij@bedrijf.be"></label>
       <button class="btn red" type="submit" id="tsend">Verstuur aanvraag →</button></div>
       <div class="tfb"><span class="tok">✓</span><h3>Bedankt!</h3><p>We sturen binnen twee werkdagen een voorstel op maat.</p></div>
     </form>
@@ -1016,7 +1026,7 @@ document.querySelectorAll('.tile .curl').forEach(c=>c.style.cssText='');
  mm.addEventListener('click',e=>{if(e.target.closest('a'))close()});addEventListener('keydown',e=>{if(e.key==='Escape')close()});
  // rode knop pas na de hero
  const mc=document.querySelector('.mcta'),hero=document.querySelector('.hero .ctas');
- const f=()=>{const r=hero.getBoundingClientRect();const off=$('offerte').getBoundingClientRect();mc.classList.toggle('on',r.bottom<0&&!(off.top<innerHeight&&off.bottom>0))};addEventListener('scroll',f,{passive:true});f();
+ const f=()=>{const r=document.querySelector('.hero').getBoundingClientRect();const off=$('offerte').getBoundingClientRect();const pk=($('praktisch')||$('offerte')).getBoundingClientRect();mc.classList.toggle('on',r.bottom<innerHeight*.3&&!(off.top<innerHeight&&off.bottom>0)&&pk.top>innerHeight*.5)};addEventListener('scroll',f,{passive:true});f();
  // veegrijen met bolletjes
  [['.tiles'],['.who3'],['.panels'],['.plans']].forEach(([sel])=>{const el=document.querySelector(sel);if(!el)return;
   const d=document.createElement('div');d.className='dots';d.setAttribute('aria-hidden','true');d.innerHTML=[...el.children].map(()=>'<i></i>').join('');el.after(d);
@@ -1155,4 +1165,7 @@ m.addEventListener('mouseleave',()=>m.classList.remove('hv'))})();</script>
 <script>(()=>{/* iOS spaarstand blokkeert autoplay: probeer opnieuw bij de eerste aanraking of scroll */
 const kick=()=>{document.querySelectorAll('video.bg,video.sv.on').forEach(v=>{if(v.paused){v.muted=true;const p=v.play();p&&p.catch(()=>{})}})};
 ['touchstart','pointerdown','scroll'].forEach(t=>addEventListener(t,kick,{passive:true,once:true}));document.addEventListener('visibilitychange',()=>{if(!document.hidden)kick()});})();</script>
+<script>(()=>{const h=document.querySelector('header');const f=()=>h&&h.classList.toggle('scr',scrollY>40);addEventListener('scroll',f,{passive:true});f();
+const fq=document.querySelector('.faq');if(fq){const ds=fq.querySelectorAll('details');if(ds.length>4){fq.classList.add('cut');const b=document.createElement('button');b.type='button';b.className='faqmore';b.textContent='Toon meer vragen';ds[ds.length-1].after(b);b.onclick=()=>{fq.classList.remove('cut');b.remove()}}}
+document.querySelectorAll('input.dmy').forEach(i=>i.addEventListener('input',()=>{let v=i.value.replace(/\D/g,'').slice(0,8);if(v.length>4)v=v.slice(0,2)+'/'+v.slice(2,4)+'/'+v.slice(4);else if(v.length>2)v=v.slice(0,2)+'/'+v.slice(2);i.value=v}));})();</script>
 </body></html>
