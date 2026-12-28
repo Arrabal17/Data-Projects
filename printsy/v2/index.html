@@ -798,7 +798,7 @@ video::-webkit-media-controls-start-playback-button,video::-webkit-media-control
 }
 /* 1 · menubalk krijgt waas zodra je scrolt (mobiel) */
 @media(max-width:760px){header{transition:background .3s,backdrop-filter .3s}
- header .logo,header .wm{text-shadow:0 0 14px rgba(247,241,232,.9),0 0 4px rgba(247,241,232,.7)}header.on-dark .logo,header.on-dark .wm{text-shadow:0 0 14px rgba(43,15,22,.75),0 0 4px rgba(43,15,22,.6)}header .burger{box-shadow:0 4px 14px rgba(43,15,22,.25)}
+ html body header.scr{background:rgba(var(--hb,247,241,232),.88)!important;-webkit-backdrop-filter:blur(12px)!important;backdrop-filter:blur(12px)!important;-webkit-mask:linear-gradient(#000 70%,transparent);mask:linear-gradient(#000 70%,transparent);padding-bottom:30px!important;transition:background-color .35s}header .burger{box-shadow:0 4px 14px rgba(43,15,22,.25)}
  }
 /* 3 · FAQ: eerst 4 vragen */
 .faqmore{display:none}
@@ -1203,4 +1203,9 @@ document.querySelectorAll('input.dmy').forEach(i=>i.addEventListener('input',()=
 <script>(()=>{const t=document.querySelector('.talk'),b=t&&t.querySelector('.tkmsg');if(b)b.onclick=()=>{t.classList.toggle('mopen');if(t.classList.contains('mopen'))t.querySelector('.msg input').focus({preventScroll:true})}})();</script>
 <script>(()=>{const m=document.getElementById('lmap');if(!m||m.querySelector('.lzoom'))return;const z=document.createElement('div');z.className='lzoom';while(m.firstChild)z.appendChild(m.firstChild);m.appendChild(z)})();</script>
 <script>(()=>{const o=document.getElementById('opts');if(!o)return;const f=()=>o.classList.toggle('end',o.scrollLeft+o.clientWidth>=o.scrollWidth-4);o.addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f()})();</script>
+<script>(()=>{const h=document.querySelector('header');if(!h)return;let r=0;
+const pick=()=>{r=0;if(innerWidth>760)return;const y=h.getBoundingClientRect().bottom-20;h.style.pointerEvents='none';const el=document.elementFromPoint(innerWidth/2,Math.max(1,y));h.style.pointerEvents='';
+if(!el)return;let e=el,c=null;for(;e&&e!==document.documentElement;e=e.parentElement){const m=getComputedStyle(e).backgroundColor.match(/[\d.]+/g);if(m&&(m.length<4||+m[3]>.5)){c=m;break}}if(!c)return;
+h.style.setProperty('--hb',c.slice(0,3).join(','));const L=(.299*c[0]+.587*c[1]+.114*c[2])/255;h.classList.toggle('on-light',L>.55);h.classList.toggle('on-dark',L<=.55)};
+addEventListener('scroll',()=>{if(!r)r=requestAnimationFrame(pick)},{passive:true});addEventListener('resize',pick);setTimeout(pick,300)})();</script>
 </body></html>
