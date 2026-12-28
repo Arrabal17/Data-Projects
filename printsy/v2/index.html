@@ -780,6 +780,8 @@ footer a,footer .wm,footer .logo{color:var(--red)!important}footer{padding-top:6
  .tk .pop::after{content:"★ populair";font-size:10.5px}
  .tk .tst{display:none!important}
 }
+/* iOS: nooit de grote playknop tonen */
+video::-webkit-media-controls-start-playback-button,video::-webkit-media-controls,video::-webkit-media-controls-panel{display:none!important;-webkit-appearance:none;opacity:0}
 </style><script>document.documentElement.classList.add('js')</script><link rel="stylesheet" href="cms/themes.css">
 </head><body>
 
@@ -1136,4 +1138,7 @@ setTimeout(()=>setInterval(()=>{if(document.hidden)return;k=(k+1)%W.length;const
 <script>(()=>{const m=document.getElementById('mkm');if(!m||!matchMedia('(hover:hover)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
 let busy=0;m.addEventListener('mouseenter',()=>{m.classList.add('hv');if(busy)return;busy=1;m.classList.remove('out');void m.offsetWidth;m.classList.add('out');setTimeout(()=>busy=0,900)});
 m.addEventListener('mouseleave',()=>m.classList.remove('hv'))})();</script>
+<script>(()=>{/* iOS spaarstand blokkeert autoplay: probeer opnieuw bij de eerste aanraking of scroll */
+const kick=()=>{document.querySelectorAll('video.bg,video.sv.on').forEach(v=>{if(v.paused){v.muted=true;const p=v.play();p&&p.catch(()=>{})}})};
+['touchstart','pointerdown','scroll'].forEach(t=>addEventListener(t,kick,{passive:true,once:true}));document.addEventListener('visibilitychange',()=>{if(!document.hidden)kick()});})();</script>
 </body></html>
