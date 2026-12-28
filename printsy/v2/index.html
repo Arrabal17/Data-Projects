@@ -798,7 +798,7 @@ video::-webkit-media-controls-start-playback-button,video::-webkit-media-control
 }
 /* 1 · menubalk krijgt waas zodra je scrolt (mobiel) */
 @media(max-width:760px){header{transition:background .3s,backdrop-filter .3s}
- html body header.scr{background:rgba(247,241,232,.9)!important;-webkit-backdrop-filter:blur(12px)!important;backdrop-filter:blur(12px)!important}header .burger{box-shadow:0 4px 14px rgba(43,15,22,.25)}
+ header .burger{box-shadow:0 4px 14px rgba(43,15,22,.25)}
  }
 /* 3 · FAQ: eerst 4 vragen */
 .faqmore{display:none}
@@ -838,7 +838,7 @@ video::-webkit-media-controls-start-playback-button,video::-webkit-media-control
  #opts .opt{flex:none;border:0!important;background:none!important;box-shadow:none!important;padding:8px 11px!important;font-size:13.5px!important;border-radius:999px!important;color:#5E4C53;white-space:nowrap}
  #opts .opt small{display:none!important}#opts .opt[aria-pressed=true]{background:#B10439!important;color:#fff!important}}
 .frow2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.frow2 label{min-width:0}.frow2 input{width:100%}
-@media(max-width:760px){html body header.scr .wm,html body header.scr .logo{color:#B10439!important}html body header.scr .burger{background:#B10439!important}html body header.scr .burger *{color:#fff!important}}
+html body header.scr{background:var(--blue,#ACCBF9)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}html body header.scr .wm,html body header.scr .logo,html body header.scr nav a:not(.btn){color:#B10439!important}html body header.scr .burger,html body header.scr a.btn{background:#B10439!important;color:#fff!important}html body header.scr .burger *{color:#fff!important}
 </style><script>document.documentElement.classList.add('js')</script><link rel="stylesheet" href="cms/themes.css">
 </head><body>
 
