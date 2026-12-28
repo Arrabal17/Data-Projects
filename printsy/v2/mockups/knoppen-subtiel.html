@@ -1,0 +1,38 @@
+<!doctype html><html lang="nl"><head><meta charset="utf-8"><title>Knop-animaties, subtiel</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Mono&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'DM Sans';background:#e9e1d6;padding:24px}
+.lab{font:12px 'Space Mono';opacity:.75;margin:22px 0 8px}.lab b{font-weight:700}
+.row{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.h{position:relative;height:170px;border-radius:18px;background:url(hero-bg.jpg) center/cover;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;overflow:hidden}
+.h::before{content:"";position:absolute;inset:0;background:rgba(20,10,14,.55)}.h>*{position:relative}
+.h p{margin:0;color:#fff;font:12px 'Space Mono';opacity:.7}
+.ctas{display:flex;gap:10px}
+.b{position:relative;display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:13px 22px;font-weight:700;font-size:15px;color:#fff;background:#E0164F;cursor:pointer;text-decoration:none;overflow:hidden}
+.g{background:none;border:1.5px solid rgba(255,255,255,.75)}
+.ar{display:inline-block}
+.b,.b *,.b::before{transition-timing-function:cubic-bezier(.22,1,.36,1)}
+/* 1 pijltje */
+.s1 .ar{transition:transform .35s}.s1 .b:hover .ar{transform:translateX(4px)}.s1 .g{transition:border-color .3s}.s1 .g:hover{border-color:#fff}
+/* 2 zacht optillen */
+.s2 .b{transition:transform .35s,box-shadow .35s}.s2 .b:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(224,22,79,.35)}.s2 .g:hover{box-shadow:0 8px 20px rgba(0,0,0,.25)}
+/* 3 donkerder rood, ghost licht */
+.s3 .b{transition:background .3s}.s3 .b:not(.g):hover{background:#C40F44}.s3 .g:hover{background:rgba(255,255,255,.1)}.s3 .ar{transition:transform .35s}.s3 .b:hover .ar{transform:translateX(3px)}
+/* 4 vulling van onder */
+.s4 .g::before{content:"";position:absolute;inset:0;background:#fff;transform:translateY(101%);transition:transform .45s;z-index:-1}.s4 .g{isolation:isolate;transition:color .45s}.s4 .g:hover{color:#2A1A20}.s4 .g:hover::before{transform:none}
+.s4 .ar{transition:transform .35s}.s4 .b:hover .ar{transform:translateX(4px)}
+/* 5 trage tekstrol */
+.s5 .roll{display:inline-grid;overflow:hidden;height:1.25em;line-height:1.25em}.s5 .roll span{grid-area:1/1;transition:transform .55s}
+.s5 .roll span+span{transform:translateY(105%)}.s5 .b:hover .roll span:first-child{transform:translateY(-105%)}.s5 .b:hover .roll span+span{transform:none}
+/* 6 pijl wisselt */
+.s6 .ar2{display:inline-grid;overflow:hidden;width:1em}.s6 .ar2 i{grid-area:1/1;font-style:normal;transition:transform .45s}.s6 .ar2 i+i{transform:translateX(-120%)}.s6 .b:hover .ar2 i:first-child{transform:translateX(120%)}.s6 .b:hover .ar2 i+i{transform:none}
+.s6 .g{transition:border-color .3s,background .3s}.s6 .g:hover{border-color:#fff;background:rgba(255,255,255,.08)}
+</style></head><body>
+<div class="row">
+<div><div class="lab"><b>1 · PIJLTJE</b> · ALLEEN DE PIJL SCHUIFT 4PX, RAND WORDT WIT</div><div class="h s1"><div class="ctas"><a class="b">Offerte aanvragen <span class="ar">→</span></a><a class="b g">Plan een call</a></div><p>hover</p></div></div>
+<div><div class="lab"><b>2 · OPTILLEN</b> · KNOP KOMT 2PX OMHOOG MET ZACHTE SCHADUW</div><div class="h s2"><div class="ctas"><a class="b">Offerte aanvragen <span class="ar">→</span></a><a class="b g">Plan een call</a></div><p>hover</p></div></div>
+<div><div class="lab"><b>3 · KLEURTOON</b> · ROOD IETS DIEPER, PIJL SCHUIFT 3PX</div><div class="h s3"><div class="ctas"><a class="b">Offerte aanvragen <span class="ar">→</span></a><a class="b g">Plan een call</a></div><p>hover</p></div></div>
+<div><div class="lab"><b>4 · VULLING</b> · TWEEDE KNOP VULT ZICH TRAAG WIT VAN ONDER</div><div class="h s4"><div class="ctas"><a class="b">Offerte aanvragen <span class="ar">→</span></a><a class="b g">Plan een call</a></div><p>hover</p></div></div>
+<div><div class="lab"><b>5 · TRAGE TEKSTROL</b> · TEKST SCHUIFT RUSTIG OMHOOG EN TERUG</div><div class="h s5"><div class="ctas"><a class="b"><span class="roll"><span>Offerte aanvragen →</span><span>Offerte aanvragen →</span></span></a><a class="b g"><span class="roll"><span>Plan een call</span><span>Plan een call</span></span></a></div><p>hover</p></div></div>
+<div><div class="lab"><b>6 · PIJL WISSELT</b> · PIJL SCHUIFT ERUIT, NIEUWE SCHUIFT ERIN</div><div class="h s6"><div class="ctas"><a class="b">Offerte aanvragen <span class="ar2"><i>→</i><i>→</i></span></a><a class="b g">Plan een call</a></div><p>hover</p></div></div>
+</div></body></html>
