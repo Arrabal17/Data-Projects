@@ -204,9 +204,9 @@ section{padding:120px 24px}
 @media (prefers-reduced-motion:reduce){.hero h1 .ch,.hero h1 .ch.hot{transform:none}}
 
 .tabs button{transition:transform .5s cubic-bezier(.5,1.6,.4,1),background .25s,color .25s}
-.tabs button[aria-selected=true]{transform:rotate(-4deg)}
+.tabs button[aria-selected=true]{transform:none}
 .tabs button.turn{animation:turn .5s cubic-bezier(.5,1.6,.4,1)}
-@keyframes turn{0%{transform:rotate(0)}50%{transform:rotate(-14deg) scale(1.06)}100%{transform:rotate(-4deg)}}
+@keyframes turn{0%{transform:scale(1)}45%{transform:scale(1.07)}100%{transform:scale(1)}}
 .pop{display:inline-flex;align-items:center;gap:6px;padding-left:8px}
 .pop .star{width:13px;height:13px;animation:spin 6s linear infinite}
 .plan:hover .pop .star{animation-duration:1.4s}
@@ -644,6 +644,44 @@ footer .wm::after{color:var(--red)}
 .js .orb .ost.o3,.js .orb .orbl path:nth-child(3),.js .orb .o3 b{transition-delay:1s}
 .js .orb .ost.o4,.js .orb .orbl path:nth-child(4),.js .orb .o4 b{transition-delay:1.45s}
 @media (prefers-reduced-motion:reduce){.js .orb.pre .ost,.js .orb.pre .orbl path{opacity:1;transform:none}.js .orb.pre .ost b{transform:none}}
+
+/* make it yours op mobiel: probeer-kaart + korte tijdlijn */
+.mtl{display:none}
+@media(max-width:1000px){
+ .orb{display:flex;flex-direction:column;align-items:stretch;background:#fff;border-radius:22px;padding:18px 14px 14px;margin-top:22px;gap:0}
+ .orb::before{content:'Probeer het';display:block;text-align:center;font:700 15px 'DM Sans';color:var(--ink)}
+ .orb::after{content:'Kies een idee en kijk wat de machine doet';order:0;display:block;text-align:center;font-size:13px;color:#8a7880;margin:2px 0 14px}
+ .orb .o1,.orb .o3,.orb .o4{display:none}
+ .orb .mkmach.real{order:1;width:170px;margin:0 auto 62px}
+ .orb .o2{order:2;display:block}.orb .o2>b,.orb .o2>h3,.orb .o2>p{display:none}
+ .orb .mkchips{flex-wrap:nowrap;overflow-x:auto;margin:0;padding:2px;scrollbar-width:none}.orb .mkchips::-webkit-scrollbar{display:none}
+ .orb .mkchips button{flex:none}
+ .mkmach.real .mkprint{width:58px;margin-left:-29px}
+ .mtl{display:grid;grid-template-columns:repeat(4,1fr);margin-top:26px;position:relative}
+ .mtl::before{content:'';position:absolute;left:12.5%;right:12.5%;top:14px;border-top:2px dashed #D9B3BE}
+ .mtl div{text-align:center;position:relative;font-size:12px;line-height:1.3;color:#5E4C53;padding:0 2px}
+ .mtl span{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;font:700 11px 'Space Mono';position:relative}
+ .mtl b{display:block;color:var(--ink);font-size:13px;margin:8px 0 2px}
+ .mkcta{text-align:center}.mkcta .btn{display:block}
+ .js .orb.pre .ost{opacity:1;transform:none}
+ .js .mtl div{transition:opacity .5s,transform .5s cubic-bezier(.22,1,.36,1)}
+ .js .mtl.pre div{opacity:0;transform:translateY(10px)}
+ .js .mtl div:nth-child(2){transition-delay:.25s}.js .mtl div:nth-child(3){transition-delay:.5s}.js .mtl div:nth-child(4){transition-delay:.75s}}
+
+/* foto uitvergroten */
+.lgal .lp{cursor:zoom-in}
+.lbx{position:fixed;inset:0;z-index:100;background:rgba(20,6,10,.92);display:grid;place-items:center;padding:60px 90px;animation:lbin .25s ease}
+.lbx[hidden]{display:none}@keyframes lbin{from{opacity:0}}
+.lbx figure{margin:0;max-width:min(1000px,100%);display:flex;flex-direction:column;align-items:center}
+.lbx img{max-width:100%;max-height:calc(100vh - 170px);border-radius:12px;box-shadow:0 30px 60px rgba(0,0,0,.5);animation:lbimg .3s cubic-bezier(.22,1,.36,1)}
+.lbx img.sw{animation:none}@keyframes lbimg{from{transform:scale(.96);opacity:0}}
+.lbx figcaption{color:#fff;text-align:center;margin-top:14px;display:flex;flex-direction:column;gap:2px}
+.lbx figcaption b{font:400 22px 'Bagel Fat One'}.lbx figcaption small{opacity:.7}.lbx figcaption span{font:12px 'Space Mono';opacity:.5;margin-top:4px}
+.lba,.lbc{position:absolute;border:0;background:rgba(255,255,255,.12);color:#fff;border-radius:50%;cursor:pointer;display:grid;place-items:center;transition:background .2s}
+.lba:hover,.lbc:hover{background:#E0164F}
+.lba{top:50%;width:54px;height:54px;margin-top:-27px;font-size:34px;line-height:1}.lbp{left:22px}.lbn{right:22px}
+.lbc{top:18px;right:18px;width:44px;height:44px;font-size:28px}
+@media(max-width:760px){.lbx{padding:60px 12px 90px}.lba{top:auto;bottom:22px;margin:0;width:48px;height:48px}.lbp{left:calc(50% - 60px)}.lbn{right:calc(50% - 60px)}.lbx img{max-height:calc(100vh - 240px)}}
 </style><script>document.documentElement.classList.add('js')</script></head><body>
 
 <header id="hd"><a class="wm" href="#">printsy.</a><button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false"><i></i><i></i></button><nav><a href="#ervaring">De ervaring</a><a href="#stad">Plekken</a><a href="#yours">Eigen editie</a><a href="#formules">Formules</a><a href="#praktisch">Praktisch</a><span class="mono" style="opacity:.8"><b>NL</b> / EN</span><a class="btn" href="#offerte">Offerte aanvragen</a></nav></header>
@@ -713,6 +751,7 @@ footer .wm::after{color:var(--red)}
     <div class="ost o4"><b>04</b><h3>Bezoekers draaien</h3><p>Ze nemen een print in jouw stijl mee naar huis.</p></div>
     <div class="mkmach real" id="mkm" aria-hidden="true"><img class="mbody" src="media/machine-cutout.png" alt=""><div class="pan"><img id="mkp" src="media/panels/wedding.jpg" alt=""></div><span class="kn k1"></span><span class="kn k2"></span><img class="mkprint" id="mkpr" src="media/print-mas.jpg" alt=""></div>
   </div>
+  <div class="mtl pre" aria-hidden="true"><div><span>01</span><b>Aanvraag</b>offerte of call</div><div><span>02</span><b>Jouw idee</b>op paneel en prints</div><div><span>03</span><b>Wij plaatsen</b>levering en opstelling</div><div><span>04</span><b>Draaien</b>print om te houden</div></div>
   <p class="mkcta"><a class="btn red" href="#offerte">Vraag een eigen editie aan →</a></p>
 </div></section>
 <section class="tix-sec" id="offerte"><div class="wrap" id="formules">
@@ -769,6 +808,7 @@ footer .wm::after{color:var(--red)}
 
 <a class="btn red mcta" href="#offerte">Offerte aanvragen →</a>
 <div class="mmenu" id="mmenu" hidden><a href="#ervaring">De ervaring</a><a href="#stad">Plekken</a><a href="#yours">Eigen editie</a><a href="#formules">Formules</a><a href="#praktisch">Praktisch</a><a href="#contact">Contact</a><a class="btn red" href="#offerte">Offerte aanvragen →</a><p class="mlang">NL / EN</p></div>
+<div class="lbx" id="lbx" hidden role="dialog" aria-modal="true" aria-label="Foto"><button class="lbc" id="lbc" type="button" aria-label="Sluiten">×</button><button class="lba lbp" id="lbp" type="button" aria-label="Vorige foto">‹</button><figure><img id="lbi" alt=""><figcaption><b id="lbn"></b><small id="lbs"></small><span id="lbk"></span></figcaption></figure><button class="lba lbn" id="lbnx" type="button" aria-label="Volgende foto">›</button></div>
 <div class="knobdial" id="knobdial" aria-hidden="true"><i></i></div>
 
 <footer><span class="wm">printsy.</span><span style="opacity:.7">One turn. One surprise. Something to keep.</span><a href="https://www.instagram.com/printsy.club/">@printsy.club</a></footer>
@@ -937,6 +977,7 @@ requestAnimationFrame(()=>{const w=document.querySelector('.h1wrap');if(!w)retur
  const t=new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){tks.forEach((x,i)=>setTimeout(()=>x.classList.add('pr'),i*140));o.disconnect()}},{threshold:.3});t.observe(document.querySelector('.tix'))})();
 
 // make it yours: paneel wisselt, print valt eruit
+(()=>{const t=document.querySelector('.mtl');new IntersectionObserver((es,ob)=>{if(es[0].isIntersecting){t.classList.remove('pre');ob.disconnect()}},{threshold:.3}).observe(t)})();
 (()=>{const o=document.querySelector('.orb');new IntersectionObserver((es,ob)=>{if(es[0].isIntersecting){o.classList.remove('pre');ob.disconnect()}},{threshold:.3}).observe(o)})();
 (()=>{const m=$('mkm'),img=$('mkp'),pr=$('mkpr');
  const fire=()=>{m.classList.remove('out');void m.offsetWidth;setTimeout(()=>m.classList.add('out'),350)};
@@ -944,5 +985,17 @@ requestAnimationFrame(()=>{const w=document.querySelector('.h1wrap');if(!w)retur
   $('mkchips').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
   const src='media/panels/'+b.dataset.p+'.jpg';m.classList.toggle('go');img.src=src;img.classList.remove('in');void img.offsetWidth;img.classList.add('in');fire()});
  new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){fire();o.disconnect()}},{threshold:.4}).observe(m)})();
+
+// foto's uitvergroten met vorige/volgende
+(()=>{const g=$('lgal'),L=$('lbx'),I=$('lbi');let list=[],k=0,last=null;
+ const show=(n,sw)=>{k=(n+list.length)%list.length;const f=list[k],im=f.querySelector('img');I.classList.toggle('sw',!sw);I.src=im.src;I.alt=im.alt;void I.offsetWidth;I.classList.remove('sw');
+  $('lbn').textContent=f.querySelector('b').textContent;$('lbs').textContent=f.querySelector('small').textContent;$('lbk').textContent=(k+1)+' / '+list.length};
+ const open=f=>{list=[...g.querySelectorAll('.lp')].filter(x=>x.offsetParent);last=document.activeElement;L.hidden=false;document.body.style.overflow='hidden';show(list.indexOf(f),true);$('lbc').focus()};
+ const close=()=>{L.hidden=true;document.body.style.overflow='';last&&last.focus&&last.focus()};
+ g.addEventListener('click',e=>{const f=e.target.closest('.lp');if(f)open(f)});
+ $('lbp').onclick=()=>show(k-1,true);$('lbnx').onclick=()=>show(k+1,true);$('lbc').onclick=close;
+ L.addEventListener('click',e=>{if(e.target===L)close()});
+ addEventListener('keydown',e=>{if(L.hidden)return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(k-1,true);if(e.key==='ArrowRight')show(k+1,true)});
+ let x0=null;L.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});L.addEventListener('touchend',e=>{if(x0==null)return;const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>40)show(k+(d<0?1:-1),true);x0=null})})();
 }</script>
 </body></html>
