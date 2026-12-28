@@ -38,6 +38,34 @@ h1 .l{display:block}
 .F .w{opacity:0;transform:translateY(20px);color:#E0164F}
 .F.go .w{animation:Fin .7s cubic-bezier(.22,1,.36,1) forwards,Fdry .8s forwards;animation-delay:calc(var(--i)*110ms),calc(var(--i)*110ms + 700ms)}
 @keyframes Fin{to{opacity:1;transform:none}}@keyframes Fdry{to{color:#fff}}
+
+/* G · woorden rollen als een gokautomaat tot ze stoppen */
+.G .w{display:inline-block;height:1em;overflow:hidden;vertical-align:top;line-height:1;padding-bottom:.12em;height:1.1em}
+.G .w{position:relative}.G .w .fw{visibility:hidden;display:block;line-height:1;height:1.1em}
+.G .reel{position:absolute;left:0;top:0;width:100%;display:flex;flex-direction:column;align-items:center;transform:translateY(0)}
+.G .reel span{display:block;height:1.1em;line-height:1}
+.G.go .reel{animation:Groll 1.4s cubic-bezier(.2,.8,.25,1.08) forwards;animation-delay:calc(var(--i)*140ms)}
+@keyframes Groll{to{transform:translateY(calc(-1.1em * 4))}}
+/* I · de titel rolt van boven af uit, als papier */
+.I h1{transform-origin:50% 0;transform:perspective(700px) rotateX(-85deg);opacity:0}
+.I.go h1{animation:Iroll 1.1s cubic-bezier(.3,1.25,.5,1) forwards}
+@keyframes Iroll{30%{opacity:1}to{transform:none;opacity:1}}
+/* J · rood blok schuift over elke regel en trekt zich terug */
+.J .l{position:relative;width:max-content;margin:0 auto}
+.J .l .t{opacity:0}
+.J .l::after{content:'';position:absolute;inset:4% -2% 8%;background:#E0164F;transform:scaleX(0);transform-origin:0 50%}
+.J.go .l::after{animation:Jblk 1s cubic-bezier(.77,0,.18,1) forwards;animation-delay:var(--d)}
+.J.go .l .t{animation:Jt .01s forwards;animation-delay:calc(var(--d) + 500ms)}
+@keyframes Jblk{0%{transform:scaleX(0);transform-origin:0 50%}50%{transform:scaleX(1);transform-origin:0 50%}50.1%{transform-origin:100% 50%}100%{transform:scaleX(0);transform-origin:100% 50%}}
+@keyframes Jt{to{opacity:1}}
+/* K · letters draaien zoals de knop */
+.K .c{transform:rotate(-180deg) scale(.4);opacity:0}
+.K.go .c{animation:Kspin .7s cubic-bezier(.3,1.4,.5,1) forwards;animation-delay:calc(var(--i)*30ms)}
+@keyframes Kspin{to{transform:none;opacity:1}}
+/* M · titel springt eruit als een print die uit de gleuf valt */
+.M h1{transform:translateY(-60px) rotate(-6deg) scale(.9);opacity:0}
+.M.go h1{animation:Mdrop .9s cubic-bezier(.3,1.5,.45,1) forwards}
+@keyframes Mdrop{40%{opacity:1}to{transform:rotate(0);opacity:1}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}.w,.c{transform:none!important;opacity:1!important}}
 </style></head><body>
 <div class="d A"><span class="lab">A · WOORDEN SCHUIVEN OMHOOG, PER REGEL</span><button class="rp">↻ opnieuw</button><h1 data-split="w"></h1></div>
@@ -46,10 +74,16 @@ h1 .l{display:block}
 <div class="d D"><span class="lab">D · VAN WAZIG EN BREED NAAR SCHERP</span><button class="rp">↻ opnieuw</button><h1 data-split="none"></h1></div>
 <div class="d E"><span class="lab">E · WOORDEN KANTELEN OMHOOG ALS KAARTJES</span><button class="rp">↻ opnieuw</button><h1 data-split="w"></h1></div>
 <div class="d F"><span class="lab">F · WOORDEN KOMEN ROOD BINNEN EN "DROGEN" WIT</span><button class="rp">↻ opnieuw</button><h1 data-split="w"></h1></div>
+<div class="d G"><span class="lab">G · WOORDEN ROLLEN ALS EEN GOKAUTOMAAT EN STOPPEN</span><button class="rp">↻ opnieuw</button><h1 data-split="reel"></h1></div>
+<div class="d I"><span class="lab">I · DE TITEL ROLT VAN BOVEN UIT, ALS PAPIER</span><button class="rp">↻ opnieuw</button><h1 data-split="none"></h1></div>
+<div class="d J"><span class="lab">J · ROOD BLOK SCHUIFT OVER ELKE REGEL EN ONTHULT DE TEKST</span><button class="rp">↻ opnieuw</button><h1 data-split="line"></h1></div>
+<div class="d K"><span class="lab">K · LETTERS DRAAIEN OP HUN PLEK, ZOALS DE KNOP</span><button class="rp">↻ opnieuw</button><h1 data-split="c"></h1></div>
+<div class="d M"><span class="lab">M · DE TITEL VALT ERUIT ALS EEN PRINT</span><button class="rp">↻ opnieuw</button><h1 data-split="none"></h1></div>
 <script>
 const L=['Small prints.','Big surprises.'];
 document.querySelectorAll('h1').forEach(h=>{const m=h.dataset.split;let i=0;
  h.innerHTML=L.map((l,k)=>{if(m==='none')return `<span class="l">${l}</span>`;if(m==='line')return `<span class="l" style="--d:${k*700}ms"><span class="t">${l}</span></span>`;
+  if(m==='reel'){const R={Small:['Tiny','Mini','Cute','Small'],'prints.':['cards.','stickers.','tattoos.','prints.'],Big:['Huge','Fun','Real','Big'],'surprises.':['smiles.','memories.','moments.','surprises.']};return `<span class="l">`+l.split(' ').map(w=>`<span class="w" style="--i:${i++}"><span class="fw">${w}</span><span class="reel"><span>${w}</span>`+R[w].map(x=>`<span>${x}</span>`).join('')+`</span></span>`).join(' ')+`</span>`}
   if(m==='w')return `<span class="l">`+l.split(' ').map(w=>`<span class="w" style="--i:${i++}">${w}</span>`).join(' ')+`</span>`;
   return `<span class="l">`+l.split(' ').map(w=>`<span style="white-space:nowrap">`+[...w].map(c=>`<span class="c" style="--i:${i++}">${c}</span>`).join('')+`</span>`).join(' ')+`</span>`}).join('')});
 const play=d=>{d.classList.remove('go');void d.offsetWidth;d.classList.add('go')};
