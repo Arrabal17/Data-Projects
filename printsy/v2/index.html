@@ -1053,7 +1053,7 @@ function under(){const y=hd.offsetHeight+2,xs=[innerWidth*.2,innerWidth*.5,inner
   if(e.tagName==='VIDEO'||e.tagName==='IMG'){L+=.3;n++;break}
   const c=rgb(getComputedStyle(e).backgroundColor);if(c&&(c.length<4||c[3]>.5)){L+=lum(c);n++;break}}}
  return n?L/n:1}
-let raf=0;const upd=()=>{raf=0;const light=under()>.55;hd.classList.toggle('on-light',light);hd.classList.toggle('on-dark',!light)};
+let raf=0;const upd=()=>{raf=0;hd.classList.toggle('in-frame',scrollY<40);const light=under()>.55;hd.classList.toggle('on-light',light);hd.classList.toggle('on-dark',!light)};
 const q=()=>{if(!raf)raf=requestAnimationFrame(upd)};addEventListener('scroll',q,{passive:true});addEventListener('resize',q);
 new MutationObserver(q).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});setTimeout(upd,60);setInterval(q,1500)})();
 </script>
