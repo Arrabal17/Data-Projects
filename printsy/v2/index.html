@@ -798,8 +798,8 @@ video::-webkit-media-controls-start-playback-button,video::-webkit-media-control
 }
 /* 1 · menubalk krijgt waas zodra je scrolt (mobiel) */
 @media(max-width:760px){header{transition:background .3s,backdrop-filter .3s}
- html body header.scr{background:rgba(247,241,232,.82)!important;-webkit-backdrop-filter:blur(12px)!important;backdrop-filter:blur(12px)!important}
- html body header.scr.on-dark{background:rgba(43,15,22,.7)!important}}
+ header .logo,header .wm{text-shadow:0 0 14px rgba(247,241,232,.9),0 0 4px rgba(247,241,232,.7)}header.on-dark .logo,header.on-dark .wm{text-shadow:0 0 14px rgba(43,15,22,.75),0 0 4px rgba(43,15,22,.6)}header .burger{box-shadow:0 4px 14px rgba(43,15,22,.25)}
+ }
 /* 3 · FAQ: eerst 4 vragen */
 .faqmore{display:none}
 @media(max-width:760px){.faq.cut details:nth-of-type(n+5){display:none}
