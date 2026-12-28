@@ -718,7 +718,8 @@ footer a,footer .wm,footer .logo{color:var(--red)!important}footer{padding-top:6
 .hero h1 em.hot{color:#E0164F}
 .hero h1{white-space:nowrap}
 @media(max-width:760px){.hero{--f:12px;padding-left:26px;padding-right:26px}.hero h1{font-size:min(46px,9.6vw)!important}}
-</style><script>document.documentElement.classList.add('js')</script></head><body>
+</style><script>document.documentElement.classList.add('js')</script><link rel="stylesheet" href="cms/themes.css">
+</head><body>
 
 <header id="hd"><a class="wm" href="#">printsy.</a><button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false"><i></i><i></i></button><nav><a href="#ervaring">De ervaring</a><a href="#stad">Plekken</a><a href="#yours">Eigen editie</a><a href="#formules">Formules</a><a href="#praktisch">Praktisch</a><span class="mono" style="opacity:.8"><b>NL</b> / EN</span><a class="btn" href="#offerte">Offerte aanvragen</a></nav></header>
 
@@ -731,6 +732,8 @@ footer a,footer .wm,footer .logo{color:var(--red)!important}footer{padding-top:6
   <p class="tq">Waar wil je de machine zetten?</p>
   <div class="tabs" role="tablist" aria-label="Type event" id="tabs"></div>
   <div class="tpanel" id="tpanel" role="tabpanel" aria-live="polite"><p class="tline" id="tline"></p><a class="tlink" id="tlink" href="#stad"></a></div>
+
+  <div class="tmach" aria-hidden="true"><img src="media/machine-cutout.png" alt=""></div>
 
   <div class="stage" id="ervaring"><div class="win" id="win">
     <div class="bar"><span class="wm">printsy.</span><span style="opacity:.75">De ervaring voor je bezoekers</span></div>
@@ -849,6 +852,8 @@ footer a,footer .wm,footer .logo{color:var(--red)!important}footer{padding-top:6
 
 <footer><span class="wm">printsy.</span><span style="opacity:.7">One turn. One surprise. Something to keep.</span><a href="https://www.instagram.com/printsy.club/">@printsy.club</a></footer>
 
+<script src="cms/config.js"></script>
+<script src="cms/cms.js"></script>
 <script>{
 // ── korte teksten op mobiel ──
 (()=>{const mq=matchMedia('(max-width:760px)'),els=[...document.querySelectorAll('[data-short]')];els.forEach(e=>e.dataset.long=e.textContent);
@@ -1036,5 +1041,20 @@ requestAnimationFrame(()=>{const w=document.querySelector('.h1wrap');if(!w)retur
 }
 (()=>{const bs=[...document.querySelectorAll('#mkchips button')];if(!bs.length||matchMedia('(prefers-reduced-motion:reduce)').matches)return;let i=0,t=null;const m=document.getElementById('mkm');
 new IntersectionObserver(e=>{if(e[0].isIntersecting){if(!t){bs[i++%bs.length].click();t=setInterval(()=>bs[i++%bs.length].click(),3200)}}else{clearInterval(t);t=null}},{threshold:.4}).observe(m)})();
+</script>
+<script>/* hdtone: kleur van de menubalk volgt de achtergrond eronder */
+(()=>{const hd=document.getElementById('hd');if(!hd)return;
+const rgb=c=>{const m=c.match(/[\d.]+/g);return m?m.map(Number):null};
+const lum=([r,g,b])=>(.2126*r+.7152*g+.0722*b)/255;
+function under(){const y=hd.offsetHeight+2,xs=[innerWidth*.2,innerWidth*.5,innerWidth*.8];let L=0,n=0;
+ for(const x of xs){const els=document.elementsFromPoint(x,y);for(const e of els){if(hd.contains(e)||e.closest('#cms-bar,#cms-panel'))continue;
+  const hero=e.closest('.hero');if(hero){const th=document.documentElement.dataset.theme;
+   if(!th||th==='kader'){const r=hero.getBoundingClientRect();const f=parseFloat(getComputedStyle(hero).getPropertyValue('--f'))||0;L+=(y-r.top<f)?lum(rgb(getComputedStyle(hero).backgroundColor)):0.15;n++;break}}
+  if(e.tagName==='VIDEO'||e.tagName==='IMG'){L+=.3;n++;break}
+  const c=rgb(getComputedStyle(e).backgroundColor);if(c&&(c.length<4||c[3]>.5)){L+=lum(c);n++;break}}}
+ return n?L/n:1}
+let raf=0;const upd=()=>{raf=0;const light=under()>.55;hd.classList.toggle('on-light',light);hd.classList.toggle('on-dark',!light)};
+const q=()=>{if(!raf)raf=requestAnimationFrame(upd)};addEventListener('scroll',q,{passive:true});addEventListener('resize',q);
+new MutationObserver(q).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});setTimeout(upd,60);setInterval(q,1500)})();
 </script>
 </body></html>
