@@ -770,6 +770,10 @@ footer a,footer .wm,footer .logo{color:var(--red)!important}footer{padding-top:6
 .insta{position:relative;z-index:2;border-radius:0 0 44px 44px}
 #yours{position:relative;z-index:1;margin-top:-44px!important;padding-top:164px!important}
 @media(max-width:760px){.insta{border-radius:0 0 30px 30px}#yours{margin-top:-30px!important;padding-top:82px!important}}
+/* hero-knoppen: pijltje schuift, rand wordt wit */
+.hero .ctas .ar{display:inline-block;transition:transform .35s cubic-bezier(.22,1,.36,1)}
+.hero .ctas .btn:hover .ar{transform:translateX(4px)}
+.hero .ctas .btn.ghost{transition:border-color .3s}.hero .ctas .btn.ghost:hover{border-color:#fff!important}
 </style><script>document.documentElement.classList.add('js')</script><link rel="stylesheet" href="cms/themes.css">
 </head><body>
 
@@ -780,7 +784,7 @@ footer a,footer .wm,footer .logo{color:var(--red)!important}footer{padding-top:6
   <p class="mono eyebrow" data-short="Mini print vending machine">Mini print vending machine voor events, winkels en merken</p>
   <div class="h1wrap"><div class="h1clip"><h1>Small prints.<br><em class="hot">Big surprises.</em></h1></div><span class="hslot" aria-hidden="true"></span></div>
   <p class="sub">Een vending machine vol mini prints. <span class="nw">Voor je <u class="swu"><span class="slot2" id="slot2"><span>event.</span></span></u></span></p>
-  <div class="ctas"><a class="btn" href="#offerte"><span class="lg">Offerte aanvragen</span><span class="sh">Offerte</span> →</a><a class="btn ghost" href="#contact"><span class="lg">Plan een call</span><span class="sh">Bel ons</span></a></div>
+  <div class="ctas"><a class="btn" href="#offerte"><span class="lg">Offerte aanvragen</span><span class="sh">Offerte</span> <span class="ar">→</span></a><a class="btn ghost" href="#contact"><span class="lg">Plan een call</span><span class="sh">Bel ons</span></a></div>
   <p class="tq">Waar wil je de machine zetten?</p>
   <div class="tabs" role="tablist" aria-label="Type event" id="tabs"></div>
   <div class="tpanel" id="tpanel" role="tabpanel" aria-live="polite"><p class="tline" id="tline"></p><a class="tlink" id="tlink" href="#stad"></a></div>
