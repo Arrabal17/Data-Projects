@@ -731,6 +731,14 @@ footer a,footer .wm,footer .logo{color:var(--red)!important}footer{padding-top:6
 .hero .sub{margin-top:26px!important;font-size:20px;max-width:none!important;opacity:.92}
 .hero .ctas{margin-top:32px!important}
 @media(max-width:760px){.hero .sub{font-size:16.5px;margin-top:18px!important;max-width:320px!important;margin-left:auto;margin-right:auto}.hero .ctas{margin-top:24px!important}}
+/* tussentitel: wisselend woord */
+.hero .sub{font-size:22px!important}
+.hero .sub .nw{white-space:nowrap}
+.swu{text-decoration:none;border-bottom:2px solid #E0164F;padding-bottom:1px}
+.slot2{display:inline-grid;vertical-align:bottom;overflow:hidden;height:1.5em;text-align:left}
+.slot2 span{grid-area:1/1;font-weight:700;color:#fff;transition:transform .55s cubic-bezier(.22,1,.36,1),opacity .4s}
+.slot2 span.out{transform:translateY(-100%);opacity:0}.slot2 span.in{transform:translateY(100%);opacity:0}
+@media(max-width:760px){.hero .sub{font-size:18px!important}.hero .sub .nw{display:block}}
 </style><script>document.documentElement.classList.add('js')</script><link rel="stylesheet" href="cms/themes.css">
 </head><body>
 
@@ -740,7 +748,7 @@ footer a,footer .wm,footer .logo{color:var(--red)!important}footer{padding-top:6
   <video class="bg" id="bgv" src="media/hero-bg.mp4?v=4" poster="media/hero-bg.jpg?v=4" autoplay muted loop playsinline preload="auto" disablepictureinpicture aria-hidden="true"></video>
   <p class="mono eyebrow" data-short="Mini print vending machine">Mini print vending machine voor events, winkels en merken</p>
   <div class="h1wrap"><div class="h1clip"><h1>Small prints.<br><em class="hot">Big surprises.</em></h1></div><span class="hslot" aria-hidden="true"></span></div>
-  <p class="sub" data-short="Een vending machine vol mini prints. Voor je event, winkel of merk.">Een vending machine vol mini prints. Voor je event, winkel of merk.</p>
+  <p class="sub">Een vending machine vol mini prints. <span class="nw">Voor je <u class="swu"><span class="slot2" id="slot2"><span>event.</span></span></u></span></p>
   <div class="ctas"><a class="btn" href="#offerte"><span class="lg">Offerte aanvragen</span><span class="sh">Offerte</span> →</a><a class="btn ghost" href="#contact"><span class="lg">Plan een call</span><span class="sh">Bel ons</span></a></div>
   <p class="tq">Waar wil je de machine zetten?</p>
   <div class="tabs" role="tablist" aria-label="Type event" id="tabs"></div>
@@ -1074,4 +1082,7 @@ const q=()=>{if(!raf)raf=requestAnimationFrame(upd)};addEventListener('scroll',q
 new MutationObserver(q).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});setTimeout(upd,60);setInterval(q,1500)})();
 </script>
 
+<script>(()=>{const s=document.getElementById('slot2');if(!s||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+const W=['event.','winkel.','merk.','festival.','bruiloft.'];let k=0;
+setTimeout(()=>setInterval(()=>{if(document.hidden)return;k=(k+1)%W.length;const o=s.lastElementChild;const n=document.createElement('span');n.className='in';n.textContent=W[k];s.appendChild(n);n.offsetWidth;o.className='out';n.className='';setTimeout(()=>o.remove(),600)},1900),1500)})();</script>
 </body></html>
