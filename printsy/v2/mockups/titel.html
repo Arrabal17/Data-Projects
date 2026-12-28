@@ -1,0 +1,57 @@
+<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hero-titel: animaties</title>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=DM+Sans:wght@400;700&family=Space+Mono&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#1d0a0f;font-family:'DM Sans';color:#fff}
+.d{position:relative;height:330px;display:grid;place-items:center;border-bottom:1px solid rgba(255,255,255,.08);overflow:hidden;background:radial-gradient(ellipse at 50% 60%,#4a2a2f,#1d0a0f 70%)}
+.lab{position:absolute;left:24px;top:18px;font:12px 'Space Mono';letter-spacing:.08em;opacity:.65}
+.rp{position:absolute;right:24px;top:14px;border:1px solid rgba(255,255,255,.3);background:none;color:#fff;border-radius:999px;padding:6px 14px;font:12px 'Space Mono';cursor:pointer}
+h1{font:400 clamp(44px,7vw,92px)/.98 'Bagel Fat One';margin:0;text-align:center;letter-spacing:-.01em}
+h1 .l{display:block}
+.w,.c{display:inline-block}
+/* A · woorden schuiven per regel omhoog uit een masker */
+.A .l{overflow:hidden;padding-bottom:.12em}
+.A .w{transform:translateY(110%)}
+.A.go .w{animation:Aup .9s cubic-bezier(.22,1,.36,1) forwards;animation-delay:calc(var(--i)*90ms)}
+@keyframes Aup{to{transform:none}}
+/* B · letters vallen als stempels */
+.B .c{opacity:0;transform:translateY(-40px) scale(1.4) rotate(-8deg)}
+.B.go .c{animation:Bst .55s cubic-bezier(.3,1.5,.5,1) forwards;animation-delay:calc(var(--i)*35ms)}
+@keyframes Bst{60%{opacity:1}to{opacity:1;transform:none}}
+/* C · printkop schuift over de regel en "print" de tekst */
+.C .l{position:relative;width:max-content;margin:0 auto}
+.C .l .t{clip-path:inset(0 100% 0 0)}
+.C .l::after{content:'';position:absolute;top:-6%;bottom:-6%;left:0;width:10px;border-radius:5px;background:#E0164F;box-shadow:0 0 24px #E0164F;opacity:0}
+.C.go .l .t{animation:Cclip .9s cubic-bezier(.65,0,.35,1) forwards;animation-delay:var(--d)}
+.C.go .l::after{animation:Chead .9s cubic-bezier(.65,0,.35,1) forwards;animation-delay:var(--d)}
+@keyframes Cclip{to{clip-path:inset(0 0 0 0)}}
+@keyframes Chead{0%{left:0;opacity:1}90%{opacity:1}100%{left:calc(100% - 10px);opacity:0}}
+/* D · van wazig en breed naar scherp */
+.D h1{filter:blur(18px);opacity:0;letter-spacing:.25em}
+.D.go h1{animation:Dfoc 1.3s cubic-bezier(.22,1,.36,1) forwards}
+@keyframes Dfoc{to{filter:blur(0);opacity:1;letter-spacing:-.01em}}
+/* E · woorden kantelen omhoog als kaartjes */
+.E h1{perspective:600px}
+.E .w{transform:rotateX(-90deg);transform-origin:50% 100%;opacity:0}
+.E.go .w{animation:Eflip .8s cubic-bezier(.3,1.4,.5,1) forwards;animation-delay:calc(var(--i)*120ms)}
+@keyframes Eflip{to{transform:none;opacity:1}}
+/* F · rood eerst, dan wit (print die droogt) */
+.F .w{opacity:0;transform:translateY(20px);color:#E0164F}
+.F.go .w{animation:Fin .7s cubic-bezier(.22,1,.36,1) forwards,Fdry .8s forwards;animation-delay:calc(var(--i)*110ms),calc(var(--i)*110ms + 700ms)}
+@keyframes Fin{to{opacity:1;transform:none}}@keyframes Fdry{to{color:#fff}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.w,.c{transform:none!important;opacity:1!important}}
+</style></head><body>
+<div class="d A"><span class="lab">A · WOORDEN SCHUIVEN OMHOOG, PER REGEL</span><button class="rp">↻ opnieuw</button><h1 data-split="w"></h1></div>
+<div class="d B"><span class="lab">B · LETTERS VALLEN ALS STEMPELS</span><button class="rp">↻ opnieuw</button><h1 data-split="c"></h1></div>
+<div class="d C"><span class="lab">C · EEN RODE PRINTKOP "PRINT" ELKE REGEL</span><button class="rp">↻ opnieuw</button><h1 data-split="line"></h1></div>
+<div class="d D"><span class="lab">D · VAN WAZIG EN BREED NAAR SCHERP</span><button class="rp">↻ opnieuw</button><h1 data-split="none"></h1></div>
+<div class="d E"><span class="lab">E · WOORDEN KANTELEN OMHOOG ALS KAARTJES</span><button class="rp">↻ opnieuw</button><h1 data-split="w"></h1></div>
+<div class="d F"><span class="lab">F · WOORDEN KOMEN ROOD BINNEN EN "DROGEN" WIT</span><button class="rp">↻ opnieuw</button><h1 data-split="w"></h1></div>
+<script>
+const L=['Small prints.','Big surprises.'];
+document.querySelectorAll('h1').forEach(h=>{const m=h.dataset.split;let i=0;
+ h.innerHTML=L.map((l,k)=>{if(m==='none')return `<span class="l">${l}</span>`;if(m==='line')return `<span class="l" style="--d:${k*700}ms"><span class="t">${l}</span></span>`;
+  if(m==='w')return `<span class="l">`+l.split(' ').map(w=>`<span class="w" style="--i:${i++}">${w}</span>`).join(' ')+`</span>`;
+  return `<span class="l">`+l.split(' ').map(w=>`<span style="white-space:nowrap">`+[...w].map(c=>`<span class="c" style="--i:${i++}">${c}</span>`).join('')+`</span>`).join(' ')+`</span>`}).join('')});
+const play=d=>{d.classList.remove('go');void d.offsetWidth;d.classList.add('go')};
+document.querySelectorAll('.d').forEach(d=>{d.querySelector('.rp').onclick=()=>play(d);setTimeout(()=>play(d),300)});
+</script></body></html>
