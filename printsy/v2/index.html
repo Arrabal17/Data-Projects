@@ -578,7 +578,7 @@ footer .wm::after{color:var(--red)}
  transition:transform .45s cubic-bezier(.3,1.4,.5,1),box-shadow .3s;mask:radial-gradient(circle 8px at 50% 100%,transparent 98%,#000) bottom/20px 16px repeat-x,linear-gradient(#000,#000) top/100% calc(100% - 8px) no-repeat;-webkit-mask:radial-gradient(circle 8px at 50% 100%,transparent 98%,#000) bottom/20px 16px repeat-x,linear-gradient(#000,#000) top/100% calc(100% - 8px) no-repeat}
 .tk:hover{transform:translateY(-5px) rotate(-1deg)}.tk:focus-visible{outline:2px solid var(--red)}
 .tk.on{transform:translateY(-10px) rotate(-2deg);box-shadow:0 16px 30px rgba(43,15,22,.16)}
-.tk.pr{animation:tkpr .5s cubic-bezier(.3,1.4,.5,1)}@keyframes tkpr{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+.tk.pre{clip-path:inset(0 0 100% 0)}.tk.pr{animation:tkpr .55s cubic-bezier(.22,1,.36,1) both}@keyframes tkpr{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(-40px)}}
 .th{display:block;font:400 22px 'Bagel Fat One';color:var(--red);margin-bottom:12px}
 .tl{display:flex;justify-content:space-between;border-bottom:1px dashed #d9cfc8;padding:6px 0}
 .tt{display:flex;justify-content:space-between;margin-top:12px;font-weight:700;font-size:15px}
@@ -1139,7 +1139,7 @@ requestAnimationFrame(()=>{const w=document.querySelector('.h1wrap');if(!w)retur
  $('tform').addEventListener('submit',()=>{if(!$('tmail').value.includes('@')){$('tmail').focus();return}$('tform').classList.add('done')});
  $('msgf').addEventListener('submit',()=>{if(!$('mmail').value.includes('@')){$('mmail').focus();return}if(!$('mtxt').value.trim()){$('mtxt').focus();return}$('msgf').classList.add('done')});
  $('callbtn').addEventListener('click',e=>e.preventDefault());
- const t=new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){tks.forEach((x,i)=>setTimeout(()=>x.classList.add('pr'),i*140));o.disconnect()}},{threshold:.3});t.observe(document.querySelector('.tix'))})();
+ if(!matchMedia('(prefers-reduced-motion:reduce)').matches)tks.forEach(x=>x.classList.add('pre'));const t=new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){tks.forEach((x,i)=>setTimeout(()=>{x.classList.remove('pre');x.classList.add('pr')},i*140));o.disconnect()}},{threshold:.15});t.observe(document.querySelector('.tix'))})();
 
 // make it yours: paneel wisselt, print valt eruit
 (()=>{const t=document.querySelector('.mtl');new IntersectionObserver((es,ob)=>{if(es[0].isIntersecting){t.classList.remove('pre');ob.disconnect()}},{threshold:.3}).observe(t)})();
