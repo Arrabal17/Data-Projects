@@ -1,0 +1,38 @@
+<!doctype html><html lang="nl"><head><meta charset="utf-8"><title>Persblok mobiel</title>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=DM+Sans:wght@400;500;700&family=Space+Mono&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'DM Sans';background:#e9e1d6;padding:24px;display:flex;gap:26px;flex-wrap:wrap}
+.col{width:390px}.lab{font:12px 'Space Mono';opacity:.75;margin:0 0 8px;min-height:30px}.lab b{font-weight:700}
+.ph{width:390px;border-radius:28px;overflow:hidden;background:#ACCBF9;box-shadow:0 10px 30px rgba(0,0,0,.15)}
+.pr{padding:34px 24px 38px;color:#B10439}
+q{font:400 23px/1.15 'Bagel Fat One';quotes:'"' '"';display:block}
+.src{color:#2A1A20;opacity:.8;font-size:14px;margin-top:10px}.src a{color:#B10439;white-space:nowrap;text-decoration:underline}
+.clip{position:relative;width:150px;height:105px;flex:none}
+.clip .p{position:absolute;left:0;top:10px;width:70px;height:88px;background:#fff url(../media/kmska.jpg) center/cover;border:4px solid #fff;transform:rotate(-6deg);box-shadow:0 8px 16px rgba(43,15,22,.2)}
+.clip .n{position:absolute;left:38px;top:0;width:112px;height:100px;background:#fff;padding:8px;transform:rotate(4deg);box-shadow:0 8px 16px rgba(43,15,22,.2);color:#111}
+.clip .n i{display:block;font:600 7px 'DM Sans';letter-spacing:.12em;font-style:normal;border-bottom:1px solid #111;padding-bottom:3px;margin-bottom:4px}.clip .n b{font:700 10.5px/1.15 Georgia}
+.dk{background:#2B0F16;color:#fff;margin:0 10px 10px;border-radius:24px;padding:34px 24px;font:400 34px/1 'Bagel Fat One'}.dk em{color:#E0164F;font-style:normal}
+/* A naast elkaar */
+.A .pr{display:flex;flex-direction:column;gap:20px}.A .top{display:flex;gap:14px;align-items:center}.A .tag{font:11px 'Space Mono';color:#2A1A20;opacity:.75;line-height:1.5}
+/* B citaat eerst, knipsel klein rechtsboven */
+.B .pr{position:relative;padding-top:40px}.B .clip{position:absolute;right:14px;top:-22px;transform:scale(.8);transform-origin:top right}.B q{margin-top:52px}
+.B .btn{display:inline-flex;margin-top:16px;background:#B10439;color:#fff;border-radius:999px;padding:10px 16px;font-weight:700;font-size:14px}
+/* C krantenstrook */
+.C .pr{padding:30px 0 36px}.C .strip{background:#fff;margin:0 -6px;transform:rotate(-1.5deg);padding:18px 30px;box-shadow:0 10px 24px rgba(43,15,22,.18)}
+.C .strip i{display:block;font:600 10px 'DM Sans';letter-spacing:.14em;font-style:normal;color:#111;border-bottom:1.5px solid #111;padding-bottom:5px;margin-bottom:10px}
+.C q{font:700 21px/1.2 Georgia;color:#111}.C .src{padding:0 24px;margin-top:14px}
+</style></head><body>
+<div class="col"><div class="lab"><b>A · KNIPSEL KLEIN, NAAST DE BRON</b><br>CITAAT ERONDER, LINK NOOIT MEER GEBROKEN</div>
+<div class="ph A"><div class="pr"><div class="top"><div class="clip"><div class="p"></div><div class="n"><i>GAZET VAN ANTWERPEN</i><b>Mysterieuze verkoop&shy;automaat met kleine postkaartjes</b></div></div><div class="tag">IN DE PERS<br>Gazet van Antwerpen<br>december 2026</div></div>
+<q>Mysterieuze verkoopautomaat verplaatst zich door Antwerpen</q><div class="src"><a>Lees het artikel →</a></div></div>
+<div class="dk">Gemaakt om <em>gevonden</em> te worden.</div></div></div>
+
+<div class="col"><div class="lab"><b>B · CITAAT EERST, KNIPSEL IN DE HOEK</b><br>LINK ALS KLEINE KNOP</div>
+<div class="ph B"><div class="pr"><div class="clip"><div class="p"></div><div class="n"><i>GAZET VAN ANTWERPEN</i><b>Mysterieuze verkoop&shy;automaat met kleine postkaartjes</b></div></div>
+<q>Mysterieuze verkoopautomaat verplaatst zich door Antwerpen</q><div class="src">Gazet van Antwerpen, december 2026</div><span class="btn">Lees het artikel →</span></div>
+<div class="dk">Gemaakt om <em>gevonden</em> te worden.</div></div></div>
+
+<div class="col"><div class="lab"><b>C · KRANTENSTROOK</b><br>GEEN AFBEELDING, HET CITAAT ZELF IS HET KNIPSEL</div>
+<div class="ph C"><div class="pr"><div class="strip"><i>GAZET VAN ANTWERPEN · DEC 2026</i><q>Mysterieuze verkoopautomaat verplaatst zich door Antwerpen</q></div><div class="src"><a>Lees het artikel →</a></div></div>
+<div class="dk">Gemaakt om <em>gevonden</em> te worden.</div></div></div>
+</body></html>
