@@ -646,8 +646,8 @@ footer .wm::after{color:var(--red)}
 .mtl{display:none}
 @media(max-width:1000px){
  .orb{display:flex;flex-direction:column;align-items:stretch;background:#fff;border-radius:22px;padding:18px 14px 14px;margin-top:22px;gap:0}
- .orb::before{content:'Probeer het';display:block;text-align:center;font:700 15px 'DM Sans';color:var(--ink)}
- .orb::after{content:'Kies een idee en kijk wat de machine doet';order:0;display:block;text-align:center;font-size:13px;color:#8a7880;margin:2px 0 14px}
+ .orb::before{content:'Jouw eigen editie';display:block;text-align:center;font:700 15px 'DM Sans';color:var(--ink)}
+ .orb::after{content:'Met je logo, namen, thema of feest';order:0;display:block;text-align:center;font-size:13px;color:#8a7880;margin:2px 0 14px}
  .orb .o1,.orb .o3,.orb .o4{display:none}
  .orb .mkmach.real{order:1;width:170px;margin:0 auto 62px}
  .orb .o2{order:2;display:block}.orb .o2>b,.orb .o2>h3,.orb .o2>p{display:none}
@@ -691,6 +691,7 @@ footer .wm::after{color:var(--red)}
  .hero .tabs{display:flex;flex-wrap:nowrap;width:100%;max-width:100%;overflow:visible;justify-content:space-between;gap:0;padding:4px;background:rgba(255,255,255,.13);border-radius:999px;-webkit-mask:none;mask:none}
  .hero .tabs button{flex:1 1 0;min-width:0;padding:9px 0;min-height:36px;font-size:12.5px;white-space:nowrap;letter-spacing:-.01em}}
 @media(max-width:370px){.hero .tabs button{font-size:11px;letter-spacing:-.02em}}
+#mkchips{display:none!important}
 </style><script>document.documentElement.classList.add('js')</script></head><body>
 
 <header id="hd"><a class="wm" href="#">printsy.</a><button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false"><i></i><i></i></button><nav><a href="#ervaring">De ervaring</a><a href="#stad">Plekken</a><a href="#yours">Eigen editie</a><a href="#formules">Formules</a><a href="#praktisch">Praktisch</a><span class="mono" style="opacity:.8"><b>NL</b> / EN</span><a class="btn" href="#offerte">Offerte aanvragen</a></nav></header>
@@ -754,7 +755,7 @@ footer .wm::after{color:var(--red)}
   <div class="orb pre">
     <svg class="orbl" viewBox="0 0 1100 600" preserveAspectRatio="none" aria-hidden="true"><path d="M300 90 C 370 90, 390 140, 425 170"/><path d="M800 90 C 730 90, 710 140, 675 170"/><path d="M300 380 C 370 380, 390 360, 425 340"/><path d="M800 380 C 730 380, 710 360, 675 340"/></svg>
     <div class="ost o1"><b>01</b><h3>Aanvraag of call</h3><p>Vraag een offerte aan of plan een korte call.</p></div>
-    <div class="ost o2"><b>02</b><h3>Maak het van jou</h3><p>Kies een idee en kijk wat de machine doet:</p>
+    <div class="ost o2"><b>02</b><h3>Maak het van jou</h3><p>Met je logo, jullie namen en datum, een eigen thema of je feest. Wij maken er een editie van.</p>
       <div class="mkchips" id="mkchips"><button type="button" data-p="brand">Jouw logo</button><button type="button" data-p="wedding" class="on">Namen + datum</button><button type="button" data-p="opening">Een thema</button><button type="button" data-p="birthday">Een feest</button></div></div>
     <div class="ost o3"><b>03</b><h3>Wij plaatsen</h3><p>We leveren de machine en zetten alles klaar.</p></div>
     <div class="ost o4"><b>04</b><h3>Bezoekers draaien</h3><p>Ze nemen een print in jouw stijl mee naar huis.</p></div>
@@ -1006,5 +1007,8 @@ requestAnimationFrame(()=>{const w=document.querySelector('.h1wrap');if(!w)retur
  L.addEventListener('click',e=>{if(e.target===L)close()});
  addEventListener('keydown',e=>{if(L.hidden)return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(k-1,true);if(e.key==='ArrowRight')show(k+1,true)});
  let x0=null;L.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});L.addEventListener('touchend',e=>{if(x0==null)return;const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>40)show(k+(d<0?1:-1),true);x0=null})})();
-}</script>
+}
+(()=>{const bs=[...document.querySelectorAll('#mkchips button')];if(!bs.length||matchMedia('(prefers-reduced-motion:reduce)').matches)return;let i=0,t=null;const m=document.getElementById('mkm');
+new IntersectionObserver(e=>{if(e[0].isIntersecting){if(!t){bs[i++%bs.length].click();t=setInterval(()=>bs[i++%bs.length].click(),3200)}}else{clearInterval(t);t=null}},{threshold:.4}).observe(m)})();
+</script>
 </body></html>
