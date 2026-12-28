@@ -744,11 +744,13 @@ footer a,footer .wm,footer .logo{color:var(--red)!important}footer{padding-top:6
 .insta{background:var(--blue,#ACCBF9);color:#B10439;text-align:center;padding:72px 0 80px}
 .insta h2{font:400 clamp(34px,4vw,48px)/1 'Bagel Fat One';margin:0;color:#B10439}
 .insta .isub{color:#2A1A20;font-size:18px;margin:12px 0 0}
-.insta .prow{display:flex;justify-content:center;margin:36px 0 32px;padding:0 20px}
+.insta .prow{display:flex;justify-content:center;margin:52px 0 34px;padding:0 20px}
 .insta .pol{display:block;background:#fff;padding:9px 9px 34px;border-radius:4px;box-shadow:0 12px 26px rgba(43,15,22,.18);margin:0 -10px;position:relative;transform:rotate(var(--r)) translateY(var(--y));transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s;flex:none}
 .insta .pol img{width:180px;height:180px;object-fit:cover;display:block}
 .insta .pol span{position:absolute;bottom:8px;left:11px;font:400 15px 'Bagel Fat One';color:#B10439}
-@media(hover:hover){.insta .pol:hover{transform:rotate(0) translateY(-10px) scale(1.04);z-index:3;box-shadow:0 20px 36px rgba(43,15,22,.25)}}
+@media(hover:hover){.insta .pol{transition:transform .28s cubic-bezier(.22,1,.36,1),box-shadow .28s}
+.insta .pol:hover{transform:rotate(0) translateY(-20px) scale(1.12);z-index:3;box-shadow:0 24px 40px rgba(43,15,22,.28)}
+.insta .pol:hover+.pol,.insta .pol:has(+.pol:hover){transform:rotate(calc(var(--r)*.5)) translateY(calc(var(--y) - 7px)) scale(1.04);z-index:2}}
 .insta .btn{display:inline-flex;align-items:center;gap:9px}
 .igi{width:18px;height:18px;border:2px solid currentColor;border-radius:6px;position:relative;display:inline-block}.igi::after{content:"";position:absolute;inset:3px;border:2px solid currentColor;border-radius:50%}
 @media(max-width:1100px){.insta .pol img{width:140px;height:140px}}
