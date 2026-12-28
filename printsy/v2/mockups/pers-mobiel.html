@@ -30,6 +30,14 @@ q{font:400 23px/1.15 'Bagel Fat One';quotes:'"' '"';display:block}
 .E .src{margin-top:16px;text-align:center}
 /* F aanhalingsteken */
 .F .pr{position:relative;padding:50px 24px 36px}.F .big{position:absolute;left:14px;top:-8px;font:400 120px/1 'Bagel Fat One';color:#fff;opacity:.55}.F q{position:relative;quotes:none}.F .row{display:flex;align-items:center;gap:10px;margin-top:16px}.F .lg{background:#fff;border-radius:999px;padding:6px 12px;font:700 10px 'DM Sans';letter-spacing:.12em;color:#111}
+
+/* F-varianten met knipsel */
+.Fx .pr{position:relative;padding:50px 24px 36px}.Fx .big{position:absolute;left:14px;top:-8px;font:400 120px/1 'Bagel Fat One';color:#fff;opacity:.55;z-index:0}.Fx q{position:relative;quotes:none}
+.Fx .row{display:flex;align-items:center;gap:10px;margin-top:16px}.Fx .lg{background:#fff;border-radius:999px;padding:6px 12px;font:700 10px 'DM Sans';letter-spacing:.12em;color:#111}.Fx .row a{color:#B10439;font-size:14px;text-decoration:underline}
+.F1 .clip{position:absolute;right:16px;top:20px;transform:scale(.75);transform-origin:top right}.F1 q{margin-top:70px}
+.F2 .paper{margin-top:20px;background:#fff;border-radius:6px;padding:12px;display:flex;gap:10px;box-shadow:0 10px 22px rgba(43,15,22,.16);transform:rotate(-1.5deg)}
+.F2 .paper .im{width:64px;height:64px;flex:none;background:url(../media/kmska.jpg) center/cover;border-radius:3px}.F2 .paper i{display:block;font:600 8px 'DM Sans';letter-spacing:.14em;font-style:normal;color:#111;border-bottom:1px solid #111;padding-bottom:3px;margin-bottom:5px}.F2 .paper b{font:700 12.5px/1.2 Georgia;color:#111}.F2 .paper a{display:block;font-size:12px;color:#B10439;margin-top:4px;text-decoration:underline}
+.F3 .pr{padding-top:24px}.F3 .clip{margin:0 auto 6px;transform:rotate(-2deg)}.F3 .big{position:relative;display:block;height:46px;left:-8px;top:0;margin-top:4px}
 </style></head><body>
 <div class="col"><div class="lab"><b>A · KNIPSEL KLEIN, NAAST DE BRON</b><br>CITAAT ERONDER, LINK NOOIT MEER GEBROKEN</div>
 <div class="ph A"><div class="pr"><div class="top"><div class="clip"><div class="p"></div><div class="n"><i>GAZET VAN ANTWERPEN</i><b>Mysterieuze verkoop&shy;automaat met kleine postkaartjes</b></div></div><div class="tag">IN DE PERS<br>Gazet van Antwerpen<br>december 2026</div></div>
@@ -51,4 +59,11 @@ q{font:400 23px/1.15 'Bagel Fat One';quotes:'"' '"';display:block}
 <div class="ph E"><div class="pr"><div class="paper"><div class="im"></div><div><i>GAZET VAN ANTWERPEN</i><b>Mysterieuze verkoopautomaat verplaatst zich door Antwerpen</b></div></div><div class="src"><a>Lees het artikel →</a></div></div><div class="dk">Gemaakt om <em>gevonden</em> te worden.</div></div></div>
 <div class="col"><div class="lab"><b>F · GROOT AANHALINGSTEKEN</b><br>KRANTENNAAM ALS KLEIN WIT LABEL</div>
 <div class="ph F"><div class="pr"><span class="big">“</span><q>Mysterieuze verkoopautomaat verplaatst zich door Antwerpen</q><div class="row"><span class="lg">GAZET VAN ANTWERPEN</span><a style="color:#B10439;font-size:14px;text-decoration:underline">lees →</a></div></div><div class="dk">Gemaakt om <em>gevonden</em> te worden.</div></div></div>
+<div style="flex-basis:100%"></div>
+<div class="col"><div class="lab"><b>F1 · KNIPSEL RECHTSBOVEN</b><br>AANHALINGSTEKEN LINKS, KNIPSEL RECHTS, ALS TWEELUIK</div>
+<div class="ph Fx F1"><div class="pr"><span class="big">“</span><div class="clip"><div class="p"></div><div class="n"><i>GAZET VAN ANTWERPEN</i><b>Mysterieuze verkoop&shy;automaat met kleine postkaartjes</b></div></div><q>Mysterieuze verkoopautomaat verplaatst zich door Antwerpen</q><div class="row"><span class="lg">GAZET VAN ANTWERPEN</span><a>lees →</a></div></div><div class="dk">Gemaakt om <em>gevonden</em> te worden.</div></div></div>
+<div class="col"><div class="lab"><b>F2 · KNIPSEL ALS BRON</b><br>CITAAT BOVEN, MINI-KRANT ERONDER IN PLAATS VAN LABEL</div>
+<div class="ph Fx F2"><div class="pr"><span class="big">“</span><q>Mysterieuze verkoopautomaat verplaatst zich door Antwerpen</q><div class="paper"><div class="im"></div><div><i>GAZET VAN ANTWERPEN · DEC 2026</i><b>Mysterieuze verkoopautomaat met kleine postkaartjes</b><a>Lees het artikel →</a></div></div></div><div class="dk">Gemaakt om <em>gevonden</em> te worden.</div></div></div>
+<div class="col"><div class="lab"><b>F3 · KNIPSEL BOVENAAN</b><br>KNIPSEL GECENTREERD, AANHALINGSTEKEN EN CITAAT ERONDER</div>
+<div class="ph Fx F3"><div class="pr"><div class="clip"><div class="p"></div><div class="n"><i>GAZET VAN ANTWERPEN</i><b>Mysterieuze verkoop&shy;automaat met kleine postkaartjes</b></div></div><span class="big">“</span><q>Mysterieuze verkoopautomaat verplaatst zich door Antwerpen</q><div class="row"><span class="lg">GAZET VAN ANTWERPEN</span><a>lees →</a></div></div><div class="dk">Gemaakt om <em>gevonden</em> te worden.</div></div></div>
 </body></html>
