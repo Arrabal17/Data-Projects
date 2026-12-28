@@ -1,0 +1,32 @@
+<!doctype html><html lang="nl"><head><meta charset="utf-8"><title>Hero-knoppen mobiel</title>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=DM+Sans:wght@400;500;700&family=Space+Mono&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'DM Sans';background:#e9e1d6;padding:28px}
+.row{display:flex;gap:24px;justify-content:center;flex-wrap:wrap}.col{display:flex;flex-direction:column;align-items:center;gap:10px}
+.lab{font:12px 'Space Mono';opacity:.7;max-width:360px;text-align:center;min-height:30px}
+.ph{width:360px;height:330px;border-radius:26px;overflow:hidden;position:relative;color:#fff;text-align:center;padding:24px 16px}
+.ph::before{content:'';position:absolute;inset:0;background:url(../media/hero-bg.jpg) center/cover;filter:blur(4px);transform:scale(1.1)}
+.ph::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(43,15,22,.55),rgba(90,10,35,.6) 55%,#2B0F16)}
+.ph>*{position:relative;z-index:1}
+.ctas{display:flex;gap:8px}.b{flex:1;border-radius:999px;padding:13px;font:700 14px 'DM Sans'}.b.r{background:#E0164F}.b.g{border:1.5px solid rgba(255,255,255,.6)}
+.q{font-size:13px;opacity:.75;margin:22px 0 10px}
+/* A: één compacte balk */
+.A .bar{display:flex;background:rgba(255,255,255,.13);border-radius:999px;padding:4px;gap:0}
+.A .bar span{flex:1;padding:9px 0;border-radius:999px;font-size:12.5px;white-space:nowrap}.A .bar span.on{background:#E0164F}
+/* B: swipe met zichtbare hint */
+.B .sw{display:flex;gap:8px;overflow:hidden;margin:0 -16px;padding:0 16px;-webkit-mask:linear-gradient(90deg,#000 80%,transparent)}
+.B .sw span{flex:none;padding:9px 16px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);font-size:14px}.B .sw span.on{background:#E0164F;border-color:#E0164F}
+.B .hint{font:11px 'Space Mono';opacity:.6;margin-top:8px}
+/* C: één keuzeveld */
+.C .sel{display:flex;align-items:center;justify-content:space-between;background:#fff;color:#2A1A20;border-radius:16px;padding:12px 16px;text-align:left}
+.C .sel small{display:block;font-size:11px;color:#8a7880}.C .sel b{font-size:16px}.C .sel i{font-style:normal;color:#B10439;font-size:18px}
+/* D: iconen op één rij */
+.D .ic{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.D .ic span{display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px 0;border-radius:14px;background:rgba(255,255,255,.1);font-size:11px}
+.D .ic span i{font-style:normal;font-size:20px;line-height:1}.D .ic span.on{background:#E0164F}
+</style></head><body><div class="row">
+<div class="col"><div class="lab">A · ÉÉN COMPACTE BALK, ALLE VIJF PASSEN</div><div class="ph A"><div class="ctas"><span class="b r">Offerte →</span><span class="b g">Bel ons</span></div><div class="q">Waar wil je de machine zetten?</div><div class="bar"><span>Markten</span><span class="on">Festivals</span><span>Winkels</span><span>Events</span><span>Bruiloft</span></div></div></div>
+<div class="col"><div class="lab">B · ÉÉN RIJ OM TE SWIPEN, MET HINT</div><div class="ph B"><div class="ctas"><span class="b r">Offerte →</span><span class="b g">Bel ons</span></div><div class="q">Waar wil je de machine zetten?</div><div class="sw"><span>Markten</span><span class="on">Festivals</span><span>Winkels</span><span>Events</span><span>Bruiloften</span></div><div class="hint">swipe voor meer →</div></div></div>
+<div class="col"><div class="lab">C · ÉÉN KEUZEVELD DAT OPENKLAPT</div><div class="ph C"><div class="ctas"><span class="b r">Offerte →</span><span class="b g">Bel ons</span></div><div class="q">Waar wil je de machine zetten?</div><div class="sel"><div><small>Ik zoek een machine voor</small><b>Festivals</b></div><i>▾</i></div></div></div>
+<div class="col"><div class="lab">D · VIJF ICOONTJES OP ÉÉN RIJ</div><div class="ph D"><div class="ctas"><span class="b r">Offerte →</span><span class="b g">Bel ons</span></div><div class="q">Waar wil je de machine zetten?</div><div class="ic"><span><i>⛺</i>Markt</span><span class="on"><i>♫</i>Festival</span><span><i>🛍</i>Winkel</span><span><i>★</i>Event</span><span><i>♥</i>Bruiloft</span></div></div></div>
+</div></body></html>
