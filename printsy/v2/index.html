@@ -844,7 +844,11 @@ html body header.scr .wm,html body header.scr .logo{transform:scale(.86);transfo
 @media(max-width:760px){html body header.scr{padding-top:8px!important;padding-bottom:8px!important}html body header.scr .burger{transform:scale(.85)}}
 .film .svp{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s;pointer-events:none}.film .svp.on{opacity:1}
 .film video.sv{background:transparent}.film video.sv.still{opacity:0!important}
-@media(max-width:760px){.lgal{border-radius:0 18px 18px 0;padding-bottom:0!important}}
+@media(max-width:760px){.lgal{padding-bottom:0!important}
+ .lgw{position:relative}
+ .lgw::before,.lgw::after{content:"";position:absolute;right:-18px;width:20px;height:20px;pointer-events:none;z-index:2}
+ .lgw::before{top:-20px;background:radial-gradient(circle at 0 0,transparent 19.5px,var(--blue,#ACCBF9) 20px)}
+ .lgw::after{bottom:-20px;background:radial-gradient(circle at 0 100%,transparent 19.5px,var(--blue,#ACCBF9) 20px)}}
 </style><script>document.documentElement.classList.add('js')</script><link rel="stylesheet" href="cms/themes.css">
 </head><body>
 
@@ -1216,4 +1220,5 @@ const sync=()=>im.classList.toggle('on',v.classList.contains('on'));new Mutation
 let ok=false;v.addEventListener('playing',()=>{ok=true;v.classList.remove('still')});
 const test=()=>{if(!v.classList.contains('on'))return;ok=false;setTimeout(()=>{if(v.classList.contains('on')&&(v.paused||v.readyState<2)&&!ok)v.classList.add('still')},900)};
 new MutationObserver(test).observe(v,{attributes:true,attributeFilter:['class']});test();});})();</script>
+<script>(()=>{const g=document.querySelector('.lgal');if(!g||g.parentElement.classList.contains('lgw'))return;const w=document.createElement('div');w.className='lgw';g.before(w);w.appendChild(g)})();</script>
 </body></html>
