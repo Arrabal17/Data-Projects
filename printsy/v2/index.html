@@ -842,6 +842,8 @@ html body header.scr{padding-top:10px!important;padding-bottom:10px!important;ba
 header,header .wm,header .logo,header .burger{transition:padding .3s cubic-bezier(.22,1,.36,1),background-color .3s,font-size .3s,width .3s,height .3s,transform .3s}
 html body header.scr .wm,html body header.scr .logo{transform:scale(.86);transform-origin:left center}
 @media(max-width:760px){html body header.scr{padding-top:8px!important;padding-bottom:8px!important}html body header.scr .burger{transform:scale(.85)}}
+.film .svp{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s;pointer-events:none}.film .svp.on{opacity:1}
+.film video.sv{background:transparent}.film video.sv.still{opacity:0!important}
 </style><script>document.documentElement.classList.add('js')</script><link rel="stylesheet" href="cms/themes.css">
 </head><body>
 
@@ -1207,4 +1209,10 @@ document.querySelectorAll('input.dmy').forEach(i=>i.addEventListener('input',()=
 <script>(()=>{const t=document.querySelector('.talk'),b=t&&t.querySelector('.tkmsg');if(b)b.onclick=()=>{t.classList.toggle('mopen');if(t.classList.contains('mopen'))t.querySelector('.msg input').focus({preventScroll:true})}})();</script>
 <script>(()=>{const m=document.getElementById('lmap');if(!m||m.querySelector('.lzoom'))return;const z=document.createElement('div');z.className='lzoom';while(m.firstChild)z.appendChild(m.firstChild);m.appendChild(z)})();</script>
 <script>(()=>{const o=document.getElementById('opts');if(!o)return;const f=()=>o.classList.toggle('end',o.scrollLeft+o.clientWidth>=o.scrollWidth-4);o.addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f()})();</script>
+<script>(()=>{/* stapvideo's: altijd de foto eronder, zodat een video die niet start nooit zwart toont */
+document.querySelectorAll('video.sv').forEach(v=>{const im=document.createElement('img');im.src=v.getAttribute('poster');im.alt='';im.setAttribute('aria-hidden','true');im.className='svp';v.before(im);
+const sync=()=>im.classList.toggle('on',v.classList.contains('on'));new MutationObserver(sync).observe(v,{attributes:true,attributeFilter:['class']});sync();
+let ok=false;v.addEventListener('playing',()=>{ok=true;v.classList.remove('still')});
+const test=()=>{if(!v.classList.contains('on'))return;ok=false;setTimeout(()=>{if(v.classList.contains('on')&&(v.paused||v.readyState<2)&&!ok)v.classList.add('still')},900)};
+new MutationObserver(test).observe(v,{attributes:true,attributeFilter:['class']});test();});})();</script>
 </body></html>
