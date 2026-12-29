@@ -845,14 +845,7 @@ html body header.scr .wm,html body header.scr .logo{transform:scale(.86);transfo
 .film .svp{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s;pointer-events:none}.film .svp.on{opacity:1}
 .film video.sv{background:transparent}.film video.sv.still{opacity:0!important}
 @media(max-width:760px){.lgal{padding-bottom:0!important}
- .lgw{position:relative}
- .lgw .fl{position:absolute;width:30px;height:22px;pointer-events:none;z-index:2;background:no-repeat 0 0/100% 100%}
- .lgw .fl.tr{right:-28px;top:-21px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 22'%3E%3Cpath d='M0 22A20 20 0 0 0 20 2V0H30V22Z' fill='%23ACCBF9'/%3E%3C/svg%3E")}
- .lgw .fl.br{right:-28px;bottom:-21px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 22'%3E%3Cpath d='M0 0A20 20 0 0 1 20 20V22H30V0Z' fill='%23ACCBF9'/%3E%3C/svg%3E")}
- .lgw .fl.tl{left:-18px;top:-20px;background:radial-gradient(circle at 100% 0,transparent 19.5px,var(--blue,#ACCBF9) 20px)}
- .lgw .fl.bl{left:-18px;bottom:-20px;background:radial-gradient(circle at 100% 100%,transparent 19.5px,var(--blue,#ACCBF9) 20px)}
- .lgw .fl{opacity:0;transition:opacity .15s}.lgw.scr2 .fl.tr,.lgw.scr2 .fl.br{opacity:1}
- .lgal>*{transition:border-radius .15s}}
+}
 </style><script>document.documentElement.classList.add('js')</script><link rel="stylesheet" href="cms/themes.css">
 </head><body>
 
@@ -1224,13 +1217,5 @@ const sync=()=>im.classList.toggle('on',v.classList.contains('on'));new Mutation
 let ok=false;v.addEventListener('playing',()=>{ok=true;v.classList.remove('still')});
 const test=()=>{if(!v.classList.contains('on'))return;ok=false;setTimeout(()=>{if(v.classList.contains('on')&&(v.paused||v.readyState<2)&&!ok)v.classList.add('still')},900)};
 new MutationObserver(test).observe(v,{attributes:true,attributeFilter:['class']});test();});})();</script>
-<script>(()=>{const g=document.querySelector('.lgal');if(!g||g.parentElement.classList.contains('lgw'))return;const w=document.createElement('div');w.className='lgw';g.before(w);w.appendChild(g);
-['tr','br','tl','bl'].forEach(k=>{const f=document.createElement('i');f.className='fl '+k;f.setAttribute('aria-hidden','true');w.appendChild(f)});
-let r=0;const upd=()=>{r=0;if(innerWidth>760){[...g.children].forEach(c=>c.style.borderRadius='');return}const gb=g.getBoundingClientRect();w.classList.toggle('scl',g.scrollLeft>4);
-[...g.children].forEach(c=>{const b=c.getBoundingClientRect();const R=getComputedStyle(c).borderTopLeftRadius;const L=b.left<gb.left+2&&b.right>gb.left+2,Rt=b.right>gb.right-2&&b.left<gb.right-2;
-c.style.borderRadius=`${L?0:R} ${Rt?0:R} ${Rt?0:R} ${L?0:R}`.replace(/undefined/g,R)})};
-const R0=new Map();[...g.children].forEach(c=>R0.set(c,getComputedStyle(c).borderTopLeftRadius));
-const upd2=()=>{r=0;if(innerWidth>760)return;const gb=g.getBoundingClientRect();let aL=false,aR=false;[...g.children].forEach(c=>{const R=R0.get(c)||'18px';const b=c.getBoundingClientRect();const L=b.left<gb.left+2&&b.right>gb.left+2,Rt=b.right>gb.right-2&&b.left<gb.right-2;aL=aL||L;aR=aR||Rt;c.style.borderRadius=`${R} ${Rt?0:R} ${Rt?0:R} ${R}`});w.classList.toggle('scl',aL);w.classList.toggle('scr2',aR)};
-g.addEventListener('scroll',()=>{if(!r)r=requestAnimationFrame(upd2)},{passive:true});addEventListener('resize',upd2);setTimeout(upd2,200);
-new MutationObserver(()=>{[...g.children].forEach(c=>{if(!R0.has(c))R0.set(c,getComputedStyle(c).borderTopLeftRadius)});upd2()}).observe(g,{childList:true})})();</script>
+
 </body></html>
