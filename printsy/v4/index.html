@@ -209,6 +209,16 @@ footer .logo{font:30px 'Bagel Fat One';color:var(--red)}
   #yours{padding:80px 0}
 }
 
+
+.citylist em{font:12px 'Space Mono';color:var(--grey,#5E4C53);font-style:normal;align-self:center;margin-right:4px}
+.morebtn{display:none}
+@media(max-width:900px){
+  .catsec .rv:not(.visual):not(.open) .mt,.catsec .rv:not(.visual):not(.open) .ticks,.catsec .rv:not(.visual):not(.open) .outs{display:none}
+  .morebtn{display:flex;width:max-content;align-items:center;gap:6px;background:none;border:0;padding:0;margin:0 0 18px;font:700 14px 'DM Sans';color:#B10439;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+  .catsec .rv.open .morebtn{margin-top:4px}
+  .catsec .visual{height:230px!important}
+  .catsec h2{font-size:40px}
+}
 /* make it yours (uit v2) */
 #yours{.btn{ display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0px 22px; border-radius: 999px; background: rgb(255, 255, 255); color: var(--ink); font-weight: 700; text-decoration: none; border: 0px; font-size: 15px; cursor: pointer; }
 .btn.red{ background: var(--red); color: rgb(255, 255, 255); }
@@ -414,10 +424,10 @@ h2.big::after{ content: ""; display: block; width: 64px; height: 9px; margin-top
     <div class="rv">
       <div class="eyebrow">Voor je stad of zaak</div>
       <h2>PRINTSY. <span>City</span></h2>
-      <p class="lead">A lasting experience at your location. Een machine die blijft staan, met een collectie over jouw stad of zaak.</p>
+      <p class="lead">A lasting experience at your location. <span class="mt">Een machine in jouw winkel of zaak, met de collectie van jouw stad.</span></p>
       <ul class="ticks"><li>Machine op jouw locatie, wij doen de rest</li><li>We vullen aan, onderhouden en cureren de collectie</li><li>Optie: een design volledig in jouw stijl</li></ul>
-      <div class="citylist"><span>Antwerpen</span><span>Gent</span><span>Brussel</span><span>Knokke</span></div>
-      <a class="btn red" href="#offerte" data-pick="city">Vraag City aan <span class="ar">→</span></a>
+      <div class="citylist"><em>Collecties in</em><span>Antwerpen</span><span>Gent</span><span>Brussel</span><span>Knokke</span></div>
+      <a class="btn red" href="#offerte" data-pick="city">Machine voor je zaak <span class="ar">→</span></a>
     </div>
     <div class="visual rv"><div class="mapbox" data-map style="inset:0"></div></div>
   </div>
@@ -432,10 +442,10 @@ h2.big::after{ content: ""; display: block; width: 64px; height: 9px; margin-top
     <div class="rv">
       <div class="eyebrow">Voor je event</div>
       <h2>PRINTSY. <span>Events</span></h2>
-      <p class="lead">A unique experience for special moments. Een machine volledig in jouw stijl, voor één dag of één week.</p>
+      <p class="lead">A unique experience for special moments. <span class="mt">Een machine volledig in jouw stijl, voor één dag of één week.</span></p>
       <div class="outs"><span><i style="background-image:url(media/client/c-lucky.jpg)"></i>Mini prints</span><span><i style="background-image:url(media/client/c-stickers.jpg)"></i>Stickers</span><span><i style="background-image:url(media/client/c-tattoo.jpg)"></i>Tijdelijke tattoos</span></div>
       <ul class="ticks"><li>Product launches, store openings, feesten, bruiloften</li><li>Basispakket + personalisatie-opties</li><li>Boek met een voorschot, de rest na bevestiging</li></ul>
-      <p style="margin-top:26px"><a class="btn red" href="#offerte" data-pick="events">Vraag Events aan <span class="ar">→</span></a></p>
+      <p style="margin-top:26px"><a class="btn red" href="#offerte" data-pick="events">Plan je event <span class="ar">→</span></a></p>
     </div>
   </div>
 </section>
@@ -574,5 +584,6 @@ io(m,fire,.4);
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches){const bs=[...document.querySelectorAll('#mkchips button')];let i=0,tm=null;new IntersectionObserver(e=>{if(e[0].isIntersecting){if(!tm){bs[i++%bs.length].click();tm=setInterval(()=>bs[i++%bs.length].click(),3200)}}else{clearInterval(tm);tm=null}},{threshold:.4}).observe(m)}
 if(matchMedia('(hover:hover)').matches){let busy=0;m.addEventListener('mouseenter',()=>{m.classList.add('hv');if(busy)return;busy=1;m.classList.remove('out');void m.offsetWidth;m.classList.add('out');setTimeout(()=>busy=0,900)});m.addEventListener('mouseleave',()=>m.classList.remove('hv'))}
 })();</script>
+<script>document.querySelectorAll('.catsec .rv:not(.visual)').forEach(c=>{const b=document.createElement('button');b.className='morebtn';b.textContent='Meer lezen ↓';const a=c.querySelector('.btn.red');(a.closest('p')||a).before(b);b.onclick=()=>{c.classList.toggle('open');b.textContent=c.classList.contains('open')?'Minder ↑':'Meer lezen ↓'}})</script>
 </body>
 </html>
