@@ -44,7 +44,13 @@ header .cta{background:#fff;color:var(--red);padding:10px 18px;border-radius:99p
 .stage{position:relative;height:100vh;min-height:680px;overflow:hidden;background:var(--wine)}
 .side{position:absolute;inset:0;transition:clip-path .9s cubic-bezier(.7,0,.2,1)}
 .side video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.sc video{opacity:.6}.sc::after{content:"";position:absolute;inset:0;background:rgba(172,203,249,.3)}
+.sc video{opacity:.6;object-position:50% 88%}
+.se video{object-position:50% 66%}
+@media(min-width:901px){
+  .stage:not(.open-city):not(.open-events) .sc video{width:58%;right:auto}
+  .stage:not(.open-city):not(.open-events) .se video{width:58%;left:auto;right:0}
+  .side video{transition:width .9s cubic-bezier(.7,0,.2,1)}
+}.sc::after{content:"";position:absolute;inset:0;background:rgba(172,203,249,.3)}
 .se video{opacity:.55}
 .sc{clip-path:polygon(0 0,56% 0,44% 100%,0 100%)}.se{clip-path:polygon(56% 0,100% 0,100% 100%,44% 100%)}
 .open-city .sc{clip-path:polygon(0 0,120% 0,100% 100%,0 100%)}.open-city .se{clip-path:polygon(120% 0,100% 0,100% 100%,100% 100%)}
