@@ -403,12 +403,12 @@ h2.big::after{ content: ""; display: block; width: 64px; height: 9px; margin-top
 <!-- HERO -->
 <div class="stage" id="stage">
   <div class="side sc"><video src="media/client/kar.mp4" poster="media/client/kar-poster.jpg" autoplay muted loop playsinline></video></div>
-  <div class="side se"><video src="media/client/cafe.mp4" poster="media/client/cafe-poster.jpg" autoplay muted loop playsinline></video></div>
+  <div class="side se"><video src="media/client/cafe-clean.mp4" poster="media/client/cafe-clean-poster.jpg" autoplay muted loop playsinline></video></div>
   <div class="home">
     <h1 class="slogan">Small prints.<br><span>Big surprises.</span></h1>
     <div class="pills">
       <button class="pill c" data-o="open-city"><i style="background-image:url(media/client/kar-poster.jpg)"></i><span><b>PRINTSY. <span>City</span></b><small>A lasting experience at your location.</small></span><span class="ar">→</span></button>
-      <button class="pill e" data-o="open-events"><i style="background-image:url(media/client/cafe-poster.jpg)"></i><span><b>PRINTSY. <span>Events</span></b><small>A unique experience for special moments.</small></span><span class="ar">→</span></button>
+      <button class="pill e" data-o="open-events"><i style="background-image:url(media/client/cafe-clean-poster.jpg)"></i><span><b>PRINTSY. <span>Events</span></b><small>A unique experience for special moments.</small></span><span class="ar">→</span></button>
     </div>
   </div>
   <div class="scrollhint">scroll ↓</div>
@@ -445,7 +445,7 @@ h2.big::after{ content: ""; display: block; width: 64px; height: 9px; margin-top
     <h2>One turn. <span>One surprise.</span></h2>
     <div class="steps">
       <div class="step rv"><div class="v"><video src="media/step-draai.mp4" poster="media/step-draai-poster.jpg" autoplay muted loop playsinline></video></div><div class="t"><div class="n">01</div><h4>Munt erin</h4><p>€2 in de gleuf. Of een munt die je zelf uitdeelt.</p></div></div>
-      <div class="step rv"><div class="v"><video src="media/client/cafe.mp4" poster="media/client/cafe-poster.jpg" autoplay muted loop playsinline></video></div><div class="t"><div class="n">02</div><h4>Draaien</h4><p>Eén draai aan de knop. Geen stroom nodig.</p></div></div>
+      <div class="step rv"><div class="v"><video src="media/client/cafe-clean.mp4" poster="media/client/cafe-clean-poster.jpg" autoplay muted loop playsinline></video></div><div class="t"><div class="n">02</div><h4>Draaien</h4><p>Eén draai aan de knop. Geen stroom nodig.</p></div></div>
       <div class="step rv"><div class="v"><video src="media/step-print.mp4" poster="media/step-print-poster.jpg" autoplay muted loop playsinline></video></div><div class="t"><div class="n">03</div><h4>Iets om te houden</h4><p>Een mini print, sticker of tattoo. Collect them all.</p></div></div>
     </div>
   </div>
@@ -563,7 +563,7 @@ document.querySelectorAll('[data-map]').forEach(m=>{
   [['Knokke',24,22],['Gent',41,36],['Antwerpen',60,24],['Brussel',58,49]].map(([n,x,y])=>`<span class="pn" style="left:${x}%;top:${y}%">${n}</span>`).join('');
 });
 // machines
-const M=[['media/client/cafe','c-lucky','print',''],['media/step-draai','c-stickers','sticker','b'],['media/opening','c-tattoo','tattoo','']];
+const M=[['media/client/cafe-clean','c-lucky','print',''],['media/step-draai','c-stickers','sticker','b'],['media/opening','c-tattoo','tattoo','']];
 document.querySelectorAll('[data-machines]').forEach(m=>{
   m.className='machines';
   m.innerHTML=M.map(([v,p,l,b])=>`<div class="mach"><div class="msil"><video src="${v}.mp4" poster="${v}-poster.jpg" autoplay muted loop playsinline></video></div><div class="knobs"><i></i><i></i></div><span class="prod" style="background-image:url(media/client/${p}.jpg)"></span><span class="tg ${b}">${l}</span></div>`).join('');
