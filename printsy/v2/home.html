@@ -161,6 +161,139 @@ footer .logo{font:30px 'Bagel Fat One';color:var(--red)}
   .fgrid{grid-template-columns:1fr}.fgrid .full{grid-column:auto}
   .offerte{margin:0 12px 12px}
 }
+/* make it yours (uit v2) */
+#yours{.btn{ display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0px 22px; border-radius: 999px; background: rgb(255, 255, 255); color: var(--ink); font-weight: 700; text-decoration: none; border: 0px; font-size: 15px; cursor: pointer; }
+.btn.red{ background: var(--red); color: rgb(255, 255, 255); }
+.wrap{ max-width: 1180px; margin: 0px auto; }
+h2.big{ font-family: "Bagel Fat One"; font-weight: 400; font-size: clamp(36px, 5.5vw, 64px); line-height: 1; margin: 0px 0px 16px; letter-spacing: -0.01em; }
+.lead{ font-size: 18px; max-width: 56ch; opacity: 0.88; }
+@media (prefers-reduced-motion: reduce){*{ transition: none !important; animation: auto ease 0s 1 normal none running none !important; }}
+.btn.coinbtn{ position: relative; overflow: hidden; }
+.btn.coinbtn .arr{ display: inline-block; transition: transform 0.15s; }
+.btn.coinbtn .coin{ position: absolute; top: 50%; left: -22px; width: 16px; height: 16px; margin-top: -8px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, rgb(255, 247, 214), rgb(227, 181, 74) 45%, rgb(168, 120, 30) 100%); box-shadow: rgba(120, 80, 10, 0.35) 0px 0px 0px 2px inset; opacity: 0; pointer-events: none; }
+.btn.coinbtn .coin::after{ content: "2"; position: absolute; inset: 0px; display: grid; place-items: center; font: 700 9px "DM Sans"; color: rgb(122, 82, 12); }
+.btn.coinbtn:hover .coin{ animation: 0.7s cubic-bezier(0.3, 0.7, 0.4, 1) 0s 1 normal forwards running roll; }
+.btn.coinbtn:hover .arr{ animation: 0.7s ease 0s 1 normal forwards running tick; }
+@media (prefers-reduced-motion: reduce){.btn.coinbtn:hover .coin,.btn.coinbtn:hover .arr{ animation: auto ease 0s 1 normal none running none; }}
+@media (max-width: 760px){section{ padding: 64px 18px; }}
+@media (max-width: 760px){h2.big{ font-size: 34px; margin-bottom: 12px; }}
+@media (max-width: 760px){.lead{ font-size: 16px; }}
+@media (max-width: 760px){.btn.coinbtn .coin{ display: none; }}
+@media (max-width: 760px){.hero .sub,.lead,.who3 p,.ygrid p{ font-size: 15.5px; line-height: 1.5; max-width: 34ch; }}
+@media (max-width: 760px){section{ padding-top: 52px; padding-bottom: 52px; }}
+h2.big::after{ content: ""; display: block; width: 64px; height: 9px; margin-top: 14px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='9' viewBox='0 0 16 9'%3E%3Cpath d='M0 4.5 Q4 0 8 4.5 T16 4.5' fill='none' stroke='%23B10439' stroke-width='2.2'/%3E%3C/svg%3E") left center / 16px 9px repeat-x; }
+&{ background: var(--cream); color: var(--ink); }
+& h2.big{ color: var(--red); }
+.mkhead{ text-align: center; }
+.mkhead h2.big::after{ margin-left: auto; margin-right: auto; }
+.mkhead .lead{ margin-left: auto; margin-right: auto; }
+.orb{ position: relative; height: 600px; margin-top: 44px; }
+.orbl{ position: absolute; inset: 0px; width: 100%; height: 100%; pointer-events: none; }
+.orbl path{ fill: none; stroke: rgb(217, 179, 190); stroke-width: 2; stroke-dasharray: 3, 7; stroke-linecap: round; }
+.ost{ position: absolute; width: 290px; }
+.ost b{ display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--red); color: rgb(255, 255, 255); font: 700 12px "Space Mono"; margin-bottom: 10px; }
+.ost h3{ margin: 0px 0px 4px; font: 400 24px "Bagel Fat One"; color: var(--red); }
+.ost h3::before{ display: none; }
+.ost p{ margin: 0px; color: rgb(94, 76, 83); font-size: 15px; }
+.o1{ left: 0px; top: 40px; text-align: right; }
+.o2{ right: 0px; top: 40px; }
+.o3{ left: 0px; top: 330px; text-align: right; }
+.o4{ right: 0px; top: 330px; }
+.mkchips{ display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.mkchips button{ border: 1.5px solid rgb(227, 214, 207); background: rgb(255, 255, 255); border-radius: 999px; padding: 8px 14px; font: 500 14px "DM Sans"; color: var(--ink); cursor: pointer; transition: 0.2s; }
+.mkchips button:hover{ border-color: var(--red); }
+.mkchips button.on{ background: var(--red); border-color: var(--red); color: rgb(255, 255, 255); }
+.mkmach{ position: absolute; left: 50%; top: 0px; width: 300px; margin-left: -150px; z-index: 2; }
+.mkmach .pan{ position: relative; aspect-ratio: 3 / 4; border-radius: 10px; overflow: hidden; background: rgb(255, 255, 255); }
+.mkmach .pan img{ position: absolute; inset: 0px; width: 100%; height: 100%; object-fit: cover; }
+.mkmach .kn{ position: absolute; bottom: 18px; width: 40px; height: 40px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, rgb(255, 255, 255), rgb(204, 209, 214) 60%, rgb(163, 170, 178)); transition: transform 0.6s cubic-bezier(0.4, 1.6, 0.5, 1); }
+.mkmach .kn::after{ content: ""; position: absolute; left: 50%; top: 7px; bottom: 7px; width: 7px; margin-left: -3.5px; border-radius: 4px; background: rgb(154, 162, 170); }
+.mkmach .k1{ left: 62px; }
+.mkmach .k2{ right: 62px; }
+.mkprint{ position: absolute; left: 50%; top: calc(100% - 96px); width: 96px; margin-left: -48px; border-radius: 6px; box-shadow: rgba(0, 0, 0, 0.3) 0px 12px 24px; opacity: 0; z-index: 1; }
+.mkcta{ text-align: center; margin: 20px 0px 0px; }
+@media (max-width: 1000px){.orb{ height: auto; display: grid; grid-template-columns: 1fr; gap: 18px; margin-top: 30px; }}
+@media (max-width: 1000px){.orbl{ display: none; }}
+@media (max-width: 1000px){.ost,.mkmach{ position: static; width: auto; margin: 0px; text-align: left !important; }}
+@media (max-width: 1000px){.o1{ order: 1; }}
+@media (max-width: 1000px){.o2{ order: 2; }}
+@media (max-width: 1000px){.mkmach{ order: 3; width: 220px; margin: 10px auto 70px; position: relative; left: auto; top: auto; }}
+@media (max-width: 1000px){.o3{ order: 4; }}
+@media (max-width: 1000px){.o4{ order: 5; }}
+@media (max-width: 1000px){.ost{ display: grid; grid-template-columns: 34px 1fr; column-gap: 14px; }}
+@media (max-width: 1000px){.ost b{ grid-row: span 3; margin: 0px; }}
+@media (max-width: 1000px){.ost h3{ font-size: 20px; margin-top: 4px; }}
+@media (max-width: 1000px){.mkmach .kn{ width: 30px; height: 30px; bottom: 12px; }}
+@media (max-width: 1000px){.mkmach .k1{ left: 44px; }}
+@media (max-width: 1000px){.mkmach .k2{ right: 44px; }}
+@media (max-width: 1000px){.mkprint{ width: 74px; margin-left: -37px; top: calc(100% - 56px); }}
+@media (max-width: 1000px){.mkcta{ text-align: left; }}
+@media (prefers-reduced-motion: reduce){.mkmach .kn{ transition: none; }}
+.mkmach.real{ width: 250px; margin-left: -125px; filter: drop-shadow(rgba(43, 15, 22, 0.3) 0px 34px 40px); }
+.mkmach.real .mbody{ display: block; width: 100%; height: auto; position: relative; z-index: 2; }
+.mkmach.real .pan{ position: absolute; left: 7.6%; top: 3.2%; width: 85%; height: 52.4%; z-index: 3; border-radius: 2px; overflow: hidden; aspect-ratio: auto; background: rgb(255, 255, 255); }
+.mkmach.real .pan::after{ content: ""; position: absolute; inset: 0px; background: linear-gradient(115deg, rgba(255, 255, 255, 0.25), transparent 40%); pointer-events: none; }
+.mkmach.real .kn{ position: absolute; top: 65%; width: 34%; height: 16%; bottom: auto; background: none; z-index: 4; border-radius: 50%; transition: transform 0.6s cubic-bezier(0.4, 1.6, 0.5, 1); }
+.mkmach.real .kn::after{ display: none; }
+.mkmach.real .k1{ left: 13%; }
+.mkmach.real .k2{ left: 53%; right: auto; }
+.mkmach.real .mkprint{ top: 57%; width: 80px; margin-left: -40px; z-index: 1; }
+@media (max-width: 1000px){.mkmach.real{ width: 180px; margin: 10px auto 40px; }}
+@media (max-width: 1000px){.mkmach.real .mkprint{ width: 60px; margin-left: -30px; }}
+.orb.pre .ost,.orb.pre .orbl path{ opacity: 0; }
+.orb.pre .ost{ transform: translateY(14px); }
+.orb .ost{ transition: opacity 0.6s, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+.orb .orbl path{ transition: opacity 0.5s; }
+.orb.pre .ost b{ transform: scale(0.4); }
+.orb .ost b{ transition: transform 0.5s cubic-bezier(0.3, 1.6, 0.5, 1); }
+.orb .ost.o1,.orb .orbl path:nth-child(1),.orb .o1 b{ transition-delay: 0.1s; }
+.orb .ost.o2,.orb .orbl path:nth-child(2),.orb .o2 b{ transition-delay: 0.55s; }
+.orb .ost.o3,.orb .orbl path:nth-child(3),.orb .o3 b{ transition-delay: 1s; }
+.orb .ost.o4,.orb .orbl path:nth-child(4),.orb .o4 b{ transition-delay: 1.45s; }
+@media (prefers-reduced-motion: reduce){.orb.pre .ost,.orb.pre .orbl path{ opacity: 1; transform: none; }}
+@media (prefers-reduced-motion: reduce){.orb.pre .ost b{ transform: none; }}
+.mtl{ display: none; }
+@media (max-width: 1000px){.orb{ display: flex; flex-direction: column; align-items: stretch; background: none; border-radius: 0px; padding: 6px 0px 0px; margin-top: 22px; gap: 0px; }}
+@media (max-width: 1000px){.orb::before{ content: none; }}
+@media (max-width: 1000px){.orb::after{ content: none; }}
+@media (max-width: 1000px){.orb .o1,.orb .o3,.orb .o4{ display: none; }}
+@media (max-width: 1000px){.orb .mkmach.real{ order: 1; width: 170px; margin: 0px auto 62px; }}
+@media (max-width: 1000px){.orb .o2{ order: 2; display: block; }}
+@media (max-width: 1000px){.orb .o2 > b,.orb .o2 > h3,.orb .o2 > p{ display: none; }}
+@media (max-width: 1000px){.orb .mkchips{ flex-wrap: nowrap; overflow-x: auto; margin: 0px; padding: 2px; scrollbar-width: none; }}
+@media (max-width: 1000px){.orb .mkchips button{ flex: 0 0 auto; }}
+@media (max-width: 1000px){.mkmach.real .mkprint{ width: 58px; margin-left: -29px; }}
+@media (max-width: 1000px){.mtl{ display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 26px; position: relative; }}
+@media (max-width: 1000px){.mtl::before{ content: ""; position: absolute; left: 12.5%; right: 12.5%; top: 14px; border-top: 2px dashed rgb(217, 179, 190); }}
+@media (max-width: 1000px){.mtl div{ text-align: center; position: relative; font-size: 12px; line-height: 1.3; color: rgb(94, 76, 83); padding: 0px 2px; }}
+@media (max-width: 1000px){.mtl span{ display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--red); color: rgb(255, 255, 255); font: 700 11px "Space Mono"; position: relative; }}
+@media (max-width: 1000px){.mtl b{ display: block; color: var(--ink); font-size: 13px; margin: 8px 0px 2px; }}
+@media (max-width: 1000px){.mkcta{ text-align: center; }}
+@media (max-width: 1000px){.mkcta .btn{ display: flex; justify-content: center; align-items: center; width: 100%; box-sizing: border-box; }}
+@media (max-width: 1000px){.orb.pre .ost{ opacity: 1; transform: none; }}
+@media (max-width: 1000px){.mtl div{ transition: opacity 0.5s, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1); }}
+@media (max-width: 1000px){.mtl.pre div{ opacity: 0; transform: translateY(10px); }}
+@media (max-width: 1000px){.mtl div:nth-child(2){ transition-delay: 0.25s; }}
+@media (max-width: 1000px){.mtl div:nth-child(3){ transition-delay: 0.5s; }}
+@media (max-width: 1000px){.mtl div:nth-child(4){ transition-delay: 0.75s; }}
+#mkchips{ display: none !important; }
+.ost b{ background: var(--blue); color: var(--red); }
+.mtl b{ color: var(--red) !important; }
+@media (hover: hover){#mkm{ cursor: pointer; transition: scale 0.35s cubic-bezier(0.22, 1, 0.36, 1); }}
+#yours{ position: relative; z-index: 1; margin-top: -44px !important; padding-top: 164px !important; }
+@media (max-width: 760px){#yours{ margin-top: -30px !important; padding-top: 82px !important; }}
+@media (max-width: 760px){.mhide{ display: none !important; }}
+0%{ opacity: 1; left: -22px; transform: rotate(0deg); }
+80%{ opacity: 1; left: calc(100% - 34px); transform: rotate(540deg) scale(1); }
+100%{ opacity: 0; left: calc(100% - 34px); transform: rotate(600deg) scale(0.4) translateY(10px); }
+}
+0%,78%{ transform: none; }
+86%{ transform: translateX(4px); }
+100%{ transform: none; }
+}}
+@keyframes roll { 
+@keyframes tick { 
+#yours{padding:120px 0}
 </style>
 </head>
 <body>
@@ -258,6 +391,22 @@ footer .logo{font:30px 'Bagel Fat One';color:var(--red)}
     </div>
   </div>
 </section>
+
+<!-- MAKE IT YOURS -->
+<section class="mk" id="yours"><div class="wrap">
+  <div class="mkhead"><h2 class="big">Make it yours.</h2><p class="lead mhide" data-short="Van jouw idee tot een machine vol eigen prints.">Van jouw idee tot een machine vol eigen prints, in vier stappen.</p></div>
+  <div class="orb pre">
+    <svg class="orbl" viewBox="0 0 1100 600" preserveAspectRatio="none" aria-hidden="true"><path d="M300 90 C 370 90, 390 140, 425 170"/><path d="M800 90 C 730 90, 710 140, 675 170"/><path d="M300 380 C 370 380, 390 360, 425 340"/><path d="M800 380 C 730 380, 710 360, 675 340"/></svg>
+    <div class="ost o1"><b>01</b><h3>Aanvraag of call</h3><p>Vraag een offerte aan of plan een korte call.</p></div>
+    <div class="ost o2"><b>02</b><h3>Maak het van jou</h3><p>Met je logo, jullie namen en datum, een eigen thema of je feest. Wij maken er een editie van.</p>
+      <div class="mkchips" id="mkchips"><button type="button" data-p="brand">Jouw logo</button><button type="button" data-p="wedding" class="on">Namen + datum</button><button type="button" data-p="opening">Een thema</button><button type="button" data-p="birthday">Een feest</button></div></div>
+    <div class="ost o3"><b>03</b><h3>Wij plaatsen</h3><p>We leveren de machine en zetten alles klaar.</p></div>
+    <div class="ost o4"><b>04</b><h3>Bezoekers draaien</h3><p>Ze nemen een print in jouw stijl mee naar huis.</p></div>
+    <div class="mkmach real" id="mkm" aria-hidden="true"><img class="mbody" src="media/machine-cutout.png" alt=""><div class="pan"><img id="mkp" src="media/panels/wedding.jpg" alt=""></div><span class="kn k1"></span><span class="kn k2"></span><img class="mkprint" id="mkpr" src="media/print-mas.jpg" alt=""></div>
+  </div>
+  <div class="mtl pre" aria-hidden="true"><div><span>01</span><b>Aanvraag</b>offerte of call</div><div><span>02</span><b>Jouw idee</b>op paneel en prints</div><div><span>03</span><b>Wij plaatsen</b>levering en opstelling</div><div><span>04</span><b>Draaien</b>print om te houden</div></div>
+  <p class="mkcta"><a class="btn red" href="#offerte" data-pick="events">Vraag een eigen editie aan <span class="ar">→</span></a></p>
+</div></section>
 
 <!-- PRINTS -->
 <section class="prints" id="prints">
@@ -366,5 +515,16 @@ document.querySelectorAll('[data-pick]').forEach(a=>a.addEventListener('click',(
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
 document.querySelectorAll('.rv').forEach(e=>io.observe(e));
 </script>
+<script>(()=>{const $=id=>document.getElementById(id);
+const io=(el,f,t)=>new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){f();o.disconnect()}},{threshold:t}).observe(el);
+const t=document.querySelector('#yours .mtl');io(t,()=>t.classList.remove('pre'),.3);
+const ob=document.querySelector('#yours .orb');io(ob,()=>ob.classList.remove('pre'),.3);
+const m=$('mkm'),img=$('mkp');
+const fire=()=>{m.classList.remove('out');void m.offsetWidth;setTimeout(()=>m.classList.add('out'),350)};
+$('mkchips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('mkchips').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));m.classList.toggle('go');img.src='media/panels/'+b.dataset.p+'.jpg';img.classList.remove('in');void img.offsetWidth;img.classList.add('in');fire()});
+io(m,fire,.4);
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){const bs=[...document.querySelectorAll('#mkchips button')];let i=0,tm=null;new IntersectionObserver(e=>{if(e[0].isIntersecting){if(!tm){bs[i++%bs.length].click();tm=setInterval(()=>bs[i++%bs.length].click(),3200)}}else{clearInterval(tm);tm=null}},{threshold:.4}).observe(m)}
+if(matchMedia('(hover:hover)').matches){let busy=0;m.addEventListener('mouseenter',()=>{m.classList.add('hv');if(busy)return;busy=1;m.classList.remove('out');void m.offsetWidth;m.classList.add('out');setTimeout(()=>busy=0,900)});m.addEventListener('mouseleave',()=>m.classList.remove('hv'))}
+})();</script>
 </body>
 </html>
