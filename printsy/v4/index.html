@@ -219,6 +219,7 @@ footer .logo{font:30px 'Bagel Fat One';color:var(--red)}
   .catsec .visual{height:230px!important}
   .catsec h2{font-size:40px}
 }
+.catsec .price{font:12px 'Space Mono';color:#B10439;letter-spacing:.02em;margin:14px 0 0}
 /* make it yours (uit v2) */
 #yours{.btn{ display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0px 22px; border-radius: 999px; background: rgb(255, 255, 255); color: var(--ink); font-weight: 700; text-decoration: none; border: 0px; font-size: 15px; cursor: pointer; }
 .btn.red{ background: var(--red); color: rgb(255, 255, 255); }
@@ -361,7 +362,6 @@ h2.big::after{ content: ""; display: block; width: 64px; height: 9px; margin-top
   <nav>
     <div class="dd"><a href="#city">City ▾</a><div><div><a href="#city">City collections</a><a href="#city">Voor je zaak</a></div></div></div>
     <div class="dd"><a href="#events">Events ▾</a><div><div><a href="#events">Product launches</a><a href="#events">Store openings</a><a href="#events">Feesten &amp; bruiloften</a></div></div></div>
-    <a href="#formules">Formules</a>
     <a href="#prints">Prints</a>
     <a class="cta" href="#offerte">Offerte →</a>
   </nav>
@@ -426,7 +426,7 @@ h2.big::after{ content: ""; display: block; width: 64px; height: 9px; margin-top
       <h2>PRINTSY. <span>City</span></h2>
       <p class="lead">A lasting experience at your location. <span class="mt">Een machine in jouw winkel of zaak, met de collectie van jouw stad.</span></p>
       <ul class="ticks"><li>Machine op jouw locatie, wij doen de rest</li><li>We vullen aan, onderhouden en cureren de collectie</li><li>Optie: een design volledig in jouw stijl</li></ul>
-      <div class="citylist"><em>Collecties in</em><span>Antwerpen</span><span>Gent</span><span>Brussel</span><span>Knokke</span></div>
+      <p class="price">Eenmalige fee voor design + machine · daarna maandelijks</p><div class="citylist"><em>Collecties in</em><span>Antwerpen</span><span>Gent</span><span>Brussel</span><span>Knokke</span></div>
       <a class="btn red" href="#offerte" data-pick="city">Machine voor je zaak <span class="ar">→</span></a>
     </div>
     <div class="visual rv"><div class="mapbox" data-map style="inset:0"></div></div>
@@ -443,7 +443,7 @@ h2.big::after{ content: ""; display: block; width: 64px; height: 9px; margin-top
       <div class="eyebrow">Voor je event</div>
       <h2>PRINTSY. <span>Events</span></h2>
       <p class="lead">A unique experience for special moments. <span class="mt">Een machine volledig in jouw stijl, voor één dag of één week.</span></p>
-      <div class="outs"><span><i style="background-image:url(media/client/c-lucky.jpg)"></i>Mini prints</span><span><i style="background-image:url(media/client/c-stickers.jpg)"></i>Stickers</span><span><i style="background-image:url(media/client/c-tattoo.jpg)"></i>Tijdelijke tattoos</span></div>
+      <p class="price">Basispakket + personalisatie · voorschot via Stripe</p><div class="outs"><span><i style="background-image:url(media/client/c-lucky.jpg)"></i>Mini prints</span><span><i style="background-image:url(media/client/c-stickers.jpg)"></i>Stickers</span><span><i style="background-image:url(media/client/c-tattoo.jpg)"></i>Tijdelijke tattoos</span></div>
       <ul class="ticks"><li>Product launches, store openings, feesten, bruiloften</li><li>Basispakket + personalisatie-opties</li><li>Boek met een voorschot, de rest na bevestiging</li></ul>
       <p style="margin-top:26px"><a class="btn red" href="#offerte" data-pick="events">Plan je event <span class="ar">→</span></a></p>
     </div>
@@ -478,26 +478,7 @@ h2.big::after{ content: ""; display: block; width: 64px; height: 9px; margin-top
 </section>
 
 <!-- FORMULES -->
-<section id="formules">
-  <div class="wrap">
-    <div class="eyebrow">Formules</div>
-    <h2>Kies je <span>Printsy.</span></h2>
-    <div class="form">
-      <div class="fcard c rv">
-        <h3>PRINTSY. <span>City</span></h3>
-        <div class="price">eenmalige fee voor design + machine · daarna maandelijks</div>
-        <ul class="ticks" style="color:var(--ink)"><li>Machine blijvend op jouw locatie</li><li>Aanvullen en onderhoud inbegrepen</li><li>Collectie van jouw stad of een eigen design</li><li>Jij kiest: bezoekers betalen €2, of jij koopt kaartjes aan</li></ul>
-        <p style="margin-top:26px"><a class="btn red" href="#offerte" data-pick="city">Prijs aanvragen <span class="ar">→</span></a></p>
-      </div>
-      <div class="fcard e rv">
-        <h3>PRINTSY. <span>Events</span></h3>
-        <div class="price">basispakket + personalisatie · voorschot via Stripe</div>
-        <ul class="ticks" style="color:var(--ink)"><li>Machine voor jouw event, geleverd en opgehaald</li><li>Prints, stickers of tattoos in jouw stijl</li><li>Machine-design volledig gepersonaliseerd</li><li>Bijvullen tijdens drukke events</li></ul>
-        <p style="margin-top:26px"><a class="btn red" href="#offerte" data-pick="events">Prijs aanvragen <span class="ar">→</span></a></p>
-      </div>
-    </div>
-  </div>
-</section>
+
 
 <!-- FAQ -->
 <section id="faq" style="padding-top:40px">
