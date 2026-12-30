@@ -1,0 +1,146 @@
+<!doctype html><html lang="nl"><head><meta charset="utf-8"><title>Printsy · simpelere hero</title>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=DM+Sans:wght@400;500;700&family=Space+Mono&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}body{font-family:'DM Sans';background:#e9e1d6;color:#2A1A20}
+.lab{font:12px 'Space Mono';padding:26px 30px 10px}.lab b{font-weight:700}
+.s{position:relative;height:760px;overflow:hidden;margin:0 30px;border-radius:24px;background:#F7F1E8}
+.nav{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:22px 34px;z-index:5}
+.wm{font:30px 'Bagel Fat One';color:#B10439}.nl{display:flex;gap:26px;font-size:15px;font-weight:500;align-items:center}
+.dd{position:relative}.dd i{font-style:normal;font-size:11px;margin-left:4px}
+.menu{position:absolute;top:34px;left:-18px;width:300px;background:#fff;border-radius:16px;padding:8px;box-shadow:0 20px 40px -18px rgba(43,15,22,.4)}
+.menu a{display:block;padding:12px 14px;border-radius:10px;color:#2A1A20;text-decoration:none}.menu a:hover,.menu a.on{background:#F3ECE6}
+.menu b{display:block;color:#B10439;font-size:15px}.menu small{font-size:13px;color:#5E4C53}
+.cta{background:#B10439;color:#fff;padding:11px 18px;border-radius:99px;font-weight:700;font-size:14px}
+.btn{display:inline-block;padding:14px 22px;border-radius:99px;font-weight:700;font-size:15px}.r{background:#B10439;color:#fff}.g{border:2px solid #2A1A20;color:#2A1A20;margin-left:10px}
+h1{font:96px/.95 'Bagel Fat One';color:#B10439;letter-spacing:-.01em}h1 em{font-style:normal;color:#E0164F}
+.sub{font-size:19px;color:#5E4C53;margin:18px 0 28px}
+/* S1 */
+.a .mid{position:absolute;left:0;right:0;top:170px;text-align:center}
+.a .cats{position:absolute;left:90px;right:90px;bottom:50px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.ct{border-radius:20px;padding:22px 24px;display:flex;justify-content:space-between;align-items:end;min-height:150px;color:#fff;background:center/cover;position:relative;overflow:hidden}
+.cat::before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 30%,rgba(43,15,22,.75))}
+.ct *{position:relative}.ct b{font:26px 'Bagel Fat One';display:block}.ct small{font-size:14px;opacity:.9}.ct span{font-size:22px}
+/* S2 */
+.b .mid{position:absolute;left:0;right:0;top:150px;text-align:center}
+.b .frame{position:absolute;left:180px;right:180px;bottom:-60px;height:330px;border-radius:26px;overflow:hidden}
+.b .frame video{width:100%;height:100%;object-fit:cover}
+/* S3 */
+.c .l{position:absolute;left:70px;top:140px;width:640px}.c h1{font-size:78px}.c .list a{padding:14px 4px}
+.c .list{margin-top:34px;border-top:1px solid #e0d4c8}
+.c .list a{display:flex;justify-content:space-between;align-items:center;padding:18px 4px;border-bottom:1px solid #e0d4c8;text-decoration:none;color:#2A1A20}
+.c .list b{font:24px 'Bagel Fat One';color:#B10439}.c .list small{display:block;font-size:14px;color:#5E4C53;margin-top:3px}.c .list span{font-size:22px;color:#B10439}
+.c .ph{position:absolute;right:34px;top:96px;bottom:34px;width:540px;border-radius:26px;background:url(../media/kmska.jpg) center/cover}
+
+.s{background:#fff}.mono{font:15px 'Space Mono';color:#B10439;letter-spacing:.04em}
+h1.wm2{margin-bottom:22px;font:150px/.9 'Bagel Fat One';color:#B10439;letter-spacing:-.02em}
+.vid{position:relative;overflow:hidden}.vid video,.vid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tag{position:absolute;z-index:3;background:#fff;color:#B10439;border-radius:14px;padding:10px 14px;font:700 15px 'DM Sans';box-shadow:0 10px 20px -10px rgba(0,0,0,.4)}.tag small{display:block;font:11px 'Space Mono';color:#5E4C53;font-weight:400}
+.ast{position:absolute;font:60px 'Bagel Fat One';color:#B10439}
+
+.ct b{font:44px/1 'Bagel Fat One';color:#B10439;display:block}.ct b span{color:#ACCBF9}.ct i{display:block;font-size:17px;margin:8px 0 10px;color:#2A1A20}.ct p{font-size:15px;color:#5E4C53;line-height:1.5}.ct .go{display:inline-block;margin-top:14px;font-weight:700;color:#B10439;border-bottom:2px solid}
+.wht .ct b,.wht .ct i,.wht .ct p,.wht .ct .go{color:#fff}.wht .ct b span{color:#ACCBF9}
+
+
+.map{position:absolute;inset:0;width:100%;height:100%}.map .land{fill:#F7F1E8;stroke:#B10439;stroke-width:2}.map .sea{fill:#d9e7fc}.map .route{fill:none;stroke:#B10439;stroke-width:2.5;stroke-dasharray:6 7}
+.pn{position:absolute;transform:translate(-50%,-100%);background:#B10439;color:#fff;border-radius:99px;padding:5px 11px;font:13px 'Bagel Fat One';white-space:nowrap;z-index:3}.pn i{display:none}.pn::after{content:"";position:absolute;left:50%;bottom:-6px;margin-left:-5px;border:5px solid transparent;border-top-color:#B10439}.pn.bg{font-size:16px;padding:7px 14px}
+.cname{font:40px/1 'Bagel Fat One';color:#B10439}.cname span{color:#7FA6E6}.csub{font-size:16px;color:#2A1A20;margin:6px 0 0;font-style:italic}.cgo{display:inline-block;margin-top:12px;font-weight:700;color:#B10439;border-bottom:2px solid}
+.bub{position:absolute;border-radius:50%;overflow:hidden;box-shadow:0 0 0 7px #fff,0 18px 30px -12px rgba(43,15,22,.5);z-index:4}.bub .vid{position:absolute;inset:0}
+.pc{position:absolute;background:#fff;padding:8px 8px 26px;box-shadow:0 16px 28px -14px rgba(43,15,22,.5);z-index:4}.pc div{width:100%;height:100%;background:center/cover}
+
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:10px 30px 30px}.pan{position:relative;height:440px;border-radius:26px;overflow:hidden;padding:28px}.lab2{font:12px 'Space Mono';padding:0 4px 8px}.lab2 b{font-weight:700}
+.city{background:#ACCBF9}.city .mapw{position:absolute;left:20px;right:150px;top:90px;bottom:20px}.ev{background:#F7F1E8}
+.ink{stroke:#B10439;stroke-width:2.5;fill:none;stroke-linecap:round;stroke-linejoin:round}.dash{stroke-dasharray:6 7}
+.fill{fill:#fff;stroke:#B10439;stroke-width:2}
+.tg{position:absolute;transform:translate(-50%,-50%);background:#B10439;color:#fff;border-radius:99px;padding:5px 11px;font:13px 'Bagel Fat One';white-space:nowrap;z-index:3}.tg.b{background:#ACCBF9;color:#B10439}
+.cal{position:absolute;left:40px;top:130px;width:360px;background:#fff;border-radius:18px;padding:16px;box-shadow:0 18px 30px -18px rgba(43,15,22,.35)}.cal .hd{display:flex;justify-content:space-between;font:13px 'Space Mono';color:#B10439;margin-bottom:10px}.cal .cg{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.cal .cg span{height:30px;border-radius:8px;background:#F3ECE6;font:11px 'Space Mono';color:#5E4C53;display:grid;place-items:center}.cal .cg .on{background:#B10439;color:#fff}
+.tix{position:absolute;width:300px;height:150px;background:#fff;border-radius:16px;box-shadow:0 18px 30px -16px rgba(43,15,22,.4);display:grid;grid-template-columns:1fr 80px;-webkit-mask:radial-gradient(circle 12px at 220px 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 12px at 220px 100%,#0000 98%,#000) bottom/100% 51% no-repeat}
+.tix .a{padding:18px 20px;border-right:2px dashed #e0d4c8}.tix .a small{font:11px 'Space Mono';color:#5E4C53;display:block}.tix .a b{font:26px/1.05 'Bagel Fat One';color:#B10439;display:block;margin:6px 0}.tix .z{display:grid;place-items:center;font:11px 'Space Mono';color:#B10439;writing-mode:vertical-rl}
+.cf{position:absolute;width:10px;height:16px;border-radius:2px}
+.fan{position:absolute;background:#fff;padding:8px 8px 26px;box-shadow:0 14px 24px -12px rgba(43,15,22,.45)}.fan div{width:100%;height:100%;background:center/cover}.fan em{position:absolute;left:0;right:0;bottom:6px;text-align:center;font:11px 'Space Mono';font-style:normal;color:#B10439}
+.spot{position:absolute;left:50%;top:-40px;width:420px;height:520px;margin-left:-210px;background:radial-gradient(ellipse at 50% 100%,rgba(255,255,255,.95),rgba(255,255,255,0) 60%);clip-path:polygon(42% 0,58% 0,100% 100%,0 100%)}
+.mach{position:absolute;left:50%;bottom:-80px;height:300px;transform:translateX(-50%);z-index:2}
+
+.out{position:absolute;background:#fff;padding:6px 6px 22px;box-shadow:0 14px 24px -12px rgba(43,15,22,.45);z-index:4}.out div{width:100%;height:100%;background:center/cover}.out em{position:absolute;left:0;right:0;bottom:4px;text-align:center;font:11px 'Space Mono';font-style:normal;color:#B10439}
+.rnd{position:absolute;border-radius:50%;overflow:hidden;box-shadow:0 0 0 6px #fff,0 14px 24px -12px rgba(43,15,22,.45);background:center/cover;z-index:4}
+.mc2{position:absolute;z-index:3}.mc2 img{width:100%;display:block}
+.ln{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.venue{position:absolute;font:12px 'Space Mono';color:#5E4C53}
+
+.tape{position:absolute;width:60px;height:20px;background:rgba(172,203,249,.8);top:-10px;left:50%;margin-left:-30px;transform:rotate(-4deg)}
+.orbit{position:absolute;border:2px dashed #B10439;border-radius:50%;opacity:.6}
+.bubble{position:absolute;background:#fff;border-radius:18px;padding:12px 16px;font:15px 'DM Sans';color:#2A1A20;box-shadow:0 12px 22px -12px rgba(43,15,22,.4);z-index:5}.bubble b{color:#B10439}.bubble::after{content:"";position:absolute;left:24px;bottom:-9px;border:9px solid transparent;border-top-color:#fff;border-bottom:0}
+.rcp{position:absolute;background:#fff;padding:18px 20px;font:13px/1.9 'Space Mono';color:#2A1A20;box-shadow:0 14px 24px -14px rgba(43,15,22,.45);-webkit-mask:radial-gradient(circle 6px at 50% 100%,#0000 98%,#000) 0 0/16px 100%}.rcp b{font:20px 'Bagel Fat One';color:#B10439;display:block;margin-bottom:4px}.rcp .rr{display:flex;justify-content:space-between;gap:20px;border-bottom:1px dashed #ddd}
+.arrow{position:absolute;font:34px 'Bagel Fat One';color:#B10439}
+
+.mapw{position:absolute;left:20px;right:150px;top:90px;bottom:20px}.ev{background:#F7F1E8}
+.ink{stroke:#B10439;stroke-width:2.5;fill:none;stroke-linecap:round;stroke-linejoin:round}.dash{stroke-dasharray:6 7}
+.fill{fill:#fff;stroke:#B10439;stroke-width:2}
+.tg{position:absolute;transform:translate(-50%,-50%);background:#B10439;color:#fff;border-radius:99px;padding:5px 11px;font:13px 'Bagel Fat One';white-space:nowrap;z-index:3}.tg.b{background:#ACCBF9;color:#B10439}
+.cal{position:absolute;left:40px;top:130px;width:360px;background:#fff;border-radius:18px;padding:16px;box-shadow:0 18px 30px -18px rgba(43,15,22,.35)}.cal .hd{display:flex;justify-content:space-between;font:13px 'Space Mono';color:#B10439;margin-bottom:10px}.cal .cg{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.cal .cg span{height:30px;border-radius:8px;background:#F3ECE6;font:11px 'Space Mono';color:#5E4C53;display:grid;place-items:center}.cal .cg .on{background:#B10439;color:#fff}
+.tix{position:absolute;width:300px;height:150px;background:#fff;border-radius:16px;box-shadow:0 18px 30px -16px rgba(43,15,22,.4);display:grid;grid-template-columns:1fr 80px;-webkit-mask:radial-gradient(circle 12px at 220px 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 12px at 220px 100%,#0000 98%,#000) bottom/100% 51% no-repeat}
+.tix .a{padding:18px 20px;border-right:2px dashed #e0d4c8}.tix .a small{font:11px 'Space Mono';color:#5E4C53;display:block}.tix .a b{font:26px/1.05 'Bagel Fat One';color:#B10439;display:block;margin:6px 0}.tix .z{display:grid;place-items:center;font:11px 'Space Mono';color:#B10439;writing-mode:vertical-rl}
+.cf{position:absolute;width:10px;height:16px;border-radius:2px}
+.fan{position:absolute;background:#fff;padding:8px 8px 26px;box-shadow:0 14px 24px -12px rgba(43,15,22,.45)}.fan div{width:100%;height:100%;background:center/cover}.fan em{position:absolute;left:0;right:0;bottom:6px;text-align:center;font:11px 'Space Mono';font-style:normal;color:#B10439}
+.spot{position:absolute;left:50%;top:-40px;width:420px;height:520px;margin-left:-210px;background:radial-gradient(ellipse at 50% 100%,rgba(255,255,255,.95),rgba(255,255,255,0) 60%);clip-path:polygon(42% 0,58% 0,100% 100%,0 100%)}
+.mach{position:absolute;left:50%;bottom:-80px;height:300px;transform:translateX(-50%);z-index:2}
+
+.out{position:absolute;background:#fff;padding:6px 6px 22px;box-shadow:0 14px 24px -12px rgba(43,15,22,.45);z-index:4}.out div{width:100%;height:100%;background:center/cover}.out em{position:absolute;left:0;right:0;bottom:4px;text-align:center;font:11px 'Space Mono';font-style:normal;color:#B10439}
+.rnd{position:absolute;border-radius:50%;overflow:hidden;box-shadow:0 0 0 6px #fff,0 14px 24px -12px rgba(43,15,22,.45);background:center/cover;z-index:4}
+.mc2{position:absolute;z-index:3}.mc2 img{width:100%;display:block}
+.ln{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.venue{position:absolute;font:12px 'Space Mono';color:#5E4C53}
+
+.tape{position:absolute;width:60px;height:20px;background:rgba(172,203,249,.8);top:-10px;left:50%;margin-left:-30px;transform:rotate(-4deg)}
+.orbit{position:absolute;border:2px dashed #B10439;border-radius:50%;opacity:.6}
+.bubble{position:absolute;background:#fff;border-radius:18px;padding:12px 16px;font:15px 'DM Sans';color:#2A1A20;box-shadow:0 12px 22px -12px rgba(43,15,22,.4);z-index:5}.bubble b{color:#B10439}.bubble::after{content:"";position:absolute;left:24px;bottom:-9px;border:9px solid transparent;border-top-color:#fff;border-bottom:0}
+.rcp{position:absolute;background:#fff;padding:18px 20px;font:13px/1.9 'Space Mono';color:#2A1A20;box-shadow:0 14px 24px -14px rgba(43,15,22,.45);-webkit-mask:radial-gradient(circle 6px at 50% 100%,#0000 98%,#000) 0 0/16px 100%}.rcp b{font:20px 'Bagel Fat One';color:#B10439;display:block;margin-bottom:4px}.rcp .rr{display:flex;justify-content:space-between;gap:20px;border-bottom:1px dashed #ddd}
+.arrow{position:absolute;font:34px 'Bagel Fat One';color:#B10439}
+
+.ig{position:absolute;background:#fff;border-radius:16px;box-shadow:0 18px 30px -16px rgba(43,15,22,.45);overflow:hidden;z-index:2}.ig .h{display:flex;align-items:center;gap:8px;padding:8px 10px;font:12px 'DM Sans';font-weight:700}.ig .h i{width:24px;height:24px;border-radius:50%;background:#B10439}.ig .p{background:center/cover}.ig .f{padding:8px 10px;font-size:12px}
+.st{display:flex;gap:12px;position:absolute;z-index:3}.st div{width:58px;height:58px;border-radius:50%;background:center/cover;box-shadow:0 0 0 3px #fff,0 0 0 5px #B10439}
+.bento{position:absolute;left:30px;right:30px;top:140px;bottom:26px;display:grid;grid-template-columns:1.4fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:10px}.bento div{border-radius:16px;background:center/cover;position:relative}.bento div:first-child{grid-row:span 2}.bento span{position:absolute;left:10px;bottom:10px}
+.call{position:absolute;font:12px 'Space Mono';color:#B10439;z-index:5}
+.die{position:absolute;border-radius:16px;background:center/cover;box-shadow:0 0 0 5px #fff,0 10px 20px -8px rgba(43,15,22,.5);z-index:4}
+.env{position:absolute;left:300px;top:250px;width:300px;height:170px;background:#d8b98f;border-radius:8px;z-index:3;clip-path:polygon(0 0,50% 45%,100% 0,100% 100%,0 100%)}.envb{position:absolute;left:300px;top:250px;width:300px;height:170px;background:#c9a67a;border-radius:8px;z-index:1}
+
+.mapw{position:absolute;left:20px;right:150px;top:90px;bottom:20px}
+.vmask{position:absolute;inset:0;-webkit-mask:url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20500%20420%22%3E%3Cpath%20d%3D%22M40%20120%20L95%2085%20L118%2078%20L150%2095%20L185%2070%20L215%2078%20L240%2055%20L268%2062%20L290%2040%20L320%2058%20L350%2048%20L372%2072%20L395%2070%20L410%2095%20L400%20120%20L425%20135%20L455%20150%20L470%20190%20L455%20225%20L470%20255%20L445%20275%20L430%20300%20L440%20340%20L415%20385%20L385%20370%20L375%20330%20L340%20315%20L320%20290%20L285%20300%20L265%20270%20L230%20262%20L210%20240%20L170%20232%20L140%20205%20L110%20200%20L90%20175%20L60%20160%20Z%22/%3E%3C/svg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20500%20420%22%3E%3Cpath%20d%3D%22M40%20120%20L95%2085%20L118%2078%20L150%2095%20L185%2070%20L215%2078%20L240%2055%20L268%2062%20L290%2040%20L320%2058%20L350%2048%20L372%2072%20L395%2070%20L410%2095%20L400%20120%20L425%20135%20L455%20150%20L470%20190%20L455%20225%20L470%20255%20L445%20275%20L430%20300%20L440%20340%20L415%20385%20L385%20370%20L375%20330%20L340%20315%20L320%20290%20L285%20300%20L265%20270%20L230%20262%20L210%20240%20L170%20232%20L140%20205%20L110%20200%20L90%20175%20L60%20160%20Z%22/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.vmask::after{content:"";position:absolute;inset:0;background:rgba(172,203,249,.25)}
+.shp{position:absolute;overflow:hidden;z-index:3}
+.msil{clip-path:polygon(4% 0,96% 0,100% 2%,100% 94%,62% 94%,62% 100%,38% 100%,38% 94%,0 94%,0 2%);}.msil::after{content:"";position:absolute;left:0;right:0;top:56%;height:4px;background:#fff}.knob{position:absolute;width:44px;height:44px;border-radius:50%;background:radial-gradient(#fff 30%,#c9c9c9);box-shadow:0 0 0 3px #fff;z-index:4}
+.msil{clip-path:polygon(4% 0,96% 0,100% 2%,100% 94%,62% 94%,62% 100%,38% 100%,38% 94%,0 94%,0 2%);}.msil::after{content:"";position:absolute;left:0;right:0;top:56%;height:4px;background:#fff}.knob{position:absolute;width:44px;height:44px;border-radius:50%;background:radial-gradient(#fff 30%,#c9c9c9);box-shadow:0 0 0 3px #fff;z-index:4}
+.tick{-webkit-mask:radial-gradient(circle 18px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 18px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat;border-radius:14px}
+.badge{clip-path:polygon(100.0% 50.0%,90.9% 59.3%,95.0% 71.7%,82.8% 76.2%,81.2% 89.1%,68.2% 87.8%,61.1% 98.7%,50.0% 92.0%,38.9% 98.7%,31.8% 87.8%,18.8% 89.1%,17.2% 76.2%,5.0% 71.7%,9.1% 59.3%,0.0% 50.0%,9.1% 40.7%,5.0% 28.3%,17.2% 23.8%,18.8% 10.9%,31.8% 12.2%,38.9% 1.3%,50.0% 8.0%,61.1% 1.3%,68.2% 12.2%,81.2% 10.9%,82.8% 23.8%,95.0% 28.3%,90.9% 40.7%)}
+.disco::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.35) 1px,transparent 1px) 0 0/22px 22px,linear-gradient(rgba(255,255,255,.35) 1px,transparent 1px) 0 0/22px 22px,radial-gradient(circle at 30% 25%,rgba(255,255,255,.55),transparent 45%)}
+.ball{border-radius:50% 50% 48% 48%/55% 55% 45% 45%}
+.call2{position:absolute;font:12px 'Space Mono';color:#B10439;z-index:6}
+
+.ev{background:#fff}.ev .tg{transform:translateX(-50%)}
+.hero{position:relative;height:900px;overflow:hidden;margin-bottom:40px}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:22px 30px;position:relative;z-index:9}.lk{display:flex;gap:26px;align-items:center;font:600 15px DM Sans}.lk b{padding:10px 18px;border-radius:99px}
+.duo{display:grid;grid-template-columns:678px 678px;gap:24px;padding:0 30px}
+.ev .tg{transform:translateX(-50%);z-index:7}
+.ttl{font:84px/0.95 'Bagel Fat One';color:#B10439;letter-spacing:-1px}.ttl span{color:#ACCBF9}
+.lead{font:19px/1.5 DM Sans;color:#5E4C53}
+.mlab{position:absolute;left:30px;bottom:12px;font:12px Space Mono;color:#5E4C53;z-index:9}
+.slog{text-align:center;font:100px/0.95 'Bagel Fat One';color:#B10439;letter-spacing:-2px}.slog span{color:#7FA6E6}.sub{text-align:center;font:19px DM Sans;color:#5E4C53;margin-top:12px}
+.fly{position:absolute;border-radius:12px;background:center/cover #fff;box-shadow:0 0 0 5px #fff,0 14px 24px -12px rgba(43,15,22,.5);z-index:6}
+.cn{font:34px 'Bagel Fat One';color:#B10439}.cn span{color:#7FA6E6}.cs{font:italic 15px DM Sans;color:#5E4C53}.cg{font:700 14px DM Sans;color:#B10439;border-bottom:2px solid}
+.abs{position:absolute}
+
+.stage{position:relative;height:900px;overflow:hidden;background:#2B0F16}
+.side{position:absolute;inset:0;transition:clip-path .9s cubic-bezier(.7,0,.2,1)}
+.sc{clip-path:polygon(0 0,56% 0,44% 100%,0 100%)}.se{clip-path:polygon(56% 0,100% 0,100% 100%,44% 100%)}
+.open-city .sc{clip-path:polygon(0 0,120% 0,100% 100%,0 100%)}.open-city .se{clip-path:polygon(120% 0,100% 0,100% 100%,100% 100%)}
+.open-events .se{clip-path:polygon(0 0,100% 0,100% 100%,-20% 100%)}.open-events .sc{clip-path:polygon(0 0,0 0,-20% 100%,0 100%)}
+.home{position:absolute;left:0;right:0;top:250px;text-align:center;z-index:5;transition:opacity .4s,transform .5s}
+.open-city .home,.open-events .home{opacity:0;transform:translateY(-30px);pointer-events:none}
+.info{position:absolute;inset:90px 60px 40px;display:flex;align-items:center;justify-content:space-between;gap:40px;z-index:6;opacity:0;transform:translateY(30px);transition:opacity .5s .5s,transform .6s .5s;pointer-events:none}
+.open-city #i-city,.open-events #i-events{opacity:1;transform:none;pointer-events:auto}
+.info ul{list-style:none;padding:0;margin:0;font:18px/1.5 DM Sans;color:#fff}.info li{padding:8px 0 8px 30px;position:relative;border-bottom:1px solid rgba(255,255,255,.2)}.info li::before{content:"✦";position:absolute;left:0;color:#ACCBF9}
+.back{background:none;border:0;color:#fff;font:13px Space Mono;cursor:pointer;padding:0;margin-bottom:20px}
+.b1{background:#B10439;color:#fff;padding:14px 24px;border-radius:99px;font:700 15px DM Sans}.b2{background:#fff;color:#B10439;padding:14px 24px;border-radius:99px;font:700 15px DM Sans}
+.itxt{max-width:560px}.pill{cursor:pointer}
+</style></head><body style="background:#e9e1d6;margin:0"><div class="lab" style="padding:14px 30px"><b>INTERACTIEF</b> — klik op een pil; "← terug" brengt je terug</div><div class="stage "><div class="side sc"><video src="../media/client/kar.mp4" poster="../media/client/kar-poster.jpg" autoplay muted loop playsinline style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.6"></video><div class="abs" style="inset:0;background:rgba(172,203,249,.3)"></div></div><div class="side se"><video src="../media/client/cafe.mp4" poster="../media/client/cafe-poster.jpg" autoplay muted loop playsinline style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55"></video></div><div class="nav" style="color:#fff"><span style="font:30px Bagel Fat One;color:#fff">printsy.</span><span class="lk">City ▾<span>Events ▾</span><span>Formules</span><span>Prints</span><b style="background:#fff;color:#B10439">Offerte →</b></span></div><div class="home"><div class="slog" style="color:#fff;font-size:120px">Small prints.<br><span style="color:#ACCBF9">Big surprises.</span></div><div style="display:flex;justify-content:center;gap:24px;margin-top:46px"><div class="pill" data-o="open-city"><div style="display:flex;align-items:center;gap:16px;background:#ACCBF9;border-radius:99px;padding:10px 30px 10px 10px;box-shadow:0 18px 30px -18px rgba(0,0,0,.6)"><div style="width:84px;height:84px;border-radius:50%;background:url(../media/client/kar-poster.jpg) center/cover"></div><div style="text-align:left"><div style="font:26px Bagel Fat One;color:#B10439">PRINTSY. <span style="color:#fff">City</span></div><div style="font:italic 14px DM Sans;color:#5E4C53">A lasting experience at your location.</div></div><b style="font-size:26px;color:#B10439;margin-left:10px">→</b></div></div><div class="pill" data-o="open-events"><div style="display:flex;align-items:center;gap:16px;background:#fff;border-radius:99px;padding:10px 30px 10px 10px;box-shadow:0 18px 30px -18px rgba(0,0,0,.6)"><div style="width:84px;height:84px;border-radius:50%;background:url(../media/client/cafe-poster.jpg) center/cover"></div><div style="text-align:left"><div style="font:26px Bagel Fat One;color:#B10439">PRINTSY. <span style="color:#7FA6E6">Events</span></div><div style="font:italic 14px DM Sans;color:#5E4C53">A unique experience for special moments.</div></div><b style="font-size:26px;color:#B10439;margin-left:10px">→</b></div></div></div></div>
+<div class="info" id="i-city"><div class="itxt"><button class="back">← terug</button><div style="font:64px/1 Bagel Fat One;color:#fff">PRINTSY. <span style="color:#ACCBF9">City</span></div><div style="font:italic 20px DM Sans;color:#F7F1E8;margin:10px 0 24px">A lasting experience at your location.</div><ul><li>Een Printsy-machine op jouw locatie</li><li>Wij vullen aan, onderhouden en cureren de collectie</li><li>Een eigen design in jouw stijl is mogelijk</li><li>Ideaal voor musea, winkels, horeca en citymarketing</li></ul><div style="font:13px Space Mono;color:#ACCBF9;margin:22px 0">Antwerpen · Gent · Brussel · Knokke</div><div style="display:flex;gap:12px"><b class="b1">Ontdek City →</b><b class="b2">Vraag offerte</b></div></div><div class="ivis"><div style="position:relative;width:620px;height:440px;border-radius:28px;background:#ACCBF9;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.7)"><div style="position:absolute;left:-20px;top:0px;width:678px;height:440px;transform:scale(1);transform-origin:0 0"><div style="position:absolute;inset:0;background:none;height:440px;padding:0" class="pan city"><div class="mapw" style="right:60px"><div class="vmask"><video src="../media/client/kar.mp4" poster="../media/client/kar-poster.jpg" autoplay muted loop playsinline style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video></div><svg class="map" viewBox="0 0 500 420"><path d="M40 120 L95 85 L118 78 L150 95 L185 70 L215 78 L240 55 L268 62 L290 40 L320 58 L350 48 L372 72 L395 70 L410 95 L400 120 L425 135 L455 150 L470 190 L455 225 L470 255 L445 275 L430 300 L440 340 L415 385 L385 370 L375 330 L340 315 L320 290 L285 300 L265 270 L230 262 L210 240 L170 232 L140 205 L110 200 L90 175 L60 160 Z" fill="none" stroke="#B10439" stroke-width="2.5"/><path class="route" d="M120 95 Q170 120 205 150 T300 100 Q310 160 290 205"/></svg><span class="pn" style="left:24%;top:22%">Knokke</span><span class="pn" style="left:41%;top:36%">Gent</span><span class="pn" style="left:60%;top:24%">Antwerpen</span><span class="pn" style="left:58%;top:49%">Brussel</span></div></div></div></div></div></div>
+<div class="info" id="i-events"><div class="itxt"><button class="back">← terug</button><div style="font:64px/1 Bagel Fat One;color:#fff">PRINTSY. <span style="color:#ACCBF9">Events</span></div><div style="font:italic 20px DM Sans;color:#F7F1E8;margin:10px 0 24px">A unique experience for special moments.</div><ul><li>Mini prints, stickers én tijdelijke tattoos</li><li>Machine volledig in jouw huisstijl</li><li>Basispakket + personalisatie-opties</li><li>Voor launches, store openings, feesten en bruiloften</li></ul><div style="font:13px Space Mono;color:#ACCBF9;margin:22px 0">€2 = 1 verrassing · voorschot via Stripe</div><div style="display:flex;gap:12px"><b class="b1">Ontdek Events →</b><b class="b2">Vraag offerte</b></div></div><div class="ivis"><div style="position:relative;width:620px;height:440px;border-radius:28px;background:#fff;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.7)"><div style="position:absolute;left:-20px;top:0px;width:678px;height:440px;transform:scale(1);transform-origin:0 0"><div style="position:absolute;inset:0;background:none;height:440px;padding:0" class="pan ev"><div class="knob" style="left:132px;top:322px;width:34px;height:34px"></div><div class="knob" style="left:174px;top:322px;width:34px;height:34px"></div><div class="shp msil" style="left:110px;top:130px;width:120px;height:250px"><video src="../media/client/cafe.mp4" poster="../media/client/cafe-poster.jpg" autoplay muted loop playsinline style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video></div><span class="tg" style="left:170px;top:400px">print</span><div class="knob" style="left:292px;top:322px;width:34px;height:34px"></div><div class="knob" style="left:334px;top:322px;width:34px;height:34px"></div><div class="shp msil" style="left:270px;top:130px;width:120px;height:250px"><video src="../media/step-draai.mp4" poster="../media/step-draai-poster.jpg" autoplay muted loop playsinline style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video></div><span class="tg b" style="left:330px;top:400px">sticker</span><div class="knob" style="left:452px;top:322px;width:34px;height:34px"></div><div class="knob" style="left:494px;top:322px;width:34px;height:34px"></div><div class="shp msil" style="left:430px;top:130px;width:120px;height:250px"><video src="../media/opening.mp4" poster="../media/opening-poster.jpg" autoplay muted loop playsinline style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video></div><span class="tg" style="left:490px;top:400px">tattoo</span><div class="rnd" style="left:232px;top:115px;width:56px;height:56px;z-index:6;background-image:url(../media/client/c-lucky.jpg)"></div><div class="rnd" style="left:392px;top:115px;width:56px;height:56px;z-index:6;background-image:url(../media/client/c-stickers.jpg)"></div><div class="rnd" style="left:552px;top:115px;width:56px;height:56px;z-index:6;background-image:url(../media/client/c-tattoo.jpg)"></div></div></div></div></div></div></div><script>document.querySelectorAll('.stage').forEach(s=>{s.querySelectorAll('.pill').forEach(p=>p.onclick=()=>{s.classList.remove('open-city','open-events');s.classList.add(p.dataset.o)});s.querySelectorAll('.back').forEach(b=>b.onclick=()=>s.classList.remove('open-city','open-events'))})</script></body></html>
