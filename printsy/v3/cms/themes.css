@@ -1,0 +1,64 @@
+/* Printsy · totaalthema's en kleurrollen.
+   Het thema staat op <html data-theme="...">. Kleuren zijn CSS-variabelen
+   die het CMS kan overschrijven: --c-accent (titelaccent), --c-btn (hoofdknop),
+   --c-frame (rand/achtergrond van de hero). */
+:root{--c-accent:#E0164F;--c-btn:#E0164F;--c-frame:#ACCBF9}
+.hero h1 em.hot{color:var(--c-accent)!important}
+.hero .ctas .btn:not(.ghost){background:var(--c-btn)!important}
+.hero{background:var(--c-frame)!important}
+.hero .tmach{display:none}
+
+/* ---------- Thema 2 · Zacht: video vloeit over in crème ---------- */
+html[data-theme=zacht] .hero{--f:0px;background:#F7F1E8!important;color:#B10439}
+html[data-theme=zacht] .hero video.bg{clip-path:none;filter:blur(4px) brightness(1)}
+html[data-theme=zacht] .hero::after{inset:0!important;border-radius:0;background:linear-gradient(180deg,rgba(247,241,232,.1) 0%,rgba(247,241,232,.8) 38%,#F7F1E8 62%)!important}
+html[data-theme=zacht] .hero h1{color:#B10439}
+html[data-theme=zacht] .hero .eyebrow{color:#B10439;opacity:.8}
+html[data-theme=zacht] .hero .sub,html[data-theme=zacht] .hero .tq,html[data-theme=zacht] .hero .tline{color:#5E4C53}
+html[data-theme=zacht] .hero .tlink{color:#B10439}
+html[data-theme=zacht] .hero .ctas .btn.ghost{color:#2A1A20;border-color:#d9c8c0}
+html[data-theme=zacht] .hero .tabs{background:#fff!important}
+html[data-theme=zacht] .hero .tabs button{color:#2A1A20}
+
+/* ---------- Thema 3 · Instagram: blauw boven, video onder ---------- */
+html[data-theme=instagram] .hero{--f:0px;color:#B10439}
+html[data-theme=instagram] .hero video.bg{clip-path:inset(calc(40px + 58vh) 40px 40px 40px round 40px 40px 0 0);filter:blur(2px) brightness(.85)}
+html[data-theme=instagram] .hero::after{display:none}
+html[data-theme=instagram] .hero h1{color:#B10439}
+html[data-theme=instagram] .hero h1 em.hot{color:var(--c-accent)!important}
+html[data-theme=instagram] .hero .eyebrow{color:#B10439;opacity:.85}
+html[data-theme=instagram] .hero .sub,html[data-theme=instagram] .hero .tq,html[data-theme=instagram] .hero .tline{color:#2A1A20}
+html[data-theme=instagram] .hero .tlink{color:#B10439}
+html[data-theme=instagram] .hero .ctas .btn.ghost{background:#fff;color:#B10439;border-color:#fff}
+html[data-theme=instagram] .hero .tabs{background:rgba(255,255,255,.55)!important}
+html[data-theme=instagram] .hero .tabs button{color:#2A1A20}
+html[data-theme=instagram] .hero .tabs button[aria-selected=true]{background:#B10439!important;color:#fff!important}
+
+/* ---------- Thema 4 · Machine: crème met de echte machine ---------- */
+html[data-theme=machine] .hero{--f:0px;background:#F7F1E8!important;color:#B10439}
+html[data-theme=machine] .hero video.bg{display:none}
+html[data-theme=machine] .hero::after{display:none}
+html[data-theme=machine] .hero h1{color:#B10439}
+html[data-theme=machine] .hero .eyebrow{color:#B10439;opacity:.8}
+html[data-theme=machine] .hero .sub,html[data-theme=machine] .hero .tq,html[data-theme=machine] .hero .tline{color:#5E4C53}
+html[data-theme=machine] .hero .tlink{color:#B10439}
+html[data-theme=machine] .hero .ctas .btn.ghost{color:#2A1A20;border-color:#d9c8c0}
+html[data-theme=machine] .hero .tabs{background:#fff!important}
+html[data-theme=machine] .hero .tabs button{color:#2A1A20}
+html[data-theme=machine] .hero .tmach{display:block;position:relative;height:300px;margin:34px auto 0;max-width:560px;overflow:hidden}
+html[data-theme=machine] .hero .tmach::before{content:'';position:absolute;left:50%;top:40px;width:520px;height:520px;margin-left:-260px;border-radius:50%;background:var(--c-frame)}
+html[data-theme=machine] .hero .tmach img{position:relative;display:block;width:170px;margin:0 auto}
+@media(max-width:760px){html[data-theme=machine] .hero .tmach{height:230px}html[data-theme=machine] .hero .tmach img{width:130px}
+ html[data-theme=instagram] .hero video.bg{clip-path:inset(calc(40px + 74vh) 40px 40px 40px round 32px 32px 0 0)}}
+
+/* menubalk: altijd transparant, kleur volgt wat eronder zit (zie script "hdtone") */
+header,header.solid{background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important}
+header{transition:color .25s}
+header.on-light,header.on-light a,header.on-light .wm,header.on-light button,header.on-light nav a{color:#B10439!important}
+header.on-light a.btn{background:#B10439!important;color:#fff!important}
+header.on-light .burger{background:#B10439!important}
+header.on-dark a.btn{background:#fff!important;color:#2A1A20!important}
+/* bovenaan in het kader: menubalk iets verder van de rand */
+header{transition:color .25s,padding .3s}
+html:not([data-theme]) header:not(.solid),html[data-theme=kader] header:not(.solid){padding:34px 50px}
+@media(max-width:760px){html:not([data-theme]) header:not(.solid),html[data-theme=kader] header:not(.solid){padding:26px 28px}}
