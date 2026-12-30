@@ -271,6 +271,8 @@ footer .logo{font:30px 'Bagel Fat One';color:var(--red)}
   .pn{width:10px;height:10px;border-width:2px}.pn b{font-size:10.5px;padding:3px 7px}.pn.r b{left:13px}.pn.l b{right:13px}.pn.b b{top:14px}
   .back{margin-bottom:16px;font-size:13px;padding:6px 14px 6px 8px}
 }
+.info .ibtn{margin-top:24px}
+@media(max-width:900px){.info .ibtn{margin-top:18px}}
 /* make it yours (uit v2) */
 #yours{.btn{ display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0px 22px; border-radius: 999px; background: rgb(255, 255, 255); color: var(--ink); font-weight: 700; text-decoration: none; border: 0px; font-size: 15px; cursor: pointer; }
 .btn.red{ background: var(--red); color: rgb(255, 255, 255); }
@@ -446,7 +448,7 @@ h2.big::after{ content: ""; display: block; width: 64px; height: 9px; margin-top
       <div class="sub">A lasting experience at your location.</div>
       <ul class="ticks"><li>Een Printsy-machine op jouw locatie</li><li>Wij vullen aan, onderhouden en cureren de collectie</li><li>Een eigen design in jouw stijl is mogelijk</li><li>Voor musea, winkels, horeca en steden</li></ul>
       <div class="meta">Antwerpen · Gent · Brussel · Knokke</div>
-      <a class="btn red" href="#city">Ontdek City <span class="ar">→</span></a> <a class="btn white" href="#offerte">Vraag offerte</a>
+      <div class="ibtn"><a class="btn red" href="#offerte" data-pick="city">Vraag een offerte <span class="ar">→</span></a></div>
     </div>
     <div class="vcard" style="background:var(--blue)"><div class="mapbox" data-map></div></div>
   </div>
@@ -458,7 +460,7 @@ h2.big::after{ content: ""; display: block; width: 64px; height: 9px; margin-top
       <div class="sub">A unique experience for special moments.</div>
       <ul class="ticks"><li>Mini prints, stickers én tijdelijke tattoos</li><li>Machine volledig in jouw huisstijl</li><li>Basispakket + personalisatie-opties</li><li>Voor launches, store openings, feesten en bruiloften</li></ul>
       <div class="meta">€2 = 1 verrassing · voorschot via Stripe</div>
-      <a class="btn red" href="#events">Ontdek Events <span class="ar">→</span></a> <a class="btn white" href="#offerte">Vraag offerte</a>
+      <div class="ibtn"><a class="btn red" href="#offerte" data-pick="events">Vraag een offerte <span class="ar">→</span></a></div>
     </div>
     <div class="vcard" style="background:#fff"><div data-machines></div></div>
   </div>
