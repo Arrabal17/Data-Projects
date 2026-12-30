@@ -220,6 +220,33 @@ footer .logo{font:30px 'Bagel Fat One';color:var(--red)}
   .catsec h2{font-size:40px}
 }
 .catsec .price{font:12px 'Space Mono';color:#B10439;letter-spacing:.02em;margin:14px 0 0}
+
+.burger{display:none}
+.mmenu{display:none}
+@media(max-width:900px){
+  .burger{display:flex;flex-direction:column;justify-content:center;gap:5px;width:46px;height:46px;border-radius:50%;border:0;background:#fff;padding:0 13px;margin-left:8px;cursor:pointer;position:relative;z-index:61}
+  .burger i{display:block;height:2.5px;border-radius:2px;background:#B10439;transition:transform .3s,opacity .2s}
+  body.mopen .burger i:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+  body.mopen .burger i:nth-child(2){opacity:0}
+  body.mopen .burger i:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+  header.scr .burger{background:#B10439}header.scr .burger i{background:#fff}
+  body.mopen header .burger{background:#B10439}body.mopen header .burger i{background:#fff}
+  body.mopen header .logo{color:#B10439!important}
+  body.mopen{overflow:hidden}body.mopen header{z-index:60!important;background:transparent!important;backdrop-filter:none!important}body.mopen header .cta{opacity:0;pointer-events:none}
+  .mmenu{display:flex;flex-direction:column;gap:6px;position:fixed;inset:0;z-index:55;background:#F7F1E8;padding:110px 24px 30px;clip-path:circle(0 at calc(100% - 43px) 43px);transition:clip-path .55s cubic-bezier(.7,0,.2,1);overflow:auto}
+  body.mopen .mmenu{clip-path:circle(150% at calc(100% - 43px) 43px)}
+  .mmenu .big{display:block;padding:18px 20px;border-radius:24px;background:#ACCBF9;font:30px/1 'Bagel Fat One';color:#B10439;text-decoration:none}
+  .mmenu .big+.big{background:#fff}
+  .mmenu .big span{color:#fff}.mmenu .big+.big span{color:#7FA6E6}
+  .mmenu .big small{display:block;font:13px 'DM Sans';color:#5E4C53;margin-top:6px}
+  .mmenu .sm{display:flex;flex-direction:column;margin:16px 4px}
+  .mmenu .sm a{padding:13px 0;border-bottom:1px solid rgba(177,4,57,.14);font:20px 'Bagel Fat One';color:#2A1A20;text-decoration:none}
+  .mmenu .btn{align-self:flex-start;margin-top:6px}
+  .mmenu p{font:12px 'Space Mono';color:#5E4C53;margin-top:auto;padding-top:24px}
+  .mmenu>*{opacity:0;transform:translateY(12px);transition:opacity .3s,transform .4s}
+  body.mopen .mmenu>*{opacity:1;transform:none;transition-delay:.2s}
+  body.mopen .mmenu>*:nth-child(2){transition-delay:.25s}body.mopen .mmenu>*:nth-child(3){transition-delay:.3s}body.mopen .mmenu>*:nth-child(4){transition-delay:.35s}
+}
 /* make it yours (uit v2) */
 #yours{.btn{ display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0px 22px; border-radius: 999px; background: rgb(255, 255, 255); color: var(--ink); font-weight: 700; text-decoration: none; border: 0px; font-size: 15px; cursor: pointer; }
 .btn.red{ background: var(--red); color: rgb(255, 255, 255); }
@@ -364,8 +391,16 @@ h2.big::after{ content: ""; display: block; width: 64px; height: 9px; margin-top
     <div class="dd"><a href="#events">Events ▾</a><div><div><a href="#events">Product launches</a><a href="#events">Store openings</a><a href="#events">Feesten &amp; bruiloften</a></div></div></div>
     <a href="#prints">Prints</a>
     <a class="cta" href="#offerte">Offerte →</a>
+    <button class="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button>
   </nav>
 </header>
+<div class="mmenu" id="mmenu">
+  <a href="#city" class="big">PRINTSY. <span class="b">City</span><small>Voor je winkel of zaak</small></a>
+  <a href="#events" class="big">PRINTSY. <span>Events</span><small>Launches, openings, feesten</small></a>
+  <div class="sm"><a href="#hoe">Hoe het werkt</a><a href="#yours">Make it yours</a><a href="#prints">Prints</a><a href="#faq">FAQ</a></div>
+  <a href="#offerte" class="btn red">Vraag een offerte →</a>
+  <p>@printsy.club · hello@printsy.club</p>
+</div>
 
 <!-- HERO -->
 <div class="stage" id="stage">
@@ -566,5 +601,6 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches){const bs=[...document
 if(matchMedia('(hover:hover)').matches){let busy=0;m.addEventListener('mouseenter',()=>{m.classList.add('hv');if(busy)return;busy=1;m.classList.remove('out');void m.offsetWidth;m.classList.add('out');setTimeout(()=>busy=0,900)});m.addEventListener('mouseleave',()=>m.classList.remove('hv'))}
 })();</script>
 <script>document.querySelectorAll('.catsec .rv:not(.visual)').forEach(c=>{const b=document.createElement('button');b.className='morebtn';b.textContent='Meer lezen ↓';const a=c.querySelector('.btn.red');(a.closest('p')||a).before(b);b.onclick=()=>{c.classList.toggle('open');b.textContent=c.classList.contains('open')?'Minder ↑':'Meer lezen ↓'}})</script>
+<script>(()=>{const b=document.querySelector('.burger'),t=o=>{document.body.classList.toggle('mopen',o);b.setAttribute('aria-expanded',o)};b.onclick=()=>t(!document.body.classList.contains('mopen'));document.querySelectorAll('#mmenu a').forEach(a=>a.addEventListener('click',()=>t(false)))})()</script>
 </body>
 </html>
