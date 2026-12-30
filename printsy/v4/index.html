@@ -2,7 +2,14 @@
 <html lang="nl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Printsy: mini print-, sticker- en tattoo-automaten voor je zaak, stad of event in België. Small prints. Big surprises.">
+<meta name="theme-color" content="#F7F1E8">
+<meta property="og:title" content="printsy. Small prints. Big surprises.">
+<meta property="og:description" content="Mini print vending machines voor je zaak of event.">
+<meta property="og:image" content="media/client/kar-poster.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23B10439'/%3E%3Ctext x='32' y='46' font-family='Arial Black,Arial' font-weight='900' font-size='40' fill='%23F7F1E8' text-anchor='middle'%3Ep.%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="media/client/c-lucky.jpg">
 <title>printsy. Small prints. Big surprises.</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -41,7 +48,7 @@ header .cta{background:#fff;color:var(--red);padding:10px 18px;border-radius:99p
 .burger{display:none;background:none;border:0;color:inherit;font:700 15px 'DM Sans'}
 
 /* HERO */
-.stage{position:relative;height:100vh;min-height:680px;overflow:hidden;background:var(--wine)}
+.stage{position:relative;height:100vh;height:100svh;min-height:680px;overflow:hidden;background:var(--wine)}
 .side{position:absolute;inset:0;transition:clip-path .9s cubic-bezier(.7,0,.2,1)}
 .side video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .sc video{opacity:.6;object-position:50% 88%}
@@ -275,6 +282,29 @@ footer .logo{font:30px 'Bagel Fat One';color:var(--red)}
 .info .ibtn{margin-top:24px}
 @media(max-width:900px){.info .ibtn{margin-top:18px}}
 body.sel-city #city,body.sel-city #city+div,body.sel-events #events{display:none}
+
+footer .flinks{display:flex;gap:18px;flex-wrap:wrap;justify-content:center}footer a{color:inherit;text-decoration:none}footer .flinks a{font-weight:700}footer .fsm{font-size:13px;opacity:.7}
+@media(max-width:900px){
+  /* 1 geen iOS-zoom */
+  .fgrid input,.fgrid select,.fgrid textarea{font-size:16px!important}
+  /* 4 velden volle breedte */
+  .fgrid{grid-template-columns:1fr!important}.fgrid>*{grid-column:auto!important}
+  /* 3 tap targets */
+  .faq summary{padding:12px 0;min-height:44px;align-items:center;font-size:18px}.faq details{padding:6px 0}
+  .morebtn{padding:12px 0!important;margin:6px 0 8px!important}
+  .mmenu .sm a{padding:10px 0}
+  footer .flinks a{padding:10px 4px}
+  /* 7 kortere pagina */
+  #yours{padding-top:90px!important;padding-bottom:60px!important}
+  .offerte .split{gap:24px!important}.offerte{padding-top:10px}
+  .offerte .split>div:first-child .mono{margin-bottom:0}
+  /* 8 events visual */
+  .events .visual{height:240px!important}.events .visual .machines{transform:scale(.74)!important;transform-origin:50% 92%!important}
+  /* 9 min 12px */
+  .eyebrow,.tg,.pn b,.handle,.tsteps span,.mtl span{font-size:12px!important}
+  /* 11 uitlijning */
+  #faq .eyebrow,#faq h2{text-align:left}
+}
 /* make it yours (uit v2) */
 #yours{.btn{ display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0px 22px; border-radius: 999px; background: rgb(255, 255, 255); color: var(--ink); font-weight: 700; text-decoration: none; border: 0px; font-size: 15px; cursor: pointer; }
 .btn.red{ background: var(--red); color: rgb(255, 255, 255); }
@@ -523,7 +553,7 @@ h2.big::after{ content: ""; display: block; width: 64px; height: 9px; margin-top
       <div class="mkchips" id="mkchips"><button type="button" data-p="brand">Jouw logo</button><button type="button" data-p="wedding" class="on">Namen + datum</button><button type="button" data-p="opening">Een thema</button><button type="button" data-p="birthday">Een feest</button></div></div>
     <div class="ost o3"><b>03</b><h3>Wij plaatsen</h3><p>We leveren de machine en zetten alles klaar.</p></div>
     <div class="ost o4"><b>04</b><h3>Bezoekers draaien</h3><p>Ze nemen een print in jouw stijl mee naar huis.</p></div>
-    <div class="mkmach real" id="mkm" aria-hidden="true"><img class="mbody" src="media/machine-cutout.png" alt=""><div class="pan"><img id="mkp" src="media/panels/wedding.jpg" alt=""></div><span class="kn k1"></span><span class="kn k2"></span><img class="mkprint" id="mkpr" src="media/print-mas.jpg" alt=""></div>
+    <div class="mkmach real" id="mkm" aria-hidden="true"><img class="mbody" src="media/machine-cutout.png" alt="Printsy vending machine"><div class="pan"><img id="mkp" src="media/panels/wedding.jpg" alt="Gepersonaliseerd paneel op de machine"></div><span class="kn k1"></span><span class="kn k2"></span><img class="mkprint" id="mkpr" src="media/print-mas.jpg" alt="Mini print uit de machine"></div>
   </div>
   <div class="mtl pre" aria-hidden="true"><div><span>01</span><b>Aanvraag</b>offerte of call</div><div><span>02</span><b>Jouw idee</b>op paneel en prints</div><div><span>03</span><b>Wij plaatsen</b>levering en opstelling</div><div><span>04</span><b>Draaien</b>print om te houden</div></div>
   <p class="mkcta"><a class="btn red" href="#offerte" data-pick="events">Vraag een eigen editie aan <span class="ar">→</span></a></p>
@@ -570,11 +600,11 @@ h2.big::after{ content: ""; display: block; width: 64px; height: 9px; margin-top
     <form id="frm" onsubmit="event.preventDefault();this.querySelector('.note').textContent='Bedankt! (demo: er werd niets verzonden)'">
       <div class="seg"><button type="button" class="on" data-v="city">City</button><button type="button" data-v="events">Events</button></div>
       <div class="fgrid">
-        <input placeholder="Naam" required><input type="email" placeholder="E-mail" required>
-        <input placeholder="Bedrijf / organisatie"><input placeholder="Telefoon">
-        <input class="onlyci" placeholder="Locatie (stad, zaak)"><select class="onlyci"><option>Collectie van een stad</option><option>Eigen design</option></select>
-        <input class="onlyev" type="date"><select class="onlyev"><option>Mini prints</option><option>Stickers</option><option>Tijdelijke tattoos</option><option>Een mix</option></select>
-        <textarea class="full" placeholder="Vertel kort over je plek of event"></textarea>
+        <input name="naam" autocomplete="name" placeholder="Naam" required><input name="email" type="email" autocomplete="email" inputmode="email" placeholder="E-mail" required>
+        <input name="bedrijf" autocomplete="organization" placeholder="Bedrijf / organisatie"><input name="telefoon" type="tel" autocomplete="tel" inputmode="tel" placeholder="Telefoon">
+        <input name="locatie" class="onlyci" autocomplete="address-level2" placeholder="Locatie (stad, zaak)"><select name="collectie" class="onlyci" aria-label="Soort collectie"><option>Collectie van een stad</option><option>Eigen design</option></select>
+        <input name="datum" class="onlyev" type="date" aria-label="Datum van je event"><select name="product" class="onlyev" aria-label="Product"><option>Mini prints</option><option>Stickers</option><option>Tijdelijke tattoos</option><option>Een mix</option></select>
+        <textarea name="bericht" class="full" placeholder="Vertel kort over je plek of event"></textarea>
       </div>
       <p style="margin-top:16px"><button class="btn red" style="border:0;cursor:pointer">Verstuur aanvraag <span class="ar">→</span></button></p>
       <div class="note"></div>
@@ -582,7 +612,7 @@ h2.big::after{ content: ""; display: block; width: 64px; height: 9px; margin-top
   </div>
 </section>
 
-<footer><span class="logo">printsy.</span><span>Mini print vending machines · België</span><span class="mono">@printsy.club</span></footer>
+<footer><span class="logo">printsy.</span><nav class="flinks"><a href="#city">City</a><a href="#events">Events</a><a href="#prints">Prints</a><a href="#faq">FAQ</a><a href="#offerte">Offerte</a></nav><span class="mono"><a href="https://instagram.com/printsy.club">@printsy.club</a> · <a href="mailto:hello@printsy.club">hello@printsy.club</a></span><span class="fsm">Mini print vending machines · België</span></footer>
 
 <script>
 // kaart
@@ -631,5 +661,6 @@ if(matchMedia('(hover:hover)').matches){let busy=0;m.addEventListener('mouseente
 <script>document.querySelectorAll('.catsec .rv:not(.visual)').forEach(c=>{const b=document.createElement('button');b.className='morebtn';b.textContent='Meer lezen ↓';const a=c.querySelector('.btn.red');(a.closest('p')||a).before(b);b.onclick=()=>{c.classList.toggle('open');b.textContent=c.classList.contains('open')?'Minder ↑':'Meer lezen ↓'}})</script>
 <script>(()=>{const b=document.querySelector('.burger'),t=o=>{document.body.classList.toggle('mopen',o);b.setAttribute('aria-expanded',o)};b.onclick=()=>t(!document.body.classList.contains('mopen'));document.querySelectorAll('#mmenu a').forEach(a=>a.addEventListener('click',()=>t(false)))})()</script>
 <script>(()=>{const st=document.getElementById('stage');const sync=()=>{document.body.classList.toggle('sel-city',st.classList.contains('open-city'));document.body.classList.toggle('sel-events',st.classList.contains('open-events'))};new MutationObserver(sync).observe(st,{attributes:true,attributeFilter:['class']});sync()})()</script>
+<script>(()=>{if(!('IntersectionObserver' in window))return;const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.play&&v.play().catch(()=>{})}else{v.pause()}}),{rootMargin:'150px 0px'});const reg=()=>document.querySelectorAll('video').forEach(v=>{if(!v.dataset.io){v.dataset.io=1;io.observe(v)}});reg();setTimeout(reg,800)})()</script>
 </body>
 </html>
