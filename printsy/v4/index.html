@@ -251,6 +251,26 @@ footer .logo{font:30px 'Bagel Fat One';color:var(--red)}
   body.mopen .mmenu>*{opacity:1;transform:none;transition-delay:.2s}
   body.mopen .mmenu>*:nth-child(2){transition-delay:.25s}body.mopen .mmenu>*:nth-child(3){transition-delay:.3s}body.mopen .mmenu>*:nth-child(4){transition-delay:.35s}
 }
+
+/* verfijnde pins: stip + klein label */
+.pn{position:absolute;width:12px;height:12px;padding:0;background:var(--red);border:2.5px solid #fff;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 3px 8px rgba(43,15,22,.45)}
+.pn b{position:absolute;top:50%;transform:translateY(-50%);background:#fff;color:var(--red);font:12px 'Bagel Fat One';font-weight:400;padding:4px 9px;border-radius:99px;white-space:nowrap;box-shadow:0 4px 10px -4px rgba(43,15,22,.5)}
+.pn.r b{left:16px}.pn.l b{right:16px}.pn.b b{left:50%;top:18px;transform:translateX(-50%)}
+/* duidelijke terugknop */
+.back{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.18);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1.5px solid rgba(255,255,255,.5);color:#fff;font:700 14px 'DM Sans';padding:8px 16px 8px 12px;border-radius:99px;margin-bottom:22px}
+.back span{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#fff;color:var(--red);font-size:13px}
+.back:hover{background:rgba(255,255,255,.3)}
+@media(max-width:900px){
+  .info{inset:84px 20px 20px!important;gap:16px!important}
+  .info .itxt{width:100%;padding:0!important;margin:0!important}
+  .info h3{font-size:34px!important;margin-bottom:8px!important}
+  .info .ticks{font-size:15px}.info .ticks li{padding:8px 0 8px 28px}
+  .info .itxt>p,.info .btns{display:flex;gap:8px;flex-wrap:nowrap}
+  .info .btn{padding:11px 16px!important;font-size:14px!important;min-height:0}
+  .vcard{width:100%;height:220px!important}
+  .pn{width:10px;height:10px;border-width:2px}.pn b{font-size:10.5px;padding:3px 7px}.pn.r b{left:13px}.pn.l b{right:13px}.pn.b b{top:14px}
+  .back{margin-bottom:16px;font-size:13px;padding:6px 14px 6px 8px}
+}
 /* make it yours (uit v2) */
 #yours{.btn{ display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0px 22px; border-radius: 999px; background: rgb(255, 255, 255); color: var(--ink); font-weight: 700; text-decoration: none; border: 0px; font-size: 15px; cursor: pointer; }
 .btn.red{ background: var(--red); color: rgb(255, 255, 255); }
@@ -421,7 +441,7 @@ h2.big::after{ content: ""; display: block; width: 64px; height: 9px; margin-top
 
   <div class="info" id="i-city">
     <div class="itxt">
-      <button class="back">← terug</button>
+      <button class="back"><span>←</span> Terug</button>
       <h3>PRINTSY. <span>City</span></h3>
       <div class="sub">A lasting experience at your location.</div>
       <ul class="ticks"><li>Een Printsy-machine op jouw locatie</li><li>Wij vullen aan, onderhouden en cureren de collectie</li><li>Een eigen design in jouw stijl is mogelijk</li><li>Voor musea, winkels, horeca en steden</li></ul>
@@ -433,7 +453,7 @@ h2.big::after{ content: ""; display: block; width: 64px; height: 9px; margin-top
 
   <div class="info" id="i-events">
     <div class="itxt">
-      <button class="back">← terug</button>
+      <button class="back"><span>←</span> Terug</button>
       <h3>PRINTSY. <span>Events</span></h3>
       <div class="sub">A unique experience for special moments.</div>
       <ul class="ticks"><li>Mini prints, stickers én tijdelijke tattoos</li><li>Machine volledig in jouw huisstijl</li><li>Basispakket + personalisatie-opties</li><li>Voor launches, store openings, feesten en bruiloften</li></ul>
@@ -566,7 +586,7 @@ const LAND="M40 120 L95 85 L118 78 L150 95 L185 70 L215 78 L240 55 L268 62 L290 
 document.querySelectorAll('[data-map]').forEach(m=>{
   m.innerHTML=`<div class="vmask"><video src="media/client/kar.mp4" poster="media/client/kar-poster.jpg" autoplay muted loop playsinline></video></div>
   <svg class="mapsvg" viewBox="0 0 500 420" preserveAspectRatio="none"><path class="o" d="${LAND}"/><path class="r" d="M120 95 Q170 120 205 150 T300 100 Q310 160 290 205"/></svg>`+
-  [['Knokke',24,22],['Gent',41,36],['Antwerpen',60,24],['Brussel',58,49]].map(([n,x,y])=>`<span class="pn" style="left:${x}%;top:${y}%">${n}</span>`).join('');
+  [['Knokke',24,22,'l'],['Gent',41,36,'b'],['Antwerpen',60,24,'r'],['Brussel',58,49,'r']].map(([n,x,y,d])=>`<span class="pn ${d}" style="left:${x}%;top:${y}%"><b>${n}</b></span>`).join('');
 });
 // machines
 const M=[['media/client/cafe-clean','c-lucky','print',''],['media/step-draai','c-stickers','sticker','b'],['media/opening','c-tattoo','tattoo','']];
