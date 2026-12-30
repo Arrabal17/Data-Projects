@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>printsy. Small prints. Big surprises.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--red:#B10439;--hot:#E0164F;--blue:#ACCBF9;--blue2:#7FA6E6;--wine:#2B0F16;--cream:#F7F1E8;--ink:#2A1A20;--grey:#5E4C53}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.55 'DM Sans',sans-serif}
+a{color:inherit;text-decoration:none}
+img,video{display:block}
+.bagel{font-family:'Bagel Fat One',cursive;font-weight:400}
+.mono{font-family:'Space Mono',monospace}
+.wrap{max-width:1300px;margin:0 auto;padding:0 30px}
+.cat span{color:var(--blue2)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 24px;border-radius:99px;font-weight:700;font-size:15px;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn .ar{transition:transform .2s}.btn:hover .ar{transform:translateX(4px)}
+.btn.red{background:var(--red);color:#fff}.btn.white{background:#fff;color:var(--red)}.btn.line{box-shadow:inset 0 0 0 2px var(--red);color:var(--red)}
+.eyebrow{font:12px 'Space Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--red)}
+h2{font:64px/1 'Bagel Fat One',cursive;color:var(--red);margin:10px 0 18px;letter-spacing:-1px}
+h2 span{color:var(--blue2)}
+
+/* HEADER */
+header{position:fixed;left:0;right:0;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:22px 30px;color:#fff;transition:background .3s,padding .3s,color .3s}
+header.scr{background:rgba(247,241,232,.94);backdrop-filter:blur(10px);color:var(--ink);padding:14px 30px}
+header .logo{font:30px 'Bagel Fat One';color:#fff}header.scr .logo{color:var(--red)}
+header nav{display:flex;gap:26px;align-items:center;font-weight:700;font-size:15px}
+header nav .dd{position:relative}
+header nav .dd>div{position:absolute;top:100%;left:-14px;padding-top:12px;display:none}
+header nav .dd:hover>div{display:block}
+header nav .dd>div>div{background:#fff;color:var(--ink);border-radius:16px;padding:8px;min-width:220px;box-shadow:0 20px 40px -20px rgba(43,15,22,.4)}
+header nav .dd a{display:block;padding:9px 12px;border-radius:10px;font-weight:500}header nav .dd a:hover{background:var(--cream);color:var(--red)}
+header .cta{background:#fff;color:var(--red);padding:10px 18px;border-radius:99px}header.scr .cta{background:var(--red);color:#fff}
+.burger{display:none;background:none;border:0;color:inherit;font:700 15px 'DM Sans'}
+
+/* HERO */
+.stage{position:relative;height:100vh;min-height:680px;overflow:hidden;background:var(--wine)}
+.side{position:absolute;inset:0;transition:clip-path .9s cubic-bezier(.7,0,.2,1)}
+.side video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sc video{opacity:.6}.sc::after{content:"";position:absolute;inset:0;background:rgba(172,203,249,.3)}
+.se video{opacity:.55}
+.sc{clip-path:polygon(0 0,56% 0,44% 100%,0 100%)}.se{clip-path:polygon(56% 0,100% 0,100% 100%,44% 100%)}
+.open-city .sc{clip-path:polygon(0 0,120% 0,100% 100%,0 100%)}.open-city .se{clip-path:polygon(120% 0,100% 0,100% 100%,100% 100%)}
+.open-events .se{clip-path:polygon(0 0,100% 0,100% 100%,-20% 100%)}.open-events .sc{clip-path:polygon(0 0,0 0,-20% 100%,0 100%)}
+.home{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;z-index:5;transition:opacity .4s,transform .5s;padding:0 20px}
+.open-city .home,.open-events .home{opacity:0;transform:translateY(-30px);pointer-events:none}
+.slogan{font:clamp(56px,8.4vw,124px)/.95 'Bagel Fat One';color:#fff;margin:0;letter-spacing:-2px}.slogan span{color:var(--blue)}
+.pills{display:flex;justify-content:center;gap:24px;margin-top:46px;flex-wrap:wrap}
+.pill{display:flex;align-items:center;gap:16px;border-radius:99px;padding:10px 30px 10px 10px;box-shadow:0 18px 30px -18px rgba(0,0,0,.6);cursor:pointer;border:0;text-align:left;font:inherit;transition:transform .25s}
+.pill:hover{transform:translateY(-3px) rotate(-1deg)}
+.pill i{width:84px;height:84px;border-radius:50%;background:center/cover;flex:none}
+.pill b{display:block;font:26px 'Bagel Fat One';color:var(--red);font-weight:400}
+.pill small{font:italic 14px 'DM Sans';color:var(--grey)}
+.pill .ar{font-size:26px;color:var(--red);margin-left:10px;font-weight:700}
+.pill.c{background:var(--blue)}.pill.c b span{color:#fff}.pill.e{background:#fff}.pill.e b span{color:var(--blue2)}
+.info{position:absolute;inset:110px 60px 50px;display:flex;align-items:center;justify-content:space-between;gap:40px;z-index:6;opacity:0;transform:translateY(30px);transition:opacity .5s .5s,transform .6s .5s;pointer-events:none}
+.open-city #i-city,.open-events #i-events{opacity:1;transform:none;pointer-events:auto}
+.info h3{font:64px/1 'Bagel Fat One';color:#fff;margin:0;font-weight:400}.info h3 span{color:var(--blue)}
+.info .sub{font:italic 20px 'DM Sans';color:var(--cream);margin:10px 0 24px}
+.ticks{list-style:none;padding:0;margin:0;font-size:18px;color:#fff}.ticks li{padding:8px 0 8px 30px;position:relative;border-bottom:1px solid rgba(255,255,255,.2)}.ticks li::before{content:"✦";position:absolute;left:0;color:var(--blue)}
+.info .meta{font:13px 'Space Mono';color:var(--blue);margin:22px 0}
+.back{background:none;border:0;color:#fff;font:13px 'Space Mono';cursor:pointer;padding:0;margin-bottom:20px}
+.itxt{max-width:560px}
+.vcard{width:620px;height:440px;border-radius:28px;overflow:hidden;position:relative;box-shadow:0 30px 60px -30px rgba(0,0,0,.7);flex:none}
+.scrollhint{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);z-index:5;font:12px 'Space Mono';color:#fff;opacity:.8}
+
+/* MAP */
+.mapbox{position:absolute;inset:40px 40px 30px}
+.vmask{position:absolute;inset:0;-webkit-mask:url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20500%20420%22%3E%3Cpath%20d%3D%22M40%20120%20L95%2085%20L118%2078%20L150%2095%20L185%2070%20L215%2078%20L240%2055%20L268%2062%20L290%2040%20L320%2058%20L350%2048%20L372%2072%20L395%2070%20L410%2095%20L400%20120%20L425%20135%20L455%20150%20L470%20190%20L455%20225%20L470%20255%20L445%20275%20L430%20300%20L440%20340%20L415%20385%20L385%20370%20L375%20330%20L340%20315%20L320%20290%20L285%20300%20L265%20270%20L230%20262%20L210%20240%20L170%20232%20L140%20205%20L110%20200%20L90%20175%20L60%20160%20Z%22/%3E%3C/svg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20500%20420%22%3E%3Cpath%20d%3D%22M40%20120%20L95%2085%20L118%2078%20L150%2095%20L185%2070%20L215%2078%20L240%2055%20L268%2062%20L290%2040%20L320%2058%20L350%2048%20L372%2072%20L395%2070%20L410%2095%20L400%20120%20L425%20135%20L455%20150%20L470%20190%20L455%20225%20L470%20255%20L445%20275%20L430%20300%20L440%20340%20L415%20385%20L385%20370%20L375%20330%20L340%20315%20L320%20290%20L285%20300%20L265%20270%20L230%20262%20L210%20240%20L170%20232%20L140%20205%20L110%20200%20L90%20175%20L60%20160%20Z%22/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.vmask video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vmask::after{content:"";position:absolute;inset:0;background:rgba(172,203,249,.25)}
+.mapsvg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.mapsvg .o{fill:none;stroke:var(--red);stroke-width:2.5}
+.mapsvg .r{fill:none;stroke:var(--red);stroke-width:2.5;stroke-dasharray:6 7;stroke-dashoffset:0;animation:dash 6s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-130}}
+.pn{position:absolute;transform:translate(-50%,-50%);background:var(--red);color:#fff;font:14px 'Bagel Fat One';padding:6px 13px;border-radius:99px;white-space:nowrap;box-shadow:0 6px 14px -6px rgba(43,15,22,.6)}
+
+/* MACHINES */
+.machines{position:absolute;inset:0;display:flex;justify-content:center;align-items:flex-end;gap:36px;padding:0 20px 34px}
+.mach{position:relative;width:120px;display:flex;flex-direction:column;align-items:center}
+.msil{position:relative;width:120px;height:250px;overflow:hidden;clip-path:polygon(4% 0,96% 0,100% 2%,100% 94%,62% 94%,62% 100%,38% 100%,38% 94%,0 94%,0 2%)}
+.msil video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.msil::after{content:"";position:absolute;left:0;right:0;top:56%;height:4px;background:#fff}
+.knobs{position:absolute;top:192px;left:0;right:0;display:flex;justify-content:center;gap:8px;z-index:2}.knobs i{width:34px;height:34px;border-radius:50%;background:radial-gradient(#fff 30%,#c9c9c9);box-shadow:0 0 0 3px #fff}
+.prod{position:absolute;top:-22px;right:-26px;width:56px;height:56px;border-radius:50%;background:center/cover #fff;box-shadow:0 0 0 5px #fff,0 10px 18px -8px rgba(43,15,22,.5);z-index:3}
+.tg{display:inline-block;margin-top:12px;font:13px 'Bagel Fat One';padding:5px 12px;border-radius:99px;background:var(--red);color:#fff}.tg.b{background:var(--blue);color:var(--red)}
+
+/* SECTIONS */
+section{padding:120px 0}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px}
+.step{background:#fff;border-radius:26px;overflow:hidden}
+.step .v{aspect-ratio:4/5;position:relative;overflow:hidden;background:var(--wine)}.step .v video,.step .v img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.step .t{padding:22px 24px 26px}.step .n{font:13px 'Space Mono';color:var(--red)}.step h4{font:26px 'Bagel Fat One';margin:4px 0 6px;color:var(--ink);font-weight:400}.step p{margin:0;color:var(--grey)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.catsec{border-radius:40px;margin:0 30px;padding:90px 0}
+.catsec.city{background:var(--blue)}.catsec.city h2 span{color:#fff}.catsec.city .ticks{color:var(--ink)}.catsec.city .ticks li{border-color:rgba(43,15,22,.15)}.catsec.city .ticks li::before{color:var(--red)}
+.catsec.events{background:#fff}.catsec.events .ticks{color:var(--ink)}.catsec.events .ticks li{border-color:rgba(43,15,22,.12)}.catsec.events .ticks li::before{color:var(--red)}
+.catsec .lead{font-size:20px;color:var(--ink);margin:0 0 24px;max-width:520px}
+.catsec .visual{position:relative;height:480px}
+.citylist{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0}.citylist span{background:#fff;color:var(--red);font:14px 'Bagel Fat One';padding:7px 14px;border-radius:99px}
+.events .visual{background:var(--cream);border-radius:30px}
+.outs{display:flex;gap:10px;margin:24px 0;flex-wrap:wrap}.outs span{display:flex;align-items:center;gap:8px;background:var(--cream);border-radius:99px;padding:5px 14px 5px 5px;font-weight:700;font-size:14px}.outs i{width:34px;height:34px;border-radius:50%;background:center/cover}
+
+.prints{background:var(--red);color:#fff;overflow:hidden}
+.prints h2{color:#fff}.prints h2 span{color:var(--blue)}
+.strip{display:flex;gap:26px;padding:40px 0 10px;width:max-content;animation:slide 40s linear infinite}
+.strip:hover{animation-play-state:paused}
+@keyframes slide{to{transform:translateX(-50%)}}
+.pol{background:#fff;padding:10px 10px 46px;width:230px;box-shadow:0 20px 30px -18px rgba(0,0,0,.5);transition:transform .3s;position:relative;flex:none}
+.pol:nth-child(odd){transform:rotate(-3deg)}.pol:nth-child(even){transform:rotate(2.5deg)}.pol:hover{transform:rotate(0) scale(1.05);z-index:2}
+.pol div{height:230px;background:center/cover}.pol em{position:absolute;left:12px;right:12px;bottom:10px;font:italic 14px 'DM Sans';color:var(--ink)}.pol b{position:absolute;right:10px;top:-12px;font:12px 'Bagel Fat One';background:var(--blue);color:var(--red);padding:4px 10px;border-radius:99px;font-weight:400}
+.handle{font:13px 'Space Mono';color:var(--blue)}
+
+.form{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:40px}
+.fcard{border-radius:30px;padding:40px;display:flex;flex-direction:column}
+.fcard.c{background:var(--blue)}.fcard.e{background:#fff}
+.fcard h3{font:40px 'Bagel Fat One';color:var(--red);margin:0;font-weight:400}.fcard.c h3 span{color:#fff}.fcard.e h3 span{color:var(--blue2)}
+.fcard .price{font:13px 'Space Mono';color:var(--ink);margin:6px 0 20px}
+.fcard ul{flex:1}
+
+.faq{max-width:860px;margin:30px auto 0}
+.faq details{border-bottom:2px solid rgba(177,4,57,.15);padding:20px 0}
+.faq summary{cursor:pointer;font:22px 'Bagel Fat One';color:var(--ink);list-style:none;display:flex;justify-content:space-between}
+.faq summary::after{content:"+";color:var(--red)}.faq details[open] summary::after{content:"–"}
+.faq p{color:var(--grey);margin:10px 0 0}
+
+.offerte{background:var(--wine);color:#fff;border-radius:40px;margin:0 30px 30px}
+.offerte h2{color:#fff}.offerte h2 span{color:var(--blue)}
+.seg{display:inline-flex;background:rgba(255,255,255,.1);border-radius:99px;padding:5px;margin:10px 0 26px}
+.seg button{border:0;background:none;color:#fff;font:18px 'Bagel Fat One';padding:10px 22px;border-radius:99px;cursor:pointer}
+.seg button.on{background:#fff;color:var(--red)}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fgrid input,.fgrid textarea,.fgrid select{width:100%;border:0;border-radius:14px;padding:16px 18px;font:16px 'DM Sans';background:#fff;color:var(--ink)}
+.fgrid .full{grid-column:span 2}.fgrid textarea{min-height:120px;resize:vertical}
+.onlyev{display:none}.isev .onlyev{display:block}.isev .onlyci{display:none}
+.note{font:12px 'Space Mono';color:var(--blue);margin-top:14px}
+footer{padding:50px 30px;display:flex;justify-content:space-between;align-items:center;color:var(--grey);font-size:14px}
+footer .logo{font:30px 'Bagel Fat One';color:var(--red)}
+
+.rv{opacity:0;transform:translateY(30px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
+
+/* MOBILE */
+@media(max-width:900px){
+  header nav a:not(.cta),header nav .dd{display:none}
+  h2{font-size:44px}
+  section{padding:80px 0}
+  .sc{clip-path:polygon(0 0,100% 0,100% 50%,0 56%)}.se{clip-path:polygon(0 50%,100% 44%,100% 100%,0 100%)}
+  .open-city .sc{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}.open-city .se{clip-path:polygon(0 100%,100% 100%,100% 100%,0 100%)}
+  .open-events .se{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}.open-events .sc{clip-path:polygon(0 0,100% 0,100% 0,0 0)}
+  .pill{padding:8px 20px 8px 8px}.pill i{width:56px;height:56px}.pill b{font-size:20px}
+  .info{inset:90px 20px 20px;flex-direction:column;justify-content:flex-start;gap:20px;overflow:auto}
+  .info h3{font-size:40px}.vcard{width:100%;height:300px}
+  .steps,.split,.form{grid-template-columns:1fr}
+  .catsec{margin:0 12px;border-radius:28px;padding:60px 0}.catsec .visual{height:360px}
+  .machines{gap:14px}.mach{transform:scale(.8)}
+  .fgrid{grid-template-columns:1fr}.fgrid .full{grid-column:auto}
+  .offerte{margin:0 12px 12px}
+}
+</style>
+</head>
+<body>
+
+<header id="hdr">
+  <a class="logo" href="#">printsy.</a>
+  <nav>
+    <div class="dd"><a href="#city">City ▾</a><div><div><a href="#city">City collections</a><a href="#city">Voor je zaak</a></div></div></div>
+    <div class="dd"><a href="#events">Events ▾</a><div><div><a href="#events">Product launches</a><a href="#events">Store openings</a><a href="#events">Feesten &amp; bruiloften</a></div></div></div>
+    <a href="#formules">Formules</a>
+    <a href="#prints">Prints</a>
+    <a class="cta" href="#offerte">Offerte →</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<div class="stage" id="stage">
+  <div class="side sc"><video src="media/client/kar.mp4" poster="media/client/kar-poster.jpg" autoplay muted loop playsinline></video></div>
+  <div class="side se"><video src="media/client/cafe.mp4" poster="media/client/cafe-poster.jpg" autoplay muted loop playsinline></video></div>
+  <div class="home">
+    <h1 class="slogan">Small prints.<br><span>Big surprises.</span></h1>
+    <div class="pills">
+      <button class="pill c" data-o="open-city"><i style="background-image:url(media/client/kar-poster.jpg)"></i><span><b>PRINTSY. <span>City</span></b><small>A lasting experience at your location.</small></span><span class="ar">→</span></button>
+      <button class="pill e" data-o="open-events"><i style="background-image:url(media/client/cafe-poster.jpg)"></i><span><b>PRINTSY. <span>Events</span></b><small>A unique experience for special moments.</small></span><span class="ar">→</span></button>
+    </div>
+  </div>
+  <div class="scrollhint">scroll ↓</div>
+
+  <div class="info" id="i-city">
+    <div class="itxt">
+      <button class="back">← terug</button>
+      <h3>PRINTSY. <span>City</span></h3>
+      <div class="sub">A lasting experience at your location.</div>
+      <ul class="ticks"><li>Een Printsy-machine op jouw locatie</li><li>Wij vullen aan, onderhouden en cureren de collectie</li><li>Een eigen design in jouw stijl is mogelijk</li><li>Voor musea, winkels, horeca en steden</li></ul>
+      <div class="meta">Antwerpen · Gent · Brussel · Knokke</div>
+      <a class="btn red" href="#city">Ontdek City <span class="ar">→</span></a> <a class="btn white" href="#offerte">Vraag offerte</a>
+    </div>
+    <div class="vcard" style="background:var(--blue)"><div class="mapbox" data-map></div></div>
+  </div>
+
+  <div class="info" id="i-events">
+    <div class="itxt">
+      <button class="back">← terug</button>
+      <h3>PRINTSY. <span>Events</span></h3>
+      <div class="sub">A unique experience for special moments.</div>
+      <ul class="ticks"><li>Mini prints, stickers én tijdelijke tattoos</li><li>Machine volledig in jouw huisstijl</li><li>Basispakket + personalisatie-opties</li><li>Voor launches, store openings, feesten en bruiloften</li></ul>
+      <div class="meta">€2 = 1 verrassing · voorschot via Stripe</div>
+      <a class="btn red" href="#events">Ontdek Events <span class="ar">→</span></a> <a class="btn white" href="#offerte">Vraag offerte</a>
+    </div>
+    <div class="vcard" style="background:#fff"><div data-machines></div></div>
+  </div>
+</div>
+
+<!-- HOE WERKT HET -->
+<section id="hoe">
+  <div class="wrap">
+    <div class="eyebrow">More than a vending machine</div>
+    <h2>One turn. <span>One surprise.</span></h2>
+    <div class="steps">
+      <div class="step rv"><div class="v"><video src="media/step-draai.mp4" poster="media/step-draai-poster.jpg" autoplay muted loop playsinline></video></div><div class="t"><div class="n">01</div><h4>Munt erin</h4><p>€2 in de gleuf. Of een munt die je zelf uitdeelt.</p></div></div>
+      <div class="step rv"><div class="v"><video src="media/client/cafe.mp4" poster="media/client/cafe-poster.jpg" autoplay muted loop playsinline></video></div><div class="t"><div class="n">02</div><h4>Draaien</h4><p>Eén draai aan de knop. Geen stroom nodig.</p></div></div>
+      <div class="step rv"><div class="v"><video src="media/step-print.mp4" poster="media/step-print-poster.jpg" autoplay muted loop playsinline></video></div><div class="t"><div class="n">03</div><h4>Iets om te houden</h4><p>Een mini print, sticker of tattoo. Collect all 8.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CITY -->
+<section class="catsec city" id="city">
+  <div class="wrap split">
+    <div class="rv">
+      <div class="eyebrow">Voor je stad of zaak</div>
+      <h2>PRINTSY. <span>City</span></h2>
+      <p class="lead">A lasting experience at your location. Een machine die blijft staan, met een collectie over jouw stad of zaak.</p>
+      <ul class="ticks"><li>Machine op jouw locatie, wij doen de rest</li><li>We vullen aan, onderhouden en cureren de collectie</li><li>Optie: een design volledig in jouw stijl</li></ul>
+      <div class="citylist"><span>Antwerpen</span><span>Gent</span><span>Brussel</span><span>Knokke</span></div>
+      <a class="btn red" href="#offerte" data-pick="city">Vraag City aan <span class="ar">→</span></a>
+    </div>
+    <div class="visual rv"><div class="mapbox" data-map style="inset:0"></div></div>
+  </div>
+</section>
+
+<div style="height:24px"></div>
+
+<!-- EVENTS -->
+<section class="catsec events" id="events">
+  <div class="wrap split">
+    <div class="visual rv"><div data-machines></div></div>
+    <div class="rv">
+      <div class="eyebrow">Voor je event</div>
+      <h2>PRINTSY. <span>Events</span></h2>
+      <p class="lead">A unique experience for special moments. Een machine volledig in jouw stijl, voor één dag of één week.</p>
+      <div class="outs"><span><i style="background-image:url(media/client/c-lucky.jpg)"></i>Mini prints</span><span><i style="background-image:url(media/client/c-stickers.jpg)"></i>Stickers</span><span><i style="background-image:url(media/client/c-tattoo.jpg)"></i>Tijdelijke tattoos</span></div>
+      <ul class="ticks"><li>Product launches, store openings, feesten, bruiloften</li><li>Basispakket + personalisatie-opties</li><li>Boek met een voorschot, de rest na bevestiging</li></ul>
+      <p style="margin-top:26px"><a class="btn red" href="#offerte" data-pick="events">Vraag Events aan <span class="ar">→</span></a></p>
+    </div>
+  </div>
+</section>
+
+<!-- PRINTS -->
+<section class="prints" id="prints">
+  <div class="wrap">
+    <div class="eyebrow" style="color:var(--blue)">@printsy.club</div>
+    <h2>Collect <span>all 8.</span></h2>
+    <p style="max-width:560px;margin:0">Wat bezoekers uit de machine haalden. Tag ons op Instagram en verschijn hier.</p>
+  </div>
+  <div class="strip" id="strip"></div>
+  <div class="wrap" style="margin-top:30px"><a class="btn white" href="#">Bekijk alle prints <span class="ar">→</span></a> <span class="handle" style="margin-left:14px">voorbeeldquotes, nog te vervangen door echte posts</span></div>
+</section>
+
+<!-- FORMULES -->
+<section id="formules">
+  <div class="wrap">
+    <div class="eyebrow">Formules</div>
+    <h2>Kies je <span>Printsy.</span></h2>
+    <div class="form">
+      <div class="fcard c rv">
+        <h3>PRINTSY. <span>City</span></h3>
+        <div class="price">eenmalige fee voor design + machine · daarna maandelijks</div>
+        <ul class="ticks" style="color:var(--ink)"><li>Machine blijvend op jouw locatie</li><li>Aanvullen en onderhoud inbegrepen</li><li>Collectie van jouw stad of een eigen design</li><li>Jij kiest: bezoekers betalen €2, of jij koopt kaartjes aan</li></ul>
+        <p style="margin-top:26px"><a class="btn red" href="#offerte" data-pick="city">Prijs aanvragen <span class="ar">→</span></a></p>
+      </div>
+      <div class="fcard e rv">
+        <h3>PRINTSY. <span>Events</span></h3>
+        <div class="price">basispakket + personalisatie · voorschot via Stripe</div>
+        <ul class="ticks" style="color:var(--ink)"><li>Machine voor jouw event, geleverd en opgehaald</li><li>Prints, stickers of tattoos in jouw stijl</li><li>Machine-design volledig gepersonaliseerd</li><li>Bijvullen tijdens drukke events</li></ul>
+        <p style="margin-top:26px"><a class="btn red" href="#offerte" data-pick="events">Prijs aanvragen <span class="ar">→</span></a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" style="padding-top:40px">
+  <div class="wrap">
+    <div class="eyebrow" style="text-align:center">FAQ</div>
+    <h2 style="text-align:center">Goed om te <span>weten.</span></h2>
+    <div class="faq">
+      <details><summary>Heeft de machine stroom nodig?</summary><p>Nee. De machine werkt volledig mechanisch, met een munt en een draaiknop. Je hebt dus geen stopcontact nodig.</p></details>
+      <details><summary>Hoeveel plaats neemt de machine in?</summary><p>Ongeveer 50 bij 50 cm, en zo'n 1,60 m hoog met voet. Een hoekje naast de kassa of de ingang volstaat.</p></details>
+      <details><summary>Wie betaalt de €2?</summary><p>Dat kies je zelf. Bezoekers betalen €2 per print, of je biedt de prints gratis aan met munten die je zelf uitdeelt.</p></details>
+      <details><summary>Hoeveel prints zitten erin?</summary><p>Ongeveer 150 per vulling. Voor drukke events vullen we tussendoor bij.</p></details>
+      <details><summary>Hoe lang op voorhand moet ik boeken?</summary><p>Voor een bestaande editie volstaan twee weken. Voor een eigen editie reken je best op vier tot zes weken.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- OFFERTE -->
+<section class="offerte" id="offerte">
+  <div class="wrap split" style="align-items:start">
+    <div>
+      <div class="eyebrow" style="color:var(--blue)">Offerte</div>
+      <h2>Zin in een <span>Printsy?</span></h2>
+      <p style="color:var(--cream);max-width:440px">Vertel ons waar en wanneer. We sturen binnen twee werkdagen een voorstel.</p>
+      <p class="mono" style="font-size:13px;color:var(--blue);margin-top:30px">hello@printsy.club · @printsy.club</p>
+    </div>
+    <form id="frm" onsubmit="event.preventDefault();this.querySelector('.note').textContent='Bedankt! (demo: er werd niets verzonden)'">
+      <div class="seg"><button type="button" class="on" data-v="city">City</button><button type="button" data-v="events">Events</button></div>
+      <div class="fgrid">
+        <input placeholder="Naam" required><input type="email" placeholder="E-mail" required>
+        <input placeholder="Bedrijf / organisatie"><input placeholder="Telefoon">
+        <input class="onlyci" placeholder="Locatie (stad, zaak)"><select class="onlyci"><option>Collectie van een stad</option><option>Eigen design</option></select>
+        <input class="onlyev" type="date"><select class="onlyev"><option>Mini prints</option><option>Stickers</option><option>Tijdelijke tattoos</option><option>Een mix</option></select>
+        <textarea class="full" placeholder="Vertel kort over je plek of event"></textarea>
+      </div>
+      <p style="margin-top:16px"><button class="btn red" style="border:0;cursor:pointer">Verstuur aanvraag <span class="ar">→</span></button></p>
+      <div class="note"></div>
+    </form>
+  </div>
+</section>
+
+<footer><span class="logo">printsy.</span><span>Mini print vending machines · België</span><span class="mono">@printsy.club</span></footer>
+
+<script>
+// kaart
+const LAND="M40 120 L95 85 L118 78 L150 95 L185 70 L215 78 L240 55 L268 62 L290 40 L320 58 L350 48 L372 72 L395 70 L410 95 L400 120 L425 135 L455 150 L470 190 L455 225 L470 255 L445 275 L430 300 L440 340 L415 385 L385 370 L375 330 L340 315 L320 290 L285 300 L265 270 L230 262 L210 240 L170 232 L140 205 L110 200 L90 175 L60 160 Z";
+document.querySelectorAll('[data-map]').forEach(m=>{
+  m.innerHTML=`<div class="vmask"><video src="media/client/kar.mp4" poster="media/client/kar-poster.jpg" autoplay muted loop playsinline></video></div>
+  <svg class="mapsvg" viewBox="0 0 500 420" preserveAspectRatio="none"><path class="o" d="${LAND}"/><path class="r" d="M120 95 Q170 120 205 150 T300 100 Q310 160 290 205"/></svg>`+
+  [['Knokke',24,22],['Gent',41,36],['Antwerpen',60,24],['Brussel',58,49]].map(([n,x,y])=>`<span class="pn" style="left:${x}%;top:${y}%">${n}</span>`).join('');
+});
+// machines
+const M=[['media/client/cafe','c-lucky','print',''],['media/step-draai','c-stickers','sticker','b'],['media/opening','c-tattoo','tattoo','']];
+document.querySelectorAll('[data-machines]').forEach(m=>{
+  m.className='machines';
+  m.innerHTML=M.map(([v,p,l,b])=>`<div class="mach"><div class="msil"><video src="${v}.mp4" poster="${v}-poster.jpg" autoplay muted loop playsinline></video></div><div class="knobs"><i></i><i></i></div><span class="prod" style="background-image:url(media/client/${p}.jpg)"></span><span class="tg ${b}">${l}</span></div>`).join('');
+});
+// hero
+const st=document.getElementById('stage');
+st.querySelectorAll('.pill').forEach(p=>p.onclick=()=>{st.classList.remove('open-city','open-events');st.classList.add(p.dataset.o)});
+st.querySelectorAll('.back').forEach(b=>b.onclick=()=>st.classList.remove('open-city','open-events'));
+// header
+const h=document.getElementById('hdr');const onS=()=>h.classList.toggle('scr',scrollY>innerHeight*.8);addEventListener('scroll',onS,{passive:true});onS();
+// prints strip
+const P=[['c-lucky','Launch','“Mijn print hangt al thuis.”'],['c-antwerp','Antwerpen','“Het leukste souvenir van de stad.”'],['c-stickers','Store opening','“Laptop vol stickers.”'],['c-tattoo','Feest','“Die tattoo! 😍”'],['../kmska','Museum','“Nummer 4 van 8, check.”'],['../handprints','Bruiloft','“Iedereen wilde er één.”'],['../print-mas','Antwerpen','“Nog één draai, toe.”']];
+const html=P.map(([i,t,q])=>`<div class="pol"><b>${t}</b><div style="background-image:url(media/client/${i}.jpg)"></div><em>${q}</em></div>`).join('');
+document.getElementById('strip').innerHTML=html+html;
+// form
+const f=document.getElementById('frm');
+f.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>pick(b.dataset.v));
+function pick(v){f.querySelectorAll('.seg button').forEach(x=>x.classList.toggle('on',x.dataset.v==v));f.classList.toggle('isev',v=='events')}
+document.querySelectorAll('[data-pick]').forEach(a=>a.addEventListener('click',()=>pick(a.dataset.pick)));
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+</script>
+</body>
+</html>
