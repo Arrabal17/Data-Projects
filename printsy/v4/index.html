@@ -413,7 +413,7 @@ h2.big::after{ content: ""; display: block; width: 64px; height: 9px; margin-top
     <div class="steps">
       <div class="step rv"><div class="v"><video src="media/step-draai.mp4" poster="media/step-draai-poster.jpg" autoplay muted loop playsinline></video></div><div class="t"><div class="n">01</div><h4>Munt erin</h4><p>€2 in de gleuf. Of een munt die je zelf uitdeelt.</p></div></div>
       <div class="step rv"><div class="v"><video src="media/client/cafe.mp4" poster="media/client/cafe-poster.jpg" autoplay muted loop playsinline></video></div><div class="t"><div class="n">02</div><h4>Draaien</h4><p>Eén draai aan de knop. Geen stroom nodig.</p></div></div>
-      <div class="step rv"><div class="v"><video src="media/step-print.mp4" poster="media/step-print-poster.jpg" autoplay muted loop playsinline></video></div><div class="t"><div class="n">03</div><h4>Iets om te houden</h4><p>Een mini print, sticker of tattoo. Collect all 8.</p></div></div>
+      <div class="step rv"><div class="v"><video src="media/step-print.mp4" poster="media/step-print-poster.jpg" autoplay muted loop playsinline></video></div><div class="t"><div class="n">03</div><h4>Iets om te houden</h4><p>Een mini print, sticker of tattoo. Collect them all.</p></div></div>
     </div>
   </div>
 </section>
@@ -470,7 +470,7 @@ h2.big::after{ content: ""; display: block; width: 64px; height: 9px; margin-top
 <section class="prints" id="prints">
   <div class="wrap">
     <div class="eyebrow" style="color:var(--blue)">@printsy.club</div>
-    <h2>Collect <span>all 8.</span></h2>
+    <h2>Collect <span>them all.</span></h2>
     <p style="max-width:560px;margin:0">Wat bezoekers uit de machine haalden. Tag ons op Instagram en verschijn hier.</p>
   </div>
   <div class="strip" id="strip"></div>
@@ -561,7 +561,7 @@ st.querySelectorAll('.back').forEach(b=>b.onclick=()=>st.classList.remove('open-
 // header
 const h=document.getElementById('hdr');const onS=()=>h.classList.toggle('scr',scrollY>innerHeight*.8);addEventListener('scroll',onS,{passive:true});onS();
 // prints strip
-const P=[['c-lucky','Launch','“Mijn print hangt al thuis.”'],['c-antwerp','Antwerpen','“Het leukste souvenir van de stad.”'],['c-stickers','Store opening','“Laptop vol stickers.”'],['c-tattoo','Feest','“Die tattoo! 😍”'],['../kmska','Museum','“Nummer 4 van 8, check.”'],['../handprints','Bruiloft','“Iedereen wilde er één.”'],['../print-mas','Antwerpen','“Nog één draai, toe.”']];
+const P=[['c-lucky','Launch','“Mijn print hangt al thuis.”'],['c-antwerp','Antwerpen','“Het leukste souvenir van de stad.”'],['c-stickers','Store opening','“Laptop vol stickers.”'],['c-tattoo','Feest','“Die tattoo! 😍”'],['../kmska','Museum','“Weer eentje voor de collectie.”'],['../handprints','Bruiloft','“Iedereen wilde er één.”'],['../print-mas','Antwerpen','“Nog één draai, toe.”']];
 const html=P.map(([i,t,q])=>`<div class="pol"><b>${t}</b><div style="background-image:url(media/client/${i}.jpg)"></div><em>${q}</em></div>`).join('');
 document.getElementById('strip').innerHTML=html+html;
 // form
