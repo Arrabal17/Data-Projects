@@ -838,7 +838,13 @@ video::-webkit-media-controls-start-playback-button,video::-webkit-media-control
  #opts .opt{flex:none;border:0!important;background:none!important;box-shadow:none!important;padding:8px 11px!important;font-size:13.5px!important;border-radius:999px!important;color:#5E4C53;white-space:nowrap}
  #opts .opt small{display:none!important}#opts .opt[aria-pressed=true]{background:#B10439!important;color:#fff!important}}
 .frow2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.frow2 label{min-width:0}.frow2 input{width:100%}
-html body header.scr{padding-top:10px!important;padding-bottom:10px!important;background:rgba(172,203,249,.82)!important;backdrop-filter:blur(14px) saturate(1.2)!important;-webkit-backdrop-filter:blur(14px) saturate(1.2)!important}html body header.scr .wm,html body header.scr .logo,html body header.scr nav a:not(.btn){color:#B10439!important}html body header.scr .burger,html body header.scr a.btn{background:#B10439!important;color:#fff!important}html body header.scr .burger *{color:#fff!important}
+html body header.scr{padding-top:10px!important;padding-bottom:10px!important}
+/* blauwe balk schuift zacht naar beneden, als een printje uit de gleuf */
+header::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(172,203,249,.84);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);border-radius:0 0 26px 26px;box-shadow:0 10px 30px -18px rgba(43,15,22,.45);transform:translateY(-101%);opacity:0;transition:transform .6s cubic-bezier(.22,1,.36,1),opacity .35s ease,border-radius .6s cubic-bezier(.22,1,.36,1);pointer-events:none}
+html body header.scr::before{transform:none;opacity:1;border-radius:0 0 18px 18px}
+header .wm,header .logo,header nav a,header .btn,header .burger,header .burger *{transition:color .45s ease,background-color .45s ease,transform .45s cubic-bezier(.22,1,.36,1),padding .3s,border-color .45s!important}
+html body header.scr nav .mono{color:#B10439!important;transition:color .45s}
+@media(prefers-reduced-motion:reduce){header::before{transition:opacity .2s}}html body header.scr .wm,html body header.scr .logo,html body header.scr nav a:not(.btn){color:#B10439!important}html body header.scr .burger,html body header.scr a.btn{background:#B10439!important;color:#fff!important}html body header.scr .burger *{color:#fff!important}
 header,header .wm,header .logo,header .burger{transition:padding .3s cubic-bezier(.22,1,.36,1),background-color .3s,font-size .3s,width .3s,height .3s,transform .3s}
 html body header.scr .wm,html body header.scr .logo{transform:scale(.86);transform-origin:left center}
 @media(max-width:760px){html body header.scr{padding-top:8px!important;padding-bottom:8px!important}html body header.scr .burger{transform:scale(.85)}}
