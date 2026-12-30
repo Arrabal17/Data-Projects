@@ -274,6 +274,7 @@ footer .logo{font:30px 'Bagel Fat One';color:var(--red)}
 }
 .info .ibtn{margin-top:24px}
 @media(max-width:900px){.info .ibtn{margin-top:18px}}
+body.sel-city #city,body.sel-city #city+div,body.sel-events #events{display:none}
 /* make it yours (uit v2) */
 #yours{.btn{ display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0px 22px; border-radius: 999px; background: rgb(255, 255, 255); color: var(--ink); font-weight: 700; text-decoration: none; border: 0px; font-size: 15px; cursor: pointer; }
 .btn.red{ background: var(--red); color: rgb(255, 255, 255); }
@@ -629,5 +630,6 @@ if(matchMedia('(hover:hover)').matches){let busy=0;m.addEventListener('mouseente
 })();</script>
 <script>document.querySelectorAll('.catsec .rv:not(.visual)').forEach(c=>{const b=document.createElement('button');b.className='morebtn';b.textContent='Meer lezen ↓';const a=c.querySelector('.btn.red');(a.closest('p')||a).before(b);b.onclick=()=>{c.classList.toggle('open');b.textContent=c.classList.contains('open')?'Minder ↑':'Meer lezen ↓'}})</script>
 <script>(()=>{const b=document.querySelector('.burger'),t=o=>{document.body.classList.toggle('mopen',o);b.setAttribute('aria-expanded',o)};b.onclick=()=>t(!document.body.classList.contains('mopen'));document.querySelectorAll('#mmenu a').forEach(a=>a.addEventListener('click',()=>t(false)))})()</script>
+<script>(()=>{const st=document.getElementById('stage');const sync=()=>{document.body.classList.toggle('sel-city',st.classList.contains('open-city'));document.body.classList.toggle('sel-events',st.classList.contains('open-events'))};new MutationObserver(sync).observe(st,{attributes:true,attributeFilter:['class']});sync()})()</script>
 </body>
 </html>
