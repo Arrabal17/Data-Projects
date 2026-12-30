@@ -88,11 +88,23 @@ h1{font:clamp(54px,6.4vw,96px)/.92 'Bagel Fat One';letter-spacing:-.01em}
 
 .A .big{font-size:110px!important;top:190px}.A .big br{display:none}
 .pv .lft .btn{white-space:nowrap}.C .band{top:170px}.C .lft{bottom:46px}.C .mach{right:60px;bottom:-230px}
+
+/* B2: video in de letters */
+.B2 .big{left:0;right:0;text-align:center;font-size:138px!important}
+.B2 .big .vt{position:relative;display:inline-block;margin-top:-8px;-webkit-text-stroke:0}
+.vt video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:url(#bsclip);-webkit-clip-path:url(#bsclip)}
+.vt svg{display:block;overflow:visible}
+.vt text{font-family:'Bagel Fat One';font-size:138px;letter-spacing:-2.76px}
 </style></head><body>
 <div class="lab"><b>A · TITEL LINKS, MACHINE RECHTS</b> — titel volledig vrij, machine schuin aan de zijkant met een blauwe sticker</div>
 <section class="s po pv A"><div class="nav"><span class="wm">printsy.</span><span class="nl">De ervaring<span>Plekken</span><span>Formules</span><span class="cta">Offerte aanvragen →</span></span></div><div class="big">SMALL PRINTS.<span>BIG SURPRISES.</span></div><span class="tag">€2<br>per<br>print</span><img class="mach" src="../media/machine-cutout.png" alt=""><div class="lft">Een vending machine vol mini prints. Voor je event, winkel of feest.<br><span class="btn r">Offerte aanvragen →</span><span class="btn ghost">Plan een call</span></div></section>
 <div class="lab"><b>B · TITEL BOVEN, MACHINE PIEPT ONDERAAN</b> — zoals 4, maar de machine komt pas onder de titel tevoorschijn</div>
 <section class="s po pv B"><div class="nav"><span class="wm">printsy.</span><span class="nl">De ervaring<span>Plekken</span><span>Formules</span><span class="cta">Offerte aanvragen →</span></span></div><div class="big">SMALL PRINTS.<span>BIG SURPRISES.</span></div><img class="mach" src="../media/machine-cutout.png" alt=""><div class="lft">Een vending machine vol mini prints. Voor je event, winkel of feest.<br><span class="btn r">Offerte aanvragen →</span></div><div class="rgt"><span class="mono">Twijfel je nog?</span><span class="btn">Plan een call</span></div></section>
+
+<div class="lab"><b>B2 · VIDEO IN DE LETTERS</b> — zoals B, "BIG SURPRISES." gevuld met de scherpe video, blauwe rand blijft</div>
+<section class="s po pv B B2"><div class="nav"><span class="wm">printsy.</span><span class="nl">De ervaring<span>Plekken</span><span>Formules</span><span class="cta">Offerte aanvragen →</span></span></div><div class="big">SMALL PRINTS.<br><span class="vt"><video src="../media/opening.mp4" autoplay muted loop playsinline></video><svg id="vts"><defs><clipPath id="bsclip"><text id="ct" x="0" y="0">BIG SURPRISES.</text></clipPath></defs><text id="ot" x="0" y="0" fill="none" stroke="#ACCBF9" stroke-width="2">BIG SURPRISES.</text></svg></span></div>
+<img class="mach" src="../media/machine-cutout.png" alt=""><div class="lft">Een vending machine vol mini prints. Voor je event, winkel of feest.<br><span class="btn r">Offerte aanvragen →</span></div><div class="rgt"><span class="mono">Twijfel je nog?</span><span class="btn">Plan een call</span></div></section>
+<script>document.fonts.ready.then(()=>{const o=document.getElementById('ot'),c=document.getElementById('ct'),sv=document.getElementById('vts');const b=o.getBBox();const y=-b.y+2;o.setAttribute('y',y);c.setAttribute('y',y);o.setAttribute('x',2);c.setAttribute('x',2);sv.setAttribute('width',Math.ceil(b.width)+4);sv.setAttribute('height',Math.ceil(b.height)+4)})</script>
 <div class="lab"><b>C · SCHUINE STROOK</b> — titel op een rode band dwars over het scherm, machine rechtsonder half in beeld</div>
 <section class="s po pv C"><div class="nav"><span class="wm">printsy.</span><span class="nl">De ervaring<span>Plekken</span><span>Formules</span><span class="cta">Offerte aanvragen →</span></span></div><span class="mono2">De viral print machine</span><div class="band"><b>SMALL PRINTS.</b><b>BIG SURPRISES.</b></div><img class="mach" src="../media/machine-cutout.png" alt=""><div class="lft">Een vending machine vol mini prints. Voor je event, winkel of feest.<br><span class="btn r">Offerte aanvragen →</span><span class="btn ghost">Plan een call</span></div></section>
 <div style="height:40px"></div></body></html>
