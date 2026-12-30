@@ -10,6 +10,8 @@
 :root{--red:#B10439;--hot:#E0164F;--blue:#ACCBF9;--blue2:#7FA6E6;--wine:#2B0F16;--cream:#F7F1E8;--ink:#2A1A20;--grey:#5E4C53}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
+html,body{overflow-x:hidden;overflow-x:clip;max-width:100%}
+.prints,.stage{overflow:clip}
 body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.55 'DM Sans',sans-serif}
 a{color:inherit;text-decoration:none}
 img,video{display:block}
@@ -161,6 +163,40 @@ footer .logo{font:30px 'Bagel Fat One';color:var(--red)}
   .fgrid{grid-template-columns:1fr}.fgrid .full{grid-column:auto}
   .offerte{margin:0 12px 12px}
 }
+
+@media(max-width:900px){
+  body{font-size:16px}
+  .wrap{padding:0 20px}
+  header{padding:16px 20px}header.scr{padding:10px 20px}
+  .home{justify-content:center;padding-top:40px}
+  .pills{gap:12px;margin-top:30px;flex-direction:column;align-items:stretch;width:100%;max-width:340px}
+  .pill{padding:8px 18px 8px 8px;gap:12px}.pill i{width:48px;height:48px}.pill b{font-size:20px}.pill small{display:none}.pill .ar{margin-left:auto;font-size:22px}
+  .scrollhint{display:none}
+  .info .ticks li:nth-child(n+3),.info .meta,.info .sub{display:none}
+  .info h3{font-size:36px;margin-bottom:12px}.info .btn{padding:12px 18px;font-size:14px}
+  .vcard{height:250px;border-radius:20px}.vcard .machines{transform:scale(.7);transform-origin:50% 100%}
+  .eyebrow{font-size:11px}
+  h2{font-size:40px}
+  .steps{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:26px -20px 0;padding:0 20px 6px;scrollbar-width:none}
+  .steps::-webkit-scrollbar{display:none}
+  .step{flex:0 0 72%;scroll-snap-align:start}.step .v{aspect-ratio:1/1}.step .t{padding:16px 18px 18px}.step h4{font-size:22px}.step p{font-size:14px}
+  .catsec .lead{font-size:16px}.catsec .ticks li:nth-child(n+3){display:none}.ticks{font-size:15px}
+  .catsec .visual{height:300px}.events .visual .machines{transform:scale(.72);transform-origin:50% 100%}
+  .citylist{gap:6px;margin:16px 0}.citylist span{font-size:12px;padding:5px 10px}
+  .outs{gap:6px;margin:16px 0}.outs span{font-size:12px;padding:3px 10px 3px 3px}.outs i{width:26px;height:26px}
+  .tg{font-size:11px;padding:4px 9px}
+  .pol{width:170px}.pol div{height:170px}.pol em{font-size:12px}
+  .handle{display:block;margin:10px 0 0!important;font-size:11px}
+  .fcard{padding:26px}.fcard h3{font-size:30px}.fcard .ticks li:nth-child(n+4){display:none}
+  .faq summary{font-size:18px}
+  .offerte .split>div:first-child p:not(.mono){font-size:15px}
+  .fgrid{grid-template-columns:1fr 1fr;gap:10px}.fgrid .full{grid-column:span 2}.fgrid input,.fgrid select,.fgrid textarea{padding:13px 14px;font-size:15px}
+  .fgrid input[type=email],.fgrid input:first-child{grid-column:span 2}
+  footer{flex-direction:column;gap:8px;text-align:center;padding:36px 20px}
+  .rv{opacity:1;transform:none}
+  #yours{padding:80px 0}
+}
+
 /* make it yours (uit v2) */
 #yours{.btn{ display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0px 22px; border-radius: 999px; background: rgb(255, 255, 255); color: var(--ink); font-weight: 700; text-decoration: none; border: 0px; font-size: 15px; cursor: pointer; }
 .btn.red{ background: var(--red); color: rgb(255, 255, 255); }
@@ -512,13 +548,13 @@ f.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>pick(b.dataset.v));
 function pick(v){f.querySelectorAll('.seg button').forEach(x=>x.classList.toggle('on',x.dataset.v==v));f.classList.toggle('isev',v=='events')}
 document.querySelectorAll('[data-pick]').forEach(a=>a.addEventListener('click',()=>pick(a.dataset.pick)));
 // reveal
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:0,rootMargin:'0px 0px -10% 0px'});
 document.querySelectorAll('.rv').forEach(e=>io.observe(e));
 </script>
 <script>(()=>{const $=id=>document.getElementById(id);
 const io=(el,f,t)=>new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){f();o.disconnect()}},{threshold:t}).observe(el);
-const t=document.querySelector('#yours .mtl');io(t,()=>t.classList.remove('pre'),.3);
-const ob=document.querySelector('#yours .orb');io(ob,()=>ob.classList.remove('pre'),.3);
+const t=document.querySelector('#yours .mtl');io(t,()=>t.classList.remove('pre'),0);
+const ob=document.querySelector('#yours .orb');io(ob,()=>ob.classList.remove('pre'),0);
 const m=$('mkm'),img=$('mkp');
 const fire=()=>{m.classList.remove('out');void m.offsetWidth;setTimeout(()=>m.classList.add('out'),350)};
 $('mkchips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('mkchips').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));m.classList.toggle('go');img.src='media/panels/'+b.dataset.p+'.jpg';img.classList.remove('in');void img.offsetWidth;img.classList.add('in');fire()});
