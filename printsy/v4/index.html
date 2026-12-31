@@ -191,7 +191,8 @@ footer .logo{font:30px 'Bagel Fat One';color:var(--red)}
   .pill .ar{font-size:16px!important;margin-left:auto}
   .pill b>span{color:#B10439!important;font-family:"Bagel Fat One"}
   .stage:not(.open-city):not(.open-events) .sc video{height:56%;object-position:50% 78%}
-  .stage:not(.open-city):not(.open-events) .se video{top:auto;bottom:0;height:56%;object-position:50% 62%}
+  .stage:not(.open-city):not(.open-events) .se video{height:56%;object-position:50% 62%}
+  .se video{top:auto!important;bottom:0}
   .wrap{padding:0 20px}
   header{padding:16px 20px}header.scr{padding:10px 20px}
   .home{justify-content:center;padding-top:40px}
@@ -305,6 +306,14 @@ footer .flinks{display:flex;gap:18px;flex-wrap:wrap;justify-content:center}foote
   /* 11 uitlijning */
   #faq .eyebrow,#faq h2{text-align:left}
 }
+
+/* vloeiende open/terug-animatie */
+.side{will-change:clip-path}
+.side video{transition:height .9s cubic-bezier(.7,0,.2,1),width .9s cubic-bezier(.7,0,.2,1),object-position .9s cubic-bezier(.7,0,.2,1),opacity .6s}
+.home{transition:opacity .45s ease .4s,transform .6s cubic-bezier(.2,.8,.2,1) .4s!important}
+.open-city .home,.open-events .home{transition:opacity .2s ease,transform .3s ease!important}
+.info{transition:opacity .2s ease,transform .3s ease!important}
+.open-city #i-city,.open-events #i-events{transition:opacity .45s ease .55s,transform .6s cubic-bezier(.2,.8,.2,1) .55s!important}
 /* make it yours (uit v2) */
 #yours{.btn{ display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0px 22px; border-radius: 999px; background: rgb(255, 255, 255); color: var(--ink); font-weight: 700; text-decoration: none; border: 0px; font-size: 15px; cursor: pointer; }
 .btn.red{ background: var(--red); color: rgb(255, 255, 255); }
