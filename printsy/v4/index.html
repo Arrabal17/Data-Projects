@@ -733,7 +733,7 @@ const L=['media/client/kar2.mp4','media/client/kar.mp4'];
 const b=a.cloneNode();b.removeAttribute('id');b.removeAttribute('autoplay');b.style.opacity='0';a.after(b);
 a.src=L[0];a.poster='media/client/kar2-poster.jpg';b.src=L[1];b.preload='auto';
 let cur=a,nxt=b,k=0,busy=false;
-const tick=()=>{if(!busy&&cur.duration&&cur.duration-cur.currentTime<.7){busy=true;k=(k+1)%L.length;
+const OUT={'kar2.mp4':2.15,'kar.mp4':7.9};const tick=()=>{const t=OUT[cur.src.split('/').pop()];if(!busy&&cur.duration&&cur.currentTime>=t){busy=true;k=(k+1)%L.length;
   nxt.currentTime=0;nxt.play().catch(()=>{});nxt.style.opacity='';cur.style.opacity='0';
   const old=cur;setTimeout(()=>{old.pause();old.currentTime=0;busy=false},800);
   [cur,nxt]=[nxt,cur]}};
