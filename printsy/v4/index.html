@@ -521,16 +521,28 @@ h2.big::after{ content: ""; display: block; width: 64px; height: 9px; margin-top
 #stage .pills.d1 .pill .ar{font:700 18px 'DM Sans';transition:transform .25s}
 #stage .pills.d1 .pill:hover .ar{transform:translateX(4px)}
 @media(min-width:900px){#stage .pills.d1{left:50%;right:auto;transform:translateX(-50%);width:520px!important;gap:40px!important;bottom:48px}#stage .pills.d1 .pill b{font-size:30px!important}}
+</style><style>
+@media(max-width:900px){
+#hdr{position:fixed!important;left:0;right:0;display:flex!important;justify-content:center!important;align-items:center!important;padding-left:20px!important;padding-right:20px!important}
+#hdr .logo{margin:0 auto!important;font-size:24px!important}
+#hdr nav{position:absolute!important;inset:0 20px;display:flex!important;justify-content:space-between!important;align-items:center!important;pointer-events:none;gap:0!important}
+#hdr nav>*,#hdr .burger,#hdr .cta{pointer-events:auto!important}
+#hdr .burger{all:unset;cursor:pointer;order:-1;font:700 14px 'DM Sans';color:#fff;padding:10px 0}
+#hdr .burger i{display:none!important}#hdr .burger:before{content:'Menu'}
+#hdr .cta{all:unset;cursor:pointer;font:700 14px 'DM Sans';color:#fff!important;padding:10px 0;display:inline-block!important}
+#hdr .cta:after{content:''}
+#hdr.scr .burger,#hdr.scr .cta{color:var(--red,#B10439)!important}
+}
 </style></head>
 <body>
 
 <header id="hdr">
   <a class="logo" href="#">printsy.</a>
   <nav>
-    <div class="dd"><a href="#city">City ▾</a><div><div><a href="#city">City collections</a><a href="#city">Voor je zaak</a></div></div></div>
-    <div class="dd"><a href="#events">Events ▾</a><div><div><a href="#events">Product launches</a><a href="#events">Store openings</a><a href="#events">Feesten &amp; bruiloften</a></div></div></div>
+    <div class="dd"><a href="city.html">City ▾</a><div><div><a href="city.html">City collections</a><a href="city.html">Voor je zaak</a></div></div></div>
+    <div class="dd"><a href="events.html">Events ▾</a><div><div><a href="events.html">Product launches</a><a href="events.html">Store openings</a><a href="events.html">Feesten &amp; bruiloften</a></div></div></div>
     <a href="#prints">Prints</a>
-    <a class="cta" href="#offerte">Offerte →</a>
+    <a class="cta" href="#offerte">Offerte</a>
     <button class="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button>
   </nav>
 </header>
