@@ -22,7 +22,7 @@ h1{font:clamp(34px,8vw,48px)/.95 'Bagel Fat One';font-weight:400;color:var(--r);
 .btn{all:unset;cursor:pointer;background:var(--r);color:#fff;font:700 15px 'DM Sans';padding:15px 24px;border-radius:99px;white-space:nowrap}.btn[disabled]{opacity:.4;cursor:default}
 .back{all:unset;cursor:pointer;font:700 14px 'DM Sans';padding:15px 6px;color:var(--r)}
 .note{font:12px 'Space Mono';opacity:.7;margin-top:22px}
-.done{text-align:center;padding-top:30px}.done .stamp{width:120px;height:120px;margin:0 auto 24px;border-radius:50%;border:3px dashed var(--r);display:grid;place-items:center;font:22px 'Bagel Fat One';color:var(--r);transform:rotate(-8deg)}
+.done{padding-top:8vh}.done h1{font-size:clamp(48px,12vw,72px)}.done p{font-size:17px;margin:0 0 34px}.done .home{font:700 15px "DM Sans";color:#B10439;border-bottom:2px solid #B10439;padding-bottom:3px}body.sent .mono,body.sent .prog{visibility:hidden}.done .stamp{width:120px;height:120px;margin:0 auto 24px;border-radius:50%;border:3px dashed var(--r);display:grid;place-items:center;font:22px 'Bagel Fat One';color:var(--r);transform:rotate(-8deg)}
 </style></head><body><div class="wrap">
 <div class="hd"><a href="javascript:history.length>1?history.back():location.href='index.html'">← Terug</a><a class="logo" href="index.html">printsy.</a><span></span></div>
 <form id="f" novalidate>
@@ -40,11 +40,11 @@ h1{font:clamp(34px,8vw,48px)/.95 'Bagel Fat One';font-weight:400;color:var(--r);
 <label class="fl"><span>E-mail</span><input name="email" type="email" inputmode="email" autocomplete="email" required></label>
 <label class="fl"><span>Telefoon (optioneel)</span><input name="tel" type="tel" inputmode="tel" autocomplete="tel"></label>
 <div class="row"><button class="back" type="button" data-prev>← Vorige</button><button class="btn" type="submit">Verstuur →</button></div>
-<p class="note">Antwoord binnen 2 werkdagen · hello@printsy.club</p></div>
-<div class="step done" data-s="4"><div class="stamp">printsy.</div><h1>Bedankt<span>!</span></h1><p>We nemen binnen twee werkdagen contact op.<br><small style="opacity:.6">(demo: er werd niets verzonden)</small></p><p style="margin-top:26px"><a class="btn" href="index.html">Terug naar home</a></p></div>
+<p class="note">Liever mailen? hello@printsy.club</p></div>
+<div class="step done" data-s="4"><h1>Bedankt<span>.</span></h1><p>We hebben je aanvraag goed ontvangen<br>en nemen contact met je op.</p><a class="home" href="index.html">← Terug naar home</a></div>
 </form></div>
 <script>(()=>{const f=document.getElementById('f'),S=[...f.querySelectorAll('.step')],bar=document.getElementById('bar'),lbl=document.getElementById('lbl'),T=document.getElementById('type'),nx=f.querySelector('[data-s="1"] [data-next]');let k=1;
-const show=n=>{k=n;S.forEach(s=>s.classList.toggle('on',+s.dataset.s===n));bar.style.width=(n>=4?100:n*33.34)+'%';lbl.textContent=n>=4?'Verzonden':n===3?'Bijna klaar':'Stap '+n+' van 3';scrollTo({top:0,behavior:'smooth'});const i=f.querySelector('.step.on input:not([type=hidden])');if(i&&n>1)setTimeout(()=>i.focus({preventScroll:true}),350)};
+const show=n=>{k=n;S.forEach(s=>s.classList.toggle('on',+s.dataset.s===n));bar.style.width=(n>=4?100:n*33.34)+'%';document.body.classList.toggle('sent',n>=4);lbl.textContent=n>=4?'Verzonden':n===3?'Bijna klaar':'Stap '+n+' van 3';scrollTo({top:0,behavior:'smooth'});const i=f.querySelector('.step.on input:not([type=hidden])');if(i&&n>1)setTimeout(()=>i.focus({preventScroll:true}),350)};
 const pick=v=>{T.value=v;f.querySelectorAll('.pick button').forEach(b=>b.classList.toggle('sel',b.dataset.v===v));nx.disabled=false;document.getElementById('wlab').textContent=v==='City'?'Zaak & stad':'Waar & wanneer';document.getElementById('waar').placeholder=v==='City'?'bv. Koffiebar, Antwerpen':'bv. Gent, 14 juni'};
 f.querySelectorAll('.pick button').forEach(b=>b.onclick=()=>{pick(b.dataset.v);setTimeout(()=>show(2),280)});
 f.querySelectorAll('[data-next]').forEach(b=>b.onclick=()=>show(k+1));f.querySelectorAll('[data-prev]').forEach(b=>b.onclick=()=>show(k-1));
