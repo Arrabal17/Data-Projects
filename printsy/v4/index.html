@@ -505,6 +505,7 @@ h2.big::after{ content: ""; display: block; width: 64px; height: 9px; margin-top
 @keyframes tick { 
 #yours{padding:120px 0}
 </style>
+<link rel="prefetch" href="city.html"><link rel="prefetch" href="events.html">
 </head>
 <body>
 
@@ -730,9 +731,9 @@ if(matchMedia('(hover:hover)').matches){let busy=0;m.addEventListener('mouseente
 <script>(()=>{if(!('IntersectionObserver' in window))return;const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.play&&v.play().catch(()=>{})}else{v.pause()}}),{rootMargin:'150px 0px'});const reg=()=>document.querySelectorAll('video').forEach(v=>{if(!v.dataset.io){v.dataset.io=1;io.observe(v)}});reg();setTimeout(reg,800)})()</script>
 
 <script>(()=>{const go=(el,url,col)=>{const r=el.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
-const o=document.createElement('div');o.style.cssText=`position:fixed;inset:0;z-index:9999;background:#B10439;clip-path:circle(0px at ${x}px ${y}px);transition:clip-path .62s cubic-bezier(.7,0,.2,1);pointer-events:none`;
+const o=document.createElement('div');o.style.cssText=`position:fixed;inset:0;z-index:9999;background:#B10439;clip-path:circle(0px at ${x}px ${y}px);transition:clip-path .5s cubic-bezier(.65,0,.35,1);pointer-events:none`;
 const t=document.createElement('div');t.innerHTML='PRINTSY. <span style="color:#ACCBF9">'+col+'</span>';t.style.cssText=`position:fixed;left:50%;top:${y}px;transform:translate(-50%,-50%) scale(.5);opacity:0;z-index:10000;color:#fff;font:44px 'Bagel Fat One';white-space:nowrap;transition:opacity .3s .3s,top .6s cubic-bezier(.2,.8,.2,1) .2s,transform .6s cubic-bezier(.2,.8,.2,1) .2s;pointer-events:none`;
-document.body.append(o,t);requestAnimationFrame(()=>requestAnimationFrame(()=>{o.style.clipPath=`circle(${R}px at ${x}px ${y}px)`;t.style.opacity=1;t.style.transform='translate(-50%,-50%) scale(1)';t.style.top='45%'}));
-sessionStorage.setItem('pfx','1');setTimeout(()=>location.href=url,720);setTimeout(()=>{o.remove();t.remove()},2500)};
+document.body.append(o);requestAnimationFrame(()=>requestAnimationFrame(()=>{o.style.clipPath=`circle(${R}px at ${x}px ${y}px)`;t.style.opacity=1;t.style.transform='translate(-50%,-50%) scale(1)';t.style.top='45%'}));
+sessionStorage.setItem('pfx','1');setTimeout(()=>location.href=url,380);setTimeout(()=>{o.remove();t.remove()},2500)};
 document.querySelectorAll('.pill').forEach(p=>{p.onclick=null;p.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();const c=p.classList.contains('c');go(p,c?'city.html':'events.html',c?'City':'Events')},true)})})()</script></body>
 </html>
