@@ -345,6 +345,22 @@ footer .flinks{display:flex;gap:18px;flex-wrap:wrap;justify-content:center}foote
 .mmenu .big span{display:inline!important}
 .mmenu .sm{flex-direction:column;gap:0!important;margin:10px 0 28px!important}
 .mmenu .sm a{padding:9px 0!important;font-size:18px!important}
+@media(max-width:900px){
+  .offerte form{display:grid!important;grid-template-columns:1fr 1fr;gap:8px!important}
+  .offerte form>*{margin:0!important;min-width:0}
+  .offerte form .fgrid{display:contents!important}
+  .offerte form input,.offerte form select{height:46px!important;padding:0 14px!important;border-radius:14px!important;font-size:16px!important;width:100%!important;box-sizing:border-box}
+  .offerte form textarea{grid-column:1/-1;height:76px!important;min-height:0!important;border-radius:14px!important;font-size:16px!important;width:100%!important;box-sizing:border-box}
+  .offerte form [name=locatie],.offerte form select,.offerte form button,.offerte form .tog,.offerte form [role=tablist]{grid-column:1/-1}
+  .offerte .split>div:first-child .mono{display:none!important}
+  .offerte h2{margin-bottom:6px!important}
+  .offerte .split{gap:14px!important}
+}
+@media(max-width:900px){
+  .offerte form .seg,.offerte form>p,.offerte form .note,.offerte form .fgrid textarea{grid-column:1/-1!important}.offerte form .fgrid select{grid-column:auto!important;padding-right:6px!important}
+}
+.f1{display:none;font:14px 'DM Sans';color:#2A1A20;margin:-10px 0 20px}.f1 i{color:#B10439;font-style:normal;margin:0 6px}
+@media(max-width:900px){.f1{display:block}}
 /* make it yours (uit v2) */
 #yours{.btn{ display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0px 22px; border-radius: 999px; background: rgb(255, 255, 255); color: var(--ink); font-weight: 700; text-decoration: none; border: 0px; font-size: 15px; cursor: pointer; }
 .btn.red{ background: var(--red); color: rgb(255, 255, 255); }
@@ -557,7 +573,7 @@ h2.big::after{ content: ""; display: block; width: 64px; height: 9px; margin-top
     <div class="rv">
       <div class="eyebrow">Voor je stad of zaak</div>
       <h2>PRINTSY. <span>City</span></h2>
-      <p class="lead">A lasting experience at your location. <span class="mt">Een machine in jouw winkel of zaak, met de collectie van jouw stad.</span></p>
+      <p class="lead">A lasting experience at your location. <span class="mt">Een machine in jouw winkel of zaak, met de collectie van jouw stad.</span></p><p class="f1">Wij plaatsen<i>✦</i>wij vullen bij<i>✦</i>jij verdient</p>
       <ul class="ticks"><li>Machine op jouw locatie, wij doen de rest</li><li>We vullen aan, onderhouden en cureren de collectie</li><li>Optie: een design volledig in jouw stijl</li></ul>
       <p class="price">Eenmalige fee voor design + machine · daarna maandelijks</p><div class="citylist"><em>Collecties in</em><span>Antwerpen</span><span>Gent</span><span>Brussel</span><span>Knokke</span></div>
       <a class="btn red" href="#offerte" data-pick="city">Machine voor je zaak <span class="ar">→</span></a>
@@ -575,7 +591,7 @@ h2.big::after{ content: ""; display: block; width: 64px; height: 9px; margin-top
     <div class="rv">
       <div class="eyebrow">Voor je event</div>
       <h2>PRINTSY. <span>Events</span></h2>
-      <p class="lead">A unique experience for special moments. <span class="mt">Een machine volledig in jouw stijl, voor één dag of één week.</span></p>
+      <p class="lead">A unique experience for special moments. <span class="mt">Een machine volledig in jouw stijl, voor één dag of één week.</span></p><p class="f1">Eigen design<i>✦</i>wij leveren<i>✦</i>gasten draaien</p>
       <p class="price">Basispakket + personalisatie · voorschot via Stripe</p><div class="outs"><span><i style="background-image:url(media/client/c-lucky.jpg)"></i>Mini prints</span><span><i style="background-image:url(media/client/c-stickers.jpg)"></i>Stickers</span><span><i style="background-image:url(media/client/c-tattoo.jpg)"></i>Tijdelijke tattoos</span></div>
       <ul class="ticks"><li>Product launches, store openings, feesten, bruiloften</li><li>Basispakket + personalisatie-opties</li><li>Boek met een voorschot, de rest na bevestiging</li></ul>
       <p style="margin-top:26px"><a class="btn red" href="#offerte" data-pick="events">Plan je event <span class="ar">→</span></a></p>
