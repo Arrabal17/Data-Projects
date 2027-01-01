@@ -511,10 +511,10 @@ h2.big::after{ content: ""; display: block; width: 64px; height: 9px; margin-top
 #stage .side.sc video{filter:brightness(.55) saturate(.8);position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;transform:none!important;opacity:1!important;object-position:50% 50%!important}
 #stage .side.sc:after{content:'';position:absolute;inset:0;background:linear-gradient(rgba(20,8,12,.2),transparent 30%,transparent 50%,rgba(20,8,12,.85));pointer-events:none}
 #stage .side.se,#stage .scrollhint{display:none!important}
-#stage .home{justify-content:center!important;padding:0 20px!important}
+#stage .home{justify-content:center!important;padding:0 20px!important;z-index:30!important;opacity:1!important}
 #stage .pills.d1{position:absolute!important;left:20px;right:20px;bottom:max(34px,env(safe-area-inset-bottom));margin:0!important;display:flex!important;flex-direction:row!important;gap:12px!important;max-width:none!important;width:auto!important}
 #stage .pills.d1 .pill{all:unset;flex:1;cursor:pointer;text-align:center;color:#fff;padding:0 0 8px;border-bottom:3px solid var(--blue);transition:border-color .25s,transform .25s}
-#stage .pills.d1 .pill,#stage .pills.d1 .pill *{color:#fff!important;background:none!important}
+#stage .pills.d1 .pill,#stage .pills.d1 .pill *{color:#fff!important;-webkit-text-fill-color:#fff!important;background:none!important;opacity:1!important;text-shadow:none!important}
 #stage .pills.d1 .pill.e{border-bottom-color:#fff}
 #stage .pills.d1 .pill small{display:block;font:10px 'Space Mono',monospace;letter-spacing:.12em;opacity:.8;margin-bottom:2px}
 #stage .pills.d1 .pill b{font:400 24px 'Bagel Fat One'!important;display:inline-flex;gap:8px;align-items:center}
