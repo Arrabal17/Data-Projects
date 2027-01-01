@@ -326,6 +326,16 @@ footer .flinks{display:flex;gap:18px;flex-wrap:wrap;justify-content:center}foote
   .stage:not(.open-city):not(.open-events) .sc video{height:62%!important}
   .stage .se video{height:100%!important;object-position:50% 60%!important}
 }
+
+/* mobiel: categorie-secties minimalistisch */
+@media(max-width:900px){
+  .catsec .eyebrow,.catsec .price,.catsec .citylist,.catsec .morebtn,.catsec .mt,.catsec .ticks,.catsec .outs{display:none!important}
+  .catsec h2{margin:0 0 10px!important}
+  .catsec .lead{margin:0 0 20px!important;font-size:17px!important}
+  .catsec{padding-top:44px!important;padding-bottom:20px!important}
+  .catsec .split{gap:22px!important}
+}
+@media(max-width:900px){#faq,.mmenu a[href="#faq"],footer a[href="#faq"]{display:none!important}.events .split>.visual{order:2}}
 /* make it yours (uit v2) */
 #yours{.btn{ display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0px 22px; border-radius: 999px; background: rgb(255, 255, 255); color: var(--ink); font-weight: 700; text-decoration: none; border: 0px; font-size: 15px; cursor: pointer; }
 .btn.red{ background: var(--red); color: rgb(255, 255, 255); }
