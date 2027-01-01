@@ -690,29 +690,6 @@ body.mopen #hdr .burger{background:none!important;box-shadow:none!important;colo
 </section>
 
 <!-- OFFERTE -->
-<section class="offerte" id="offerte">
-  <div class="wrap split" style="align-items:start">
-    <div>
-      <div class="eyebrow" style="color:var(--blue)">Offerte</div>
-      <h2>Zin in een <span>Printsy?</span></h2>
-      <p style="color:var(--cream);max-width:440px">Vertel ons waar en wanneer. We sturen je graag een voorstel.</p>
-      <p class="mono" style="font-size:13px;color:var(--blue);margin-top:30px">hello@printsy.club · @printsy.club</p>
-    </div>
-    <form id="frm" onsubmit="event.preventDefault();this.querySelector('.note').textContent='Bedankt! (demo: er werd niets verzonden)'">
-      <div class="seg"><button type="button" class="on" data-v="city">City</button><button type="button" data-v="events">Events</button></div>
-      <div class="fgrid">
-        <input name="naam" autocomplete="name" placeholder="Naam" required><input name="email" type="email" autocomplete="email" inputmode="email" placeholder="E-mail" required>
-        <input name="bedrijf" autocomplete="organization" placeholder="Bedrijf / organisatie"><input name="telefoon" type="tel" autocomplete="tel" inputmode="tel" placeholder="Telefoon">
-        <input name="locatie" class="onlyci" autocomplete="address-level2" placeholder="Locatie (stad, zaak)"><select name="collectie" class="onlyci" aria-label="Soort collectie"><option>Collectie van een stad</option><option>Eigen design</option></select>
-        <input name="datum" class="onlyev" type="date" aria-label="Datum van je event"><select name="product" class="onlyev" aria-label="Product"><option>Mini prints</option><option>Stickers</option><option>Tijdelijke tattoos</option><option>Een mix</option></select>
-        <textarea name="bericht" class="full" placeholder="Vertel kort over je plek of event"></textarea>
-      </div>
-      <p style="margin-top:16px"><button class="btn red" style="border:0;cursor:pointer">Verstuur aanvraag <span class="ar">→</span></button></p>
-      <div class="note"></div>
-    </form>
-  </div>
-</section>
-
 <section class="pc2" id="contact" style="background:#B10439;color:#fff;text-align:center;padding:56px 20px;border-radius:34px 34px 0 0;margin-top:-34px;position:relative;z-index:2">
 <p style="font:12px 'Space Mono',monospace;letter-spacing:.12em;text-transform:uppercase;opacity:.75;margin:0 0 12px">Contact</p>
 <a href="mailto:hello@printsy.club" style="display:block;font:400 clamp(26px,6vw,44px)/1.1 'Bagel Fat One';color:#fff;text-decoration:none;margin:0 0 10px">hello@printsy.club</a>
@@ -745,11 +722,6 @@ const h=document.getElementById('hdr');const onS=()=>h.classList.toggle('scr',sc
 const P=[['c-lucky','Launch','“Mijn print hangt al thuis.”'],['c-antwerp','Antwerpen','“Het leukste souvenir van de stad.”'],['c-stickers','Store opening','“Laptop vol stickers.”'],['c-tattoo','Feest','“Die tattoo! 😍”'],['../kmska','Museum','“Weer eentje voor de collectie.”'],['../handprints','Bruiloft','“Iedereen wilde er één.”'],['../print-mas','Antwerpen','“Nog één draai, toe.”']];
 const html=P.map(([i,t,q])=>`<div class="pol"><b>${t}</b><div style="background-image:url(media/client/${i}.jpg)"></div><em>${q}</em></div>`).join('');
 document.getElementById('strip').innerHTML=html+html;
-// form
-const f=document.getElementById('frm');
-f.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>pick(b.dataset.v));
-function pick(v){f.querySelectorAll('.seg button').forEach(x=>x.classList.toggle('on',x.dataset.v==v));f.classList.toggle('isev',v=='events')}
-document.querySelectorAll('[data-pick]').forEach(a=>a.addEventListener('click',()=>pick(a.dataset.pick)));
 // reveal
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:0,rootMargin:'0px 0px -10% 0px'});
 document.querySelectorAll('.rv').forEach(e=>io.observe(e));
