@@ -553,7 +553,11 @@ body.mopen #hdr .burger{background:none!important;box-shadow:none!important;colo
 #yours .mkmach{position:absolute!important;right:16px!important;left:auto!important;bottom:16px!important;top:auto!important;width:118px!important;margin:0!important;transform:none!important;opacity:1!important}
 #yours .mkmach .kn{display:none}
 #yours .mkcta{text-align:left!important;margin:16px 0 0!important}#yours .mkcta .btn{display:inline-flex!important;width:auto!important;font-size:13px!important;padding:11px 16px!important}#yours .mkcta .btn .lg{display:none}
-}</style></head>
+}</style><style>.hsub{color:rgba(255,255,255,.85);font:16px/1.5 'DM Sans',sans-serif;margin:16px 0 0;text-align:center}
+.slot2{display:inline-grid;vertical-align:top;overflow:hidden;height:1.5em;line-height:1.5;text-align:left;transition:width .55s cubic-bezier(.22,1,.36,1);border-bottom:2px solid #B10439}
+.slot2 span{grid-area:1/1;white-space:nowrap;justify-self:start;font-weight:700;color:#fff;transition:transform .55s cubic-bezier(.22,1,.36,1),opacity .4s}
+.slot2 span.out{transform:translateY(-100%);opacity:0}.slot2 span.in{transform:translateY(100%);opacity:0}
+@media(max-width:900px){#stage .home .slogan{position:static!important;transform:none!important}#stage .home .sgrp{position:absolute;left:20px;right:20px;top:50%;transform:translateY(-50%)}}</style></head>
 <body>
 
 <header id="hdr">
@@ -576,7 +580,7 @@ body.mopen #hdr .burger{background:none!important;box-shadow:none!important;colo
   <div class="side sc"><video id="karv" src="media/client/hero-loop.mp4" poster="media/client/hero-loop-poster.jpg" autoplay muted loop playsinline></video></div>
   <div class="side se"><video src="media/client/cafe-clean.mp4" poster="media/client/cafe-clean-poster.jpg" autoplay muted loop playsinline></video></div>
   <div class="home">
-    <h1 class="slogan">Small prints.<br><span>Big surprises.</span></h1>
+    <div class="sgrp"><h1 class="slogan">Small prints.<br><span>Big surprises.</span></h1><p class="hsub">Een vending machine vol mini prints.<br>Voor je <span class="slot2" id="slot2"><span>event.</span></span></p></div>
     <div class="pills d1">
       <button class="pill c" data-o="open-city"><small>PRINTSY.</small><b>City <span class="ar">→</span></b></button>
       <button class="pill e" data-o="open-events"><small>PRINTSY.</small><b>Events <span class="ar">→</span></b></button>
@@ -758,5 +762,7 @@ if(matchMedia('(hover:hover)').matches){let busy=0;m.addEventListener('mouseente
 const at=(el)=>{const r=el.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]};
 document.querySelectorAll('#hdr .burger').forEach(b=>b.addEventListener('pointerdown',()=>{if(document.body.classList.contains('mopen'))return;const[x,y]=at(b);m.style.setProperty('--cx',x+'px');m.style.setProperty('--cy',y+'px')},true));
 document.querySelectorAll('#hdr .cta,#mmenu .m5o').forEach(a=>a.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey)return;e.preventDefault();const[x,y]=at(a);bx.style.transition='none';bx.style.clipPath=`circle(0 at ${x}px ${y}px)`;bx.offsetWidth;bx.style.transition='clip-path .6s cubic-bezier(.7,0,.2,1)';bx.style.clipPath=`circle(150% at ${x}px ${y}px)`;setTimeout(()=>location.href=a.href,560)}));
-addEventListener('pageshow',()=>{bx.style.transition='none';bx.style.clipPath='circle(0 at 50% 50%)'})})()</script></body>
+addEventListener('pageshow',()=>{bx.style.transition='none';bx.style.clipPath='circle(0 at 50% 50%)'})})()</script><script>(()=>{const s=document.getElementById('slot2');if(!s||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+const W=['event.','markt.','winkel.','festival.','bruiloft.','merk.'];let k=0;s.style.width=s.firstElementChild.getBoundingClientRect().width+'px';
+setTimeout(()=>setInterval(()=>{if(document.hidden)return;k=(k+1)%W.length;const o=s.lastElementChild;const n=document.createElement('span');n.className='in';n.textContent=W[k];s.appendChild(n);s.style.width=n.getBoundingClientRect().width+'px';o.className='out';n.className='';setTimeout(()=>o.remove(),600)},1900),1500)})();</script></body>
 </html>
