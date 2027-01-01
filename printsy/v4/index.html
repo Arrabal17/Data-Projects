@@ -506,7 +506,22 @@ h2.big::after{ content: ""; display: block; width: 64px; height: 9px; margin-top
 #yours{padding:120px 0}
 </style>
 <link rel="prefetch" href="city.html"><link rel="prefetch" href="events.html">
-</head>
+<style>
+#stage .side.sc{inset:0!important;top:0!important;bottom:0!important;height:100%!important;max-width:none!important;transform:none!important;background:var(--wine);width:100%!important;left:0!important;right:0!important;clip-path:none!important;-webkit-mask:none!important;mask:none!important}
+#stage .side.sc video{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;transform:none!important;opacity:1!important;object-position:50% 50%!important}
+#stage .side.sc:after{content:'';position:absolute;inset:0;background:linear-gradient(rgba(43,15,22,.25),rgba(43,15,22,.15) 40%,rgba(43,15,22,.6));pointer-events:none}
+#stage .side.se,#stage .scrollhint{display:none!important}
+#stage .home{justify-content:center!important;padding:0 20px!important}
+#stage .pills.d1{position:absolute!important;left:20px;right:20px;bottom:max(34px,env(safe-area-inset-bottom));margin:0!important;display:flex!important;flex-direction:row!important;gap:12px!important;max-width:none!important;width:auto!important}
+#stage .pills.d1 .pill{all:unset;flex:1;cursor:pointer;text-align:center;color:#fff;padding:0 0 8px;border-bottom:3px solid var(--blue);transition:border-color .25s,transform .25s}
+#stage .pills.d1 .pill,#stage .pills.d1 .pill *{color:#fff!important;background:none!important}
+#stage .pills.d1 .pill.e{border-bottom-color:#fff}
+#stage .pills.d1 .pill small{display:block;font:10px 'Space Mono',monospace;letter-spacing:.12em;opacity:.8;margin-bottom:2px}
+#stage .pills.d1 .pill b{font:400 24px 'Bagel Fat One'!important;display:inline-flex;gap:8px;align-items:center}
+#stage .pills.d1 .pill .ar{font:700 18px 'DM Sans';transition:transform .25s}
+#stage .pills.d1 .pill:hover .ar{transform:translateX(4px)}
+@media(min-width:900px){#stage .pills.d1{left:50%;right:auto;transform:translateX(-50%);width:520px!important;gap:40px!important;bottom:48px}#stage .pills.d1 .pill b{font-size:30px!important}}
+</style></head>
 <body>
 
 <header id="hdr">
@@ -533,9 +548,9 @@ h2.big::after{ content: ""; display: block; width: 64px; height: 9px; margin-top
   <div class="side se"><video src="media/client/cafe-clean.mp4" poster="media/client/cafe-clean-poster.jpg" autoplay muted loop playsinline></video></div>
   <div class="home">
     <h1 class="slogan">Small prints.<br><span>Big surprises.</span></h1>
-    <div class="pills">
-      <button class="pill c" data-o="open-city"><i style="background-image:url(media/client/kar-poster.jpg)"></i><span><b>PRINTSY. <span>City</span></b><small>A lasting experience at your location.</small></span><span class="ar">→</span></button>
-      <button class="pill e" data-o="open-events"><i style="background-image:url(media/client/cafe-clean-poster.jpg)"></i><span><b>PRINTSY. <span>Events</span></b><small>A unique experience for special moments.</small></span><span class="ar">→</span></button>
+    <div class="pills d1">
+      <button class="pill c" data-o="open-city"><small>PRINTSY.</small><b>City <span class="ar">→</span></b></button>
+      <button class="pill e" data-o="open-events"><small>PRINTSY.</small><b>Events <span class="ar">→</span></b></button>
     </div>
   </div>
   <div class="scrollhint">scroll ↓</div>
