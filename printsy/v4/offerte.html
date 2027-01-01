@@ -1,0 +1,53 @@
+<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Offerte · printsy.</title><meta name="theme-color" content="#ACCBF9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23B10439'/%3E%3Ctext x='32' y='46' font-family='Arial Black,Arial' font-weight='900' font-size='40' fill='%23F7F1E8' text-anchor='middle'%3Ep.%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=DM+Sans:wght@400;700&family=Space+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--r:#B10439;--b:#ACCBF9;--i:#2A1A20}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:var(--b);color:var(--i);font:16px/1.5 'DM Sans',sans-serif}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:520px;margin:0 auto;padding:0 22px 60px}
+.hd{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:68px;font:700 14px 'DM Sans'}.hd .logo{font:24px 'Bagel Fat One';color:var(--r)}
+.mono{font:12px 'Space Mono';letter-spacing:.1em;text-transform:uppercase;margin:26px 0 10px;opacity:.75}
+.prog{height:4px;border-radius:9px;background:rgba(177,4,57,.15);overflow:hidden;margin-bottom:26px}.prog i{display:block;height:100%;width:33%;background:var(--r);border-radius:9px;transition:width .5s cubic-bezier(.22,1,.36,1)}
+h1{font:clamp(34px,8vw,48px)/.95 'Bagel Fat One';font-weight:400;color:var(--r);margin:0 0 22px}h1 span{color:#fff}
+.step{display:none;animation:in .45s cubic-bezier(.22,1,.36,1)}.step.on{display:block}@keyframes in{from{opacity:0;transform:translateY(12px)}}
+.fl{position:relative;display:block;margin-bottom:12px}.fl span{position:absolute;left:16px;top:9px;font:10px 'Space Mono';letter-spacing:.08em;color:var(--r);text-transform:uppercase}
+.fl input,.fl textarea{width:100%;border:0;border-radius:14px;background:#fff;padding:27px 16px 11px;font:16px 'DM Sans';color:var(--i);outline:none;transition:box-shadow .2s}
+.fl textarea{min-height:110px;resize:vertical}.fl input:focus,.fl textarea:focus{box-shadow:0 0 0 2px var(--r)}
+.pick{display:grid;gap:10px;margin-bottom:10px}.pick button{all:unset;cursor:pointer;background:#fff;border-radius:18px;padding:18px;display:flex;justify-content:space-between;align-items:center;transition:transform .2s,box-shadow .2s}
+.pick b{display:block;font:400 22px 'Bagel Fat One';color:var(--r)}.pick small{color:#5E4C53;font-size:14px}.pick i{width:22px;height:22px;border-radius:50%;border:2px solid rgba(177,4,57,.3);flex:none}
+.pick button.sel{box-shadow:0 0 0 2px var(--r)}.pick button.sel i{background:var(--r);border-color:var(--r);box-shadow:inset 0 0 0 4px #fff}
+.row{display:flex;gap:10px;align-items:center;margin-top:18px}
+.btn{all:unset;cursor:pointer;background:var(--r);color:#fff;font:700 15px 'DM Sans';padding:15px 24px;border-radius:99px;white-space:nowrap}.btn[disabled]{opacity:.4;cursor:default}
+.back{all:unset;cursor:pointer;font:700 14px 'DM Sans';padding:15px 6px;color:var(--r)}
+.note{font:12px 'Space Mono';opacity:.7;margin-top:22px}
+.done{text-align:center;padding-top:30px}.done .stamp{width:120px;height:120px;margin:0 auto 24px;border-radius:50%;border:3px dashed var(--r);display:grid;place-items:center;font:22px 'Bagel Fat One';color:var(--r);transform:rotate(-8deg)}
+</style></head><body><div class="wrap">
+<div class="hd"><a href="javascript:history.length>1?history.back():location.href='index.html'">← Terug</a><a class="logo" href="index.html">printsy.</a><span></span></div>
+<form id="f" novalidate>
+<p class="mono" id="lbl">Stap 1 van 3</p><div class="prog"><i id="bar"></i></div>
+<div class="step on" data-s="1"><h1>Waarvoor zoek je<br><span>Printsy?</span></h1>
+<div class="pick"><button type="button" data-v="City"><span><b>PRINTSY. City</b><small>Een machine in je zaak of stad</small></span><i></i></button><button type="button" data-v="Events"><span><b>PRINTSY. Events</b><small>Een eigen editie voor je event</small></span><i></i></button><button type="button" data-v="Anders"><span><b>Iets anders</b><small>Vertel het ons</small></span><i></i></button></div>
+<input type="hidden" name="type" id="type"><div class="row"><button class="btn" type="button" data-next disabled>Volgende →</button></div></div>
+<div class="step" data-s="2"><h1>Vertel<br><span>kort meer.</span></h1>
+<label class="fl"><span id="wlab">Waar &amp; wanneer</span><input name="waar" id="waar" placeholder="bv. Gent, 14 juni"></label>
+<label class="fl"><span>Bericht (optioneel)</span><textarea name="bericht" placeholder="Idee, aantal gasten, huisstijl…"></textarea></label>
+<div class="row"><button class="back" type="button" data-prev>← Vorige</button><button class="btn" type="button" data-next>Volgende →</button></div></div>
+<div class="step" data-s="3"><h1>Hoe bereiken<br><span>we je?</span></h1>
+<label class="fl"><span>Naam</span><input name="naam" autocomplete="name" required></label>
+<label class="fl"><span>Bedrijf</span><input name="bedrijf" autocomplete="organization"></label>
+<label class="fl"><span>E-mail</span><input name="email" type="email" inputmode="email" autocomplete="email" required></label>
+<label class="fl"><span>Telefoon (optioneel)</span><input name="tel" type="tel" inputmode="tel" autocomplete="tel"></label>
+<div class="row"><button class="back" type="button" data-prev>← Vorige</button><button class="btn" type="submit">Verstuur →</button></div>
+<p class="note">Antwoord binnen 2 werkdagen · hello@printsy.club</p></div>
+<div class="step done" data-s="4"><div class="stamp">printsy.</div><h1>Bedankt<span>!</span></h1><p>We nemen binnen twee werkdagen contact op.<br><small style="opacity:.6">(demo: er werd niets verzonden)</small></p><p style="margin-top:26px"><a class="btn" href="index.html">Terug naar home</a></p></div>
+</form></div>
+<script>(()=>{const f=document.getElementById('f'),S=[...f.querySelectorAll('.step')],bar=document.getElementById('bar'),lbl=document.getElementById('lbl'),T=document.getElementById('type'),nx=f.querySelector('[data-s="1"] [data-next]');let k=1;
+const show=n=>{k=n;S.forEach(s=>s.classList.toggle('on',+s.dataset.s===n));bar.style.width=(n>=4?100:n*33.34)+'%';lbl.textContent=n>=4?'Verzonden':n===3?'Bijna klaar':'Stap '+n+' van 3';scrollTo({top:0,behavior:'smooth'});const i=f.querySelector('.step.on input:not([type=hidden])');if(i&&n>1)setTimeout(()=>i.focus({preventScroll:true}),350)};
+const pick=v=>{T.value=v;f.querySelectorAll('.pick button').forEach(b=>b.classList.toggle('sel',b.dataset.v===v));nx.disabled=false;document.getElementById('wlab').textContent=v==='City'?'Zaak & stad':'Waar & wanneer';document.getElementById('waar').placeholder=v==='City'?'bv. Koffiebar, Antwerpen':'bv. Gent, 14 juni'};
+f.querySelectorAll('.pick button').forEach(b=>b.onclick=()=>{pick(b.dataset.v);setTimeout(()=>show(2),280)});
+f.querySelectorAll('[data-next]').forEach(b=>b.onclick=()=>show(k+1));f.querySelectorAll('[data-prev]').forEach(b=>b.onclick=()=>show(k-1));
+f.onsubmit=e=>{e.preventDefault();const bad=[...f.querySelectorAll('[data-s="3"] [required]')].find(i=>!i.checkValidity());if(bad){bad.focus();bad.style.boxShadow='0 0 0 2px #B10439';return}show(4)};
+const q=new URLSearchParams(location.search).get('type');if(q){const v=q.toLowerCase()==='city'?'City':q.toLowerCase()==='events'?'Events':null;if(v){pick(v);show(2)}}})()</script>
+</body></html>
