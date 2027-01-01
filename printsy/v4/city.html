@@ -57,7 +57,7 @@ header .btn{grid-column:3;grid-row:1;justify-self:end;background:none!important;
 .hero .wrap>.btn{position:absolute!important;left:50%;transform:translateX(-50%);bottom:44px;white-space:nowrap}
 .hero .wrap>*{animation:pin .7s cubic-bezier(.22,1,.36,1) both}.hero .wrap>*:nth-child(2){animation-delay:.08s}.hero .wrap>*:nth-child(3){animation-delay:.16s}.hero .wrap>*:nth-child(n+4){animation-delay:.24s}
 @keyframes pin{from{opacity:0;transform:translateY(14px)}}.hero .wrap>.btn{animation-name:pinb}@keyframes pinb{from{opacity:0;transform:translate(-50%,14px)}}
-</style></head><body>
+</style><style>.ft2 .cred{margin-top:10px;font:11px "DM Sans",sans-serif;opacity:.55}.ft2 .cred a{color:#fff!important;text-decoration:underline;text-underline-offset:2px}</style></head><body>
 <header><div class="wrap nav"><a class="logo" href="index.html">printsy.</a><div><a class="back" href="index.html">← Home</a><a class="btn" href="offerte.html?type=city">Offerte →</a></div></div></header>
 <div class="hero"><video src="media/client/hero-loop.mp4" poster="media/client/hero-loop-poster.jpg" autoplay muted loop playsinline></video><div class="wrap"><p class="ey" style="color:var(--b)">Voor je stad of zaak</p><h1>PRINTSY. <span>City</span></h1><p>A lasting experience at your location.</p><div class="cities"><span>Antwerpen</span><span>Gent</span><span>Brussel</span><span>Knokke</span><i></i></div><p class="line">Wij plaatsen<i>✦</i>wij vullen bij<i>✦</i>jij verdient</p><a class="btn" href="offerte.html?type=city">Machine voor je zaak →</a></div></div>
 <section><div class="wrap"><h2>Zo <span>werkt het</span></h2><div class="tl"><div><b>Wij plaatsen</b><small>Een Printsy-machine in jouw winkel of zaak.</small></div><div><b>Jouw stadscollectie</b><small>Mini prints met de iconen van jouw stad.</small></div><div><b>Wij vullen bij</b><small>We vullen aan, onderhouden en vernieuwen de designs.</small></div></div></div></section>
@@ -68,5 +68,5 @@ header .btn{grid-column:3;grid-row:1;justify-self:end;background:none!important;
 <a href="tel:+324XXXXXXXX" style="display:block;font:17px 'DM Sans',sans-serif;color:#fff;text-decoration:none;margin:0 0 6px">+32 4xx xx xx xx</a>
 <a href="https://instagram.com/printsy.club" style="display:block;font:17px 'DM Sans',sans-serif;color:#ACCBF9;text-decoration:none">@printsy.club</a>
 </section>
-<footer class="ft2"><nav><a href="city.html">City</a><a href="events.html">Events</a><a href="offerte.html">Offerte</a></nav><p>printsy. · mini print vending machines · België</p></footer>
+<footer class="ft2"><nav><a href="city.html">City</a><a href="events.html">Events</a><a href="offerte.html">Offerte</a></nav><p>printsy. · mini print vending machines · België</p><p class="cred">Website door <a href="#" rel="noopener">Matthias Arrabal Serran</a></p></footer>
 <script>(()=>{const w=document.querySelector('.cities');if(!w)return;const d=w.querySelector('i'),S=[...w.querySelectorAll('span')];let k=0;const mv=()=>{const e=S[k];d.style.opacity=1;d.style.left=(e.offsetLeft+e.offsetWidth/2-3)+'px';k=(k+1)%S.length};setTimeout(()=>{mv();setInterval(mv,1400)},2300)})()</script></body></html>
