@@ -680,7 +680,7 @@ h2.big::after{ content: ""; display: block; width: 64px; height: 9px; margin-top
 // kaart
 const LAND="M40 120 L95 85 L118 78 L150 95 L185 70 L215 78 L240 55 L268 62 L290 40 L320 58 L350 48 L372 72 L395 70 L410 95 L400 120 L425 135 L455 150 L470 190 L455 225 L470 255 L445 275 L430 300 L440 340 L415 385 L385 370 L375 330 L340 315 L320 290 L285 300 L265 270 L230 262 L210 240 L170 232 L140 205 L110 200 L90 175 L60 160 Z";
 document.querySelectorAll('[data-map]').forEach(m=>{
-  m.innerHTML=`<div class="vmask"><video src="media/client/kar.mp4" poster="media/client/kar-poster.jpg" autoplay muted loop playsinline></video></div>
+  m.innerHTML=`<div class="vmask"><video src="media/step-draai.mp4" poster="media/step-draai-poster.jpg" autoplay muted loop playsinline></video></div>
   <svg class="mapsvg" viewBox="0 0 500 420" preserveAspectRatio="none"><path class="o" d="${LAND}"/><path class="r" d="M120 95 Q170 120 205 150 T300 100 Q310 160 290 205"/></svg>`+
   [['Knokke',24,22,'l'],['Gent',41,36,'b'],['Antwerpen',60,24,'r'],['Brussel',58,49,'r']].map(([n,x,y,d])=>`<span class="pn ${d}" style="left:${x}%;top:${y}%"><b>${n}</b></span>`).join('');
 });
