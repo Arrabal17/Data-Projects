@@ -246,8 +246,8 @@ footer .logo{font:30px 'Bagel Fat One';color:var(--red)}
   body.mopen .burger i:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
   header.scr .burger{background:#B10439}header.scr .burger i{background:#fff}
   body.mopen{overflow:hidden}body.mopen header{z-index:60!important;background:transparent!important;backdrop-filter:none!important}body.mopen header .cta{opacity:0;pointer-events:none}
-  .mmenu{display:flex;flex-direction:column;position:fixed;inset:0;z-index:55;background:#B10439;padding:120px 26px 30px;clip-path:circle(0 at calc(100% - 43px) 43px);transition:clip-path .55s cubic-bezier(.7,0,.2,1);overflow:auto}
-  body.mopen .mmenu{clip-path:circle(150% at calc(100% - 43px) 43px)}
+  .mmenu{display:flex;flex-direction:column;position:fixed;inset:0;z-index:55;background:#B10439;padding:120px 26px 30px;clip-path:circle(0 at var(--cx,calc(100% - 43px)) var(--cy,43px));transition:clip-path .55s cubic-bezier(.7,0,.2,1);overflow:auto}
+  body.mopen .mmenu{clip-path:circle(150% at var(--cx,calc(100% - 43px)) var(--cy,43px))}
   .mmenu .big{display:block;font:42px/1.02 'Bagel Fat One';color:#fff;text-decoration:none;margin-bottom:14px}
   .mmenu .big span{color:#ACCBF9}
   .mmenu .sm{display:flex;flex-wrap:wrap;gap:8px 20px;margin:14px 0 30px}
@@ -543,7 +543,7 @@ body.mopen #hdr .burger{background:none!important;box-shadow:none!important;colo
 #mmenu.m5 .m5n a.m5o{color:#ACCBF9!important}
 #mmenu.m5 .m5c{display:flex;flex-direction:column;gap:4px;font:14px 'DM Sans';color:rgba(255,255,255,.8)}
 #mmenu.m5 .m5c a{color:inherit;text-decoration:none}#mmenu.m5 .m5m{font:400 19px 'Bagel Fat One';color:#fff!important}#mmenu.m5 .m5i{color:#ACCBF9!important}
-</style></head>
+</style><style>@media(max-width:900px){#stage .home .slogan{position:absolute!important;left:20px!important;right:20px!important;top:50%!important;transform:translateY(-50%)!important;margin:0!important}}</style></head>
 <body>
 
 <header id="hdr">
@@ -781,5 +781,10 @@ f.style.transition='none';f.style.transform='translateY(100%)';
 requestAnimationFrame(()=>requestAnimationFrame(()=>{f.style.transition='transform .7s '+E+' .08s,border-radius .4s ease .6s';f.style.transform='translateY(0)';f.style.borderRadius='0'}));
 setTimeout(()=>location.href=u,820)};
 addEventListener('pageshow',()=>{Object.values(F).forEach(f=>{f.style.transition='none';f.style.transform='translateY(100%)';f.style.borderRadius='28px 28px 0 0'});if(home){home.style.opacity=''}if(vid){vid.style.transition='none';vid.style.transform='';vid.style.filter='';vid.style.borderRadius=''}});
-document.querySelectorAll('.pill').forEach(p=>{p.onclick=null;p.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();go(p,p.classList.contains('c')?'city.html':'events.html')},true)})})()</script></body>
+document.querySelectorAll('.pill').forEach(p=>{p.onclick=null;p.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();go(p,p.classList.contains('c')?'city.html':'events.html')},true)})})()</script><div id="bolx" style="position:fixed;inset:0;z-index:90;background:#ACCBF9;pointer-events:none;clip-path:circle(0 at 50% 50%)"></div>
+<script>(()=>{const m=document.getElementById('mmenu'),bx=document.getElementById('bolx');
+const at=(el)=>{const r=el.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]};
+document.querySelectorAll('#hdr .burger').forEach(b=>b.addEventListener('pointerdown',()=>{if(document.body.classList.contains('mopen'))return;const[x,y]=at(b);m.style.setProperty('--cx',x+'px');m.style.setProperty('--cy',y+'px')},true));
+document.querySelectorAll('#hdr .cta,#mmenu .m5o').forEach(a=>a.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey)return;e.preventDefault();const[x,y]=at(a);bx.style.transition='none';bx.style.clipPath=`circle(0 at ${x}px ${y}px)`;bx.offsetWidth;bx.style.transition='clip-path .6s cubic-bezier(.7,0,.2,1)';bx.style.clipPath=`circle(150% at ${x}px ${y}px)`;setTimeout(()=>location.href=a.href,560)}));
+addEventListener('pageshow',()=>{bx.style.transition='none';bx.style.clipPath='circle(0 at 50% 50%)'})})()</script></body>
 </html>
