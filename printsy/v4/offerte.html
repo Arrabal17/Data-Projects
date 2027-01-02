@@ -1,5 +1,13 @@
 <!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Offerte · printsy.</title><meta name="theme-color" content="#ACCBF9">
+<title>Offerte aanvragen · Printsy</title>
+<meta name="description" content="Vraag in 3 korte stappen een offerte aan voor een Printsy-machine in je zaak of op je event.">
+<link rel="canonical" href="https://printsy.club/offerte.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Printsy"><meta property="og:locale" content="nl_BE">
+<meta property="og:title" content="Offerte aanvragen · Printsy"><meta property="og:description" content="Vraag in 3 korte stappen een offerte aan voor een Printsy-machine in je zaak of op je event.">
+<meta property="og:url" content="https://printsy.club/offerte.html"><meta property="og:image" content="https://printsy.club/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#B10439">
+<meta name="robots" content="noindex,follow">
+<meta name="theme-color" content="#ACCBF9">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23B10439'/%3E%3Ctext x='32' y='46' font-family='Arial Black,Arial' font-weight='900' font-size='40' fill='%23F7F1E8' text-anchor='middle'%3Ep.%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=DM+Sans:wght@400;700&family=Space+Mono&display=swap" rel="stylesheet">
 <style>
@@ -23,25 +31,25 @@ h1{font:clamp(34px,8vw,48px)/.95 'Bagel Fat One';font-weight:400;color:var(--r);
 .back{all:unset;cursor:pointer;font:700 14px 'DM Sans';padding:15px 6px;color:var(--r)}
 .note{font:12px 'Space Mono';opacity:.7;margin-top:22px}
 .done{padding-top:8vh}.done h1{font-size:clamp(48px,12vw,72px)}.done p{font-size:17px;margin:0 0 34px}.done .home{font:700 15px "DM Sans";color:#B10439;border-bottom:2px solid #B10439;padding-bottom:3px}body.sent .mono,body.sent .prog{visibility:hidden}.done .stamp{width:120px;height:120px;margin:0 auto 24px;border-radius:50%;border:3px dashed var(--r);display:grid;place-items:center;font:22px 'Bagel Fat One';color:var(--r);transform:rotate(-8deg)}
-</style></head><body><div class="wrap">
+</style><style>.s h2,form h2{font:clamp(34px,8vw,48px)/.95 "Bagel Fat One";font-weight:400;color:var(--r);margin:0 0 22px}</style></head><body><div class="wrap">
 <div class="hd"><a href="javascript:history.length>1?history.back():location.href='index.html'">← Terug</a><a class="logo" href="index.html">printsy.</a><span></span></div>
 <form id="f" novalidate>
 <p class="mono" id="lbl">Stap 1 van 3</p><div class="prog"><i id="bar"></i></div>
 <div class="step on" data-s="1"><h1>Waarvoor zoek je<br><span>Printsy?</span></h1>
 <div class="pick"><button type="button" data-v="City"><span><b>PRINTSY. City</b><small>Een machine in je zaak of stad</small></span><i></i></button><button type="button" data-v="Events"><span><b>PRINTSY. Events</b><small>Een eigen editie voor je event</small></span><i></i></button><button type="button" data-v="Anders"><span><b>Iets anders</b><small>Vertel het ons</small></span><i></i></button></div>
 <input type="hidden" name="type" id="type"><div class="row"><button class="btn" type="button" data-next disabled>Volgende →</button></div></div>
-<div class="step" data-s="2"><h1>Vertel<br><span>kort meer.</span></h1>
+<div class="step" data-s="2"><h2>Vertel<br><span>kort meer.</span></h2>
 <label class="fl"><span id="wlab">Waar &amp; wanneer</span><input name="waar" id="waar" placeholder="bv. Gent, 14 juni"></label>
 <label class="fl"><span>Bericht (optioneel)</span><textarea name="bericht" placeholder="Idee, aantal gasten, huisstijl…"></textarea></label>
 <div class="row"><button class="back" type="button" data-prev>← Vorige</button><button class="btn" type="button" data-next>Volgende →</button></div></div>
-<div class="step" data-s="3"><h1>Hoe bereiken<br><span>we je?</span></h1>
+<div class="step" data-s="3"><h2>Hoe bereiken<br><span>we je?</span></h2>
 <label class="fl"><span>Naam</span><input name="naam" autocomplete="name" required></label>
 <label class="fl"><span>Bedrijf</span><input name="bedrijf" autocomplete="organization"></label>
 <label class="fl"><span>E-mail</span><input name="email" type="email" inputmode="email" autocomplete="email" required></label>
 <label class="fl"><span>Telefoon (optioneel)</span><input name="tel" type="tel" inputmode="tel" autocomplete="tel"></label>
 <div class="row"><button class="back" type="button" data-prev>← Vorige</button><button class="btn" type="submit">Verstuur →</button></div>
-<p class="note">Liever mailen? hello@printsy.club</p></div>
-<div class="step done" data-s="4"><h1>Bedankt<span>.</span></h1><p>We hebben je aanvraag goed ontvangen<br>en nemen contact met je op.</p><a class="home" href="index.html">← Terug naar home</a></div>
+<p class="note">Liever eerst praten? <a href="mailto:hello@printsy.club?subject=Korte%20call%20plannen&body=Hallo%20Printsy%2C%20ik%20plan%20graag%20een%20korte%20call.%20Bereikbaar%20op%3A%20" style="color:inherit">Plan een korte call</a> · hello@printsy.club</p></div>
+<div class="step done" data-s="4"><h2>Bedankt<span>.</span></h2><p>We hebben je aanvraag goed ontvangen<br>en nemen contact met je op.</p><a class="home" href="index.html">← Terug naar home</a></div>
 </form></div>
 <script>(()=>{const f=document.getElementById('f'),S=[...f.querySelectorAll('.step')],bar=document.getElementById('bar'),lbl=document.getElementById('lbl'),T=document.getElementById('type'),nx=f.querySelector('[data-s="1"] [data-next]');let k=1;
 const show=n=>{k=n;S.forEach(s=>s.classList.toggle('on',+s.dataset.s===n));bar.style.width=(n>=4?100:n*33.34)+'%';document.body.classList.toggle('sent',n>=4);lbl.textContent=n>=4?'Verzonden':n===3?'Bijna klaar':'Stap '+n+' van 3';scrollTo({top:0,behavior:'smooth'});const i=f.querySelector('.step.on input:not([type=hidden])');if(i&&n>1)setTimeout(()=>i.focus({preventScroll:true}),350)};

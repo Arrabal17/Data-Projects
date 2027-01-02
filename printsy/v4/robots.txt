@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://printsy.club/sitemap.xml
