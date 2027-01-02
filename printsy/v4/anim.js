@@ -6,13 +6,21 @@ d.classList.add('an-on');
 const ready=f=>document.readyState!='loading'?f():document.addEventListener('DOMContentLoaded',f);
 ready(()=>{
   const B=document.body;
+
+  /* 2 · pijltjes in een eigen span zodat ze kunnen schuiven */
+  document.querySelectorAll('a').forEach(a=>{const w=document.createTreeWalker(a,NodeFilter.SHOW_TEXT);let n;const ns=[];while(n=w.nextNode())if(n.nodeValue.includes('→'))ns.push(n);
+    ns.forEach(t=>{const parts=t.nodeValue.split('→');const f=document.createDocumentFragment();parts.forEach((x,i)=>{f.appendChild(document.createTextNode(x));if(i<parts.length-1){const sp=document.createElement('span');sp.className='an-arr';sp.textContent='→';f.appendChild(sp)}});t.replaceWith(f)})});
+  /* 10 · laadlijn */
+  const bar=document.createElement('div');bar.id='an-bar';B.appendChild(bar);
+  requestAnimationFrame(()=>{bar.classList.add('go');setTimeout(()=>bar.classList.add('out'),700)});
+  addEventListener('pageshow',e=>{if(e.persisted){bar.className='';bar.offsetWidth;bar.classList.add('go');setTimeout(()=>bar.classList.add('out'),700)}});
   /* 9 · paginafade: in bij laden, uit bij klikken op interne link */
   requestAnimationFrame(()=>B.classList.add('an-ready'));
   addEventListener('pageshow',e=>{B.classList.remove('an-leave');if(e.persisted)B.classList.add('an-ready')});
   document.addEventListener('click',e=>{
     const a=e.target.closest('a');if(!a||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||a.target=='_blank')return;
     const h=a.getAttribute('href')||'';if(!h||h[0]=='#'||/^(mailto:|tel:|https?:|javascript:)/.test(h))return;
-    e.preventDefault();B.classList.add('an-leave');setTimeout(()=>location.href=a.href,260);
+    e.preventDefault();B.classList.add('an-leave');bar.className='';bar.offsetWidth;bar.classList.add('leave');setTimeout(()=>location.href=a.href,260);
   });
   /* 8 · hero bij laden: slogan, subtitel, knoppen na elkaar */
   const hero=document.querySelector('#stage .sgrp, .hero .wrap');
