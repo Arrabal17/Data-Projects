@@ -1,0 +1,22 @@
+/* 9 · paginafade */
+.an-on body{opacity:0;transition:opacity .35s ease}
+.an-on body.an-ready{opacity:1}
+.an-on body.an-leave{opacity:0;transition:opacity .25s ease}
+/* 8 · hero */
+.an-on .an-h{opacity:0;transform:translateY(12px);animation:anH .7s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(.15s + var(--i,0)*.16s)}
+@keyframes anH{to{opacity:1;transform:none}}
+/* 1 · fade-up */
+.an-on .an-u{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+.an-on .an-u.in{opacity:1;transform:none}
+/* 2 · stagger */
+.an-on .an-u .an-s{opacity:0;transform:translateY(8px);transition:opacity .45s ease,transform .45s ease;transition-delay:calc(.15s + var(--i,0)*.06s)}
+.an-on .an-u.in .an-s{opacity:1;transform:none}
+/* 6 · accordeon */
+.an-on details.fmi .fbody{overflow:hidden;transition:height .4s cubic-bezier(.3,.7,.2,1)}
+.an-on details.fmi .fbody>div{opacity:0;transform:translateY(-6px);transition:opacity .3s ease,transform .3s ease}
+.an-on details.fmi.an-open .fbody>div{opacity:1;transform:none;transition-delay:.08s}
+.an-on details.fmi .fbody li,.an-on details.fmi .fbody .ftags span{opacity:0;transform:translateY(6px);transition:opacity .35s ease,transform .35s ease;transition-delay:calc(.12s + var(--i,0)*.05s)}
+.an-on details.fmi.an-open .fbody li,.an-on details.fmi.an-open .fbody .ftags span{opacity:1;transform:none}
+.an-on .fmi summary i{transition:transform .35s ease}
+.an-on .fmi.an-open summary i{transform:rotate(180deg)}
+.an-on .fmi[open] ul,.an-on .fmi[open] a{animation:none!important}
